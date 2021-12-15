@@ -23,6 +23,7 @@
 .Wrapper p:first-of-type {
     font-size: 32px;
     margin: 10px 0;
+    line-height: 35.2px;
 }
 .Wrapper p span {
     color: #012C7F;
@@ -32,6 +33,7 @@
     color: #595959;
     font-size: 16px;
     font-weight: 500;
+    line-height: 22.4px;
 }
 @media(max-width: 1000px) {
     .Wrapper {
