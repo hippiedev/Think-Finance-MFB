@@ -1,8 +1,8 @@
 import styles from './Input.module.css';
 
-const Input = ({ type, placeholder, name, id, value }) => {
+const Input = (props) => {
   return (
-    <input className={styles.Input} type={type || 'text'} placeholder={placeholder || ''} name={name} id={id} value={value} />
+    <input className={styles.Input} {...props} />
   );
 };
 

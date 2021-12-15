@@ -8,6 +8,7 @@
   /* Drop shadow light */
 
   box-shadow: 0px 10px 20px rgba(22, 53, 55, 0.15);
+  z-index: 10;
 }
 
 .FormHeader {

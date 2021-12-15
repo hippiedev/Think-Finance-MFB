@@ -1,11 +1,11 @@
 .HeroSection {
-  height: 80vh;
+  height: 550px;
   width: 100%;
   background: url("../../../../assets/images/herobackground.jpg");
   background-size: cover;
   background-position-y: -250px;
-  position: relative;
   align-items: center;
+  position: relative;
   display: flex;    
   top: 100px;
 }
@@ -59,6 +59,9 @@
   }
 }
 @media(max-width: 768px) {
+  .HeroSection {
+    height: 800px;
+  }
   .Container {
     flex-direction: column;
   }
@@ -66,7 +69,7 @@
     width: 90%;
     margin-bottom: 70px;
     text-align: center;
-    margin-top: 600px;
+    margin-top: 500px;
   }
   .Headline h1 {
     font-size: 42px;

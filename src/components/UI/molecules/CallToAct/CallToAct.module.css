@@ -1,0 +1,48 @@
+.CallToAct {
+    position: relative;
+    height: fit-content;
+    width: 100%;
+    top: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+.Wrapper {
+    height: fit-content;
+    width: fit-content;
+    display: flex;
+    flex-direction: row;
+}
+.Wrapper span {
+    padding: 35px 32px;
+    border-left: 1px solid rgba(0, 0, 0, 0.25);
+}
+.Wrapper span:nth-child(2) {
+    border-right: 1px solid rgba(0, 0, 0, 0.25);
+}
+.Wrapper span:nth-child(3), span:nth-child(4) {
+    display: none;
+}
+
+@media(max-width: 1000px) {
+    .CallToAct {
+        flex-wrap: wrap;
+    }
+    .Wrapper span {
+        flex: 1;
+    }
+    .Wrapper span:nth-child(3), span:nth-child(4) {
+        display: flex;
+    }
+    .Wrapper span:nth-child(2) {
+        border-right: none;
+    }
+    .Wrapper span:last-child {
+        border-right: 1px solid rgba(0, 0, 0, 0.25);
+    }
+}
+@media(max-width: 768px) {
+    .CallToAct {
+        display: none;
+    }
+}
