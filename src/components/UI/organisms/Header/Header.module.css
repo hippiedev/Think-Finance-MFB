@@ -1,0 +1,38 @@
+.Header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 40px 80px;
+    background: #fff;
+    width: 100%;
+    position: fixed;
+    z-index: 10;
+}
+.Logo {
+    font-weight: 700;
+}
+.Header ul {
+    display: flex;
+    list-style: none;
+}
+.Header ul li {
+    padding-right: 32px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+}
+#burgerIcon {
+    display: none;
+}
+
+@media (max-width: 1000px) {
+    .Header {
+        padding: 37px 17px;
+    }
+    .Header ul {
+        display: none;
+    }
+    #burgerIcon {
+        display: flex;
+    }
+}
