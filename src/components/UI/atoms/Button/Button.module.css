@@ -21,4 +21,9 @@
     padding: 2px;
     color: #000;
     width: fit-content;
+    display: flex;
+    align-items: center;
+}
+.TextButton img {
+    margin-left: 16px;
 }

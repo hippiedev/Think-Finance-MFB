@@ -1,12 +1,15 @@
 import { TextButton } from "../../atoms/Button";
 import Card from "../../molecules/Card/Card";
 import styles from "./OurServices.module.css";
+import right from '../../../../assets/icons/right.png';
+import Grid from '@mui/material/Grid';
 
 const OurServices = () => {
   return (
     <div className={styles.OurServices}>
       <h5>Our Services</h5>
-      <div className={styles.Wrapper}>
+      <Grid container spacing={4}>
+        <Grid item xs={12} md={4}>  
         <div className={styles.TextCard}>
           <h3>Need a Loan</h3>
           <p>
@@ -14,12 +17,22 @@ const OurServices = () => {
             fees? We can offer you loans up to ₦5,000,000, conveniently spread
             over 3-12 months with a flexible enough payment plan.
           </p>
-          <TextButton>View all loan options</TextButton>
-        </div>
-        <Card color="green" />
-        <Card color="" />
-        <Card color="" />
-      </div>
+          <div className={styles.textbuttonwrap}><TextButton>View all loan options <img src={right} alt="" /></TextButton></div>
+        </div></Grid>
+        <Grid item xs={12} md={4}><Card color="green" /></Grid>
+        <Grid item xs={12} md={4}><Card color="" /></Grid>
+        <Grid item xs={12} md={4}><Card color="" /></Grid>
+        <Grid item xs={12} md={4}><Card color="green" /></Grid>
+        <Grid item xs={12} md={4}><div className={styles.TextCard2}>
+            <h3>Come bank with us.</h3>
+            <p>We offer a variety of accounts that are tailored just for you.</p>
+            <TextButton style={{float: 'right'}}>View All Loans</TextButton>
+            </div></Grid>
+        
+        
+        
+        
+        </Grid>
     </div>
   );
 };

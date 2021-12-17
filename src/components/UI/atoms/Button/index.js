@@ -1,9 +1,9 @@
 import styles from "./Button.module.css";
 
-export const Button = ({children, noBorderRadius, outlined}) => {
-  return <button style={{borderRadius: noBorderRadius ? '0px' : null, border: outlined ? '2px solid #000' : null, background: outlined ? 'transparent' : '#000', color: outlined ? '#000' : '#fff'  }} className={styles.Button}>{children}</button>;
+export const Button = (props) => {
+  return <button style={{borderRadius: props.noBorderRadius ? '0px' : null, border: props.outlined ? '2px solid #000' : null, background: props.outlined ? 'transparent' : '#000', color: props.outlined ? '#000' : '#fff'  }} className={styles.Button}>{props.children}</button>;
 };
 
-export const TextButton = ({children}) => {
-  return <button className={styles.TextButton}>{children}</button>
+export const TextButton = (props) => {
+  return <button {...props} className={styles.TextButton}>{props.children}</button>
 }
