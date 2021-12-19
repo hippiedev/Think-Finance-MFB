@@ -9,7 +9,7 @@ const OurServices = () => {
     <div className={styles.OurServices}>
       <h5>Our Services</h5>
       <Grid container spacing={4}>
-        <Grid item xs={12} md={4}>  
+        <Grid item xs={12} sm={6} lg={4}>  
         <div className={styles.TextCard}>
           <h3>Need a Loan</h3>
           <p>
@@ -19,11 +19,11 @@ const OurServices = () => {
           </p>
           <div className={styles.textbuttonwrap}><TextButton>View all loan options <img src={right} alt="" /></TextButton></div>
         </div></Grid>
-        <Grid item xs={12} md={4}><Card color="green" /></Grid>
-        <Grid item xs={12} md={4}><Card color="" /></Grid>
-        <Grid item xs={12} md={4}><Card color="" /></Grid>
-        <Grid item xs={12} md={4}><Card color="green" /></Grid>
-        <Grid item xs={12} md={4}><div className={styles.TextCard2}>
+        <Grid item xs={12} sm={6} lg={4}><Card color="green" /></Grid>
+        <Grid item xs={12} sm={6} lg={4}><Card color="" /></Grid>
+        <Grid item xs={12} sm={6} lg={4}><Card color="" /></Grid>
+        <Grid item xs={12} sm={6} lg={4}><Card color="green" /></Grid>
+        <Grid item xs={12} sm={6} lg={4}><div className={styles.TextCard2}>
             <h3>Come bank with us.</h3>
             <p>We offer a variety of accounts that are tailored just for you.</p>
             <TextButton style={{float: 'right'}}>View All Loans</TextButton>

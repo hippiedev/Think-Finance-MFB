@@ -69,6 +69,7 @@
     .TextCard {
         margin: 0 auto;
         text-align: center;
+        width: 100%;
     }
     .textbuttonwrap{
         margin: 0 auto;
