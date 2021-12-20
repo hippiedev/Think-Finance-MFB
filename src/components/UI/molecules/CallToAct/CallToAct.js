@@ -6,8 +6,6 @@ const CallToAct = () => {
       <div className={styles.Wrapper}>
         <span>Apply For a Loan</span>
         <span>Open An Account</span>
-        <span>GoCash</span>
-        <span>Get To Know Us</span>
       </div>
     </div>
   );

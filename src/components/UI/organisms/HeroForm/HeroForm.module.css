@@ -1,5 +1,5 @@
 .HeroForm {
-  height: 500px;
+  height: fit-content;
   width: 410px;
   padding: 30px;
   border-radius: 4px;
@@ -29,7 +29,7 @@
 #Wrap {
     margin-bottom: 14px;
 }
-#Wrap:nth-child(3) {
+#Wrap:nth-child(4) {
     padding-bottom: 25px;
 }
 .ViewRates {

@@ -13,6 +13,9 @@ const HeroForm = () => {
             <FormInput label="amount (naira)" placeholder="Enter Amount here" type="number" />
             </div>
             <div id={styles.Wrap}>
+            <FormInput label="loan type" placeholder="Select Loan Type" type="text" />
+            </div>
+            <div id={styles.Wrap}>
             <FormInput label="duration" type="text" />
             </div>
             <div  id={styles.Wrap}>
