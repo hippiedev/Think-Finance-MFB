@@ -42,11 +42,11 @@
 }
 @media(max-width: 768px) {
     .OurMission {
-        height: 700px;
+        height: 750px;
     }
     .Wrapper {
         position: relative;
-        top: 350px;
+        top: 400px;
     }
     .Wrapper p:first-of-type {
         margin: 24px 0;
