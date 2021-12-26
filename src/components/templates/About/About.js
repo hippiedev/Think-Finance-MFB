@@ -2,6 +2,7 @@ import Layout from '../../hoc/Layout';
 import TopSection from '../../UI/organisms/AboutTopSection/TopSection';
 import Gallery from '../../UI/organisms/Gallery/Gallery';
 import OurStory from '../../UI/organisms/OurStory/OurStory';
+import OurTeam from '../../UI/organisms/OurTeam/OurTeam';
 import styles from './About.module.css';
 
 const About = () => {
@@ -11,6 +12,7 @@ const About = () => {
             <TopSection />
             <OurStory />
             <Gallery />
+            <OurTeam />
         </div>
         </Layout>
     )
