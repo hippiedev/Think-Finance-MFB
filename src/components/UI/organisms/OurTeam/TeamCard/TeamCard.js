@@ -1,5 +1,4 @@
 import styles from './TeamCard.module.css';
-import image from '../../../../../assets/images/teamimage.png';
 import teamimage1 from '../../../../../assets/images/teamimage1.png';
 
 const TeamCard = (props) => {
