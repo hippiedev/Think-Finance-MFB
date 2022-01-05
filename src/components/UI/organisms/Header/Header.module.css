@@ -34,5 +34,6 @@
     }
     #burgerIcon {
         display: flex;
+        cursor: pointer;
     }
 }
