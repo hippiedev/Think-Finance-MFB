@@ -5,4 +5,12 @@
     top: 100px;
     background: #012C7F;
     margin-top: 96px;
+    padding: 117px 156px;
+    color: #fff;
+}
+
+.LoanApplication h2 {
+    font-size: 28px;
+    font-weight: 600;
+    text-align: center;
 }
