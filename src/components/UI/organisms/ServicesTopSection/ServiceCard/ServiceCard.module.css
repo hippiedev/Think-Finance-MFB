@@ -46,7 +46,7 @@
     padding-bottom: 8px;
 }
 
-@media(max-width: 768px) {
+@media(max-width: 1000px) {
     .Details {
         display: none;
     }
