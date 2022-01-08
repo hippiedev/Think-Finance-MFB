@@ -1,0 +1,35 @@
+import { Grid } from '@mui/material';
+import styles from './LoanServices.module.css';
+import ServiceCard from './ServiceCard/ServiceCard';
+
+const LoanServices = () => {
+    return (
+      <div className={styles.LoanServices}>
+        <Grid container spacing={3}>
+          <Grid item xs={12} sm={6} lg={4}>
+            <div className={styles.Text}>
+              Open an <span>account</span> and dive into a world of
+              opportunities.
+            </div>
+          </Grid>
+          <Grid item xs={12} sm={6} lg={4}>
+              <ServiceCard popular />
+          </Grid>
+          <Grid item xs={12} sm={6} lg={4}>
+              <ServiceCard />
+          </Grid>
+          <Grid item xs={12} sm={6} lg={4}>
+              <ServiceCard />
+          </Grid>
+          <Grid item xs={12} sm={6} lg={4}>
+              <ServiceCard popular />
+          </Grid>
+          <Grid item xs={12} sm={6} lg={4}>
+              <ServiceCard />
+          </Grid>
+        </Grid>
+      </div>
+    );
+}
+
+export default LoanServices
