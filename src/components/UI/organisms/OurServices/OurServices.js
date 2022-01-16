@@ -9,30 +9,43 @@ const OurServices = () => {
     <div className={styles.OurServices}>
       <h5>Our Services</h5>
       <Grid container spacing={4}>
-        <Grid item xs={12} sm={6} lg={4}>  
-        <div className={styles.TextCard}>
-          <h3>Need a Loan</h3>
-          <p>
-            Do you need money to boost your business, buy a new car, pay school
-            fees? We can offer you loans up to ₦5,000,000, conveniently spread
-            over 3-12 months with a flexible enough payment plan.
-          </p>
-          <div className={styles.textbuttonwrap}><TextButton>View all loan options <img src={right} alt="" /></TextButton></div>
-        </div></Grid>
-        <Grid item xs={12} sm={6} lg={4}><Card color="green" /></Grid>
-        <Grid item xs={12} sm={6} lg={4}><Card color="" /></Grid>
-        <Grid item xs={12} sm={6} lg={4}><Card color="" /></Grid>
-        <Grid item xs={12} sm={6} lg={4}><Card color="green" /></Grid>
-        <Grid item xs={12} sm={6} lg={4}><div className={styles.TextCard2}>
-            <h3>Come bank with us.</h3>
-            <p>We offer a variety of accounts that are tailored just for you.</p>
-            <TextButton style={{float: 'right'}}>View All Loans</TextButton>
-            </div></Grid>
-        
-        
-        
-        
+        <Grid item xs={12} sm={6} lg={4}>
+          <div className={styles.TextCard}>
+            <h3>Need a Loan</h3>
+            <p>
+              Do you need money to boost your business, buy a new car, pay
+              school fees? We can offer you loans up to ₦5,000,000, conveniently
+              spread over 3-12 months with a flexible enough payment plan.
+            </p>
+            <div className={styles.textbuttonwrap}>
+              <TextButton>
+                View all loan options <img src={right} alt="" />
+              </TextButton>
+            </div>
+          </div>
         </Grid>
+        <Grid item xs={12} sm={6} lg={4}>
+          <Card color="green" />
+        </Grid>
+        <Grid item xs={12} sm={6} lg={4}>
+          <Card color="" />
+        </Grid>
+        <Grid item xs={12} sm={6} lg={4}>
+          <Card color="" />
+        </Grid>
+        <Grid item xs={12} sm={6} lg={4}>
+          <Card color="green" />
+        </Grid>
+        <Grid item xs={12} sm={6} lg={4}>
+          <div className={styles.TextCard2}>
+            <h3>Come bank with us.</h3>
+            <p>
+              We offer a variety of accounts that are tailored just for you.
+            </p>
+            <TextButton style={{ float: "right" }}>View All Loans</TextButton>
+          </div>
+        </Grid>
+      </Grid>
     </div>
   );
 };

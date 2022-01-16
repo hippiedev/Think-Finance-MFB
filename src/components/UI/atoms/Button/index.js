@@ -1,7 +1,9 @@
 import styles from "./Button.module.css";
+import {Link} from 'react-router-dom';
 
 export const Button = (props) => {
   return (
+    <Link to={props.linkPath ? props.linkPath : '/:currentPage'}>
     <button
       style={{
         borderRadius: props.noBorderRadius ? "0px" : null,
@@ -14,6 +16,7 @@ export const Button = (props) => {
     >
       {props.children}
     </button>
+    </Link>
   );
 };
 

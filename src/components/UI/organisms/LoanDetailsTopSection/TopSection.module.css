@@ -1,0 +1,43 @@
+.TopSection {
+    position: relative;
+    top: 100px;
+    height: 327px;
+    width: 100%;
+    padding: 134.5px 156px;
+    background: url('../../../../assets/images/loanhero.jpg');
+}
+.TopSection h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: #fff;
+}
+
+@media(max-width: 1100px) {
+    .TopSection {
+        padding: 134.5px 41.5px;
+    }
+}
+
+@media(max-width: 768px) {
+    .TopSection {
+       height: 607px;
+       padding: 0;
+       background: url('../../../../assets/images/tableheroloan.jpg');
+    }
+    .TopSection h1 {
+        text-align: center;
+        line-height: 607px
+    }
+}
+@media(max-width: 500px) {
+    .TopSection {
+       height: 534px;
+       padding: 0;
+       background: url('../../../../assets/images/tableheroloan.jpg');
+    }
+    .TopSection h1 {
+        text-align: center;
+        line-height: 534px;
+    }
+}
+
