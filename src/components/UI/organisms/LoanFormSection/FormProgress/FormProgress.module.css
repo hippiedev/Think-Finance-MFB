@@ -1,5 +1,5 @@
 .FormProgress {
-    width: fit-content;
+    width: 100%;
     height: fit-content;
     display: flex;
     flex-direction: row;
@@ -8,7 +8,7 @@
 }
 
 .ProgressBar {
-    width: 96px;
+    width: 20%;
     height: 6px;
     background: #C4C4C4;
     margin-right: 24px;
