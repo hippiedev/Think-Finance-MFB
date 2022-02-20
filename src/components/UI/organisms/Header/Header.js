@@ -3,7 +3,7 @@ import { useState } from 'react';
 import NavLinks from '../../molecules/NavLinks/NavLinks';
 import burger from '../../../../assets/icons/burger.svg';
 import MobileMenu from '../../molecules/MobileMenu/MobileMenu';
-import { Link } from 'react-router-dom';
+import Logo from '../../atoms/Logo/Logo';
 
 const Header = () => {
     const [menu, showMenu] = useState(false);
@@ -15,9 +15,7 @@ const Header = () => {
     return (
       <>
         <div className={styles.Header}>
-          <Link to="/">
-            <div className={styles.Logo}>TF LOGO</div>
-          </Link>
+          <Logo />
           <NavLinks />
           <img
             id={styles.burgerIcon}

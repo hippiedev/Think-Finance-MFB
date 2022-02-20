@@ -1,0 +1,21 @@
+.FormProgress {
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 60px;
+}
+
+.ProgressBar {
+    width: 96px;
+    height: 6px;
+    background: #C4C4C4;
+    margin-right: 24px;
+}
+.ProgressBar:last-child {
+    margin-right: 0;
+}
+.active {
+    background: #000;
+}

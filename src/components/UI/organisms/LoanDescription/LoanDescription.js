@@ -30,7 +30,7 @@ const LoanDescription = () => {
             aliquet pretium, nibh ut sagittis fermentum.
           </p>
           <div className={styles.ButtonWrap}>
-            <Button buttonStyles={{ padding: "16px 30.5px", fontSize: "16px" }}>
+            <Button linkPath="/loans/apply" buttonStyles={{ padding: "16px 30.5px", fontSize: "16px" }}>
               Apply For Loan
             </Button>
           </div>

@@ -1,0 +1,12 @@
+.LoanSideBar {
+    width: 400px;
+    height: 120vh !important;
+    background: url('../../../../assets//images/formimage.jpg');
+    background-size: cover;
+}
+
+@media(max-width: 768px) {
+    .LoanSideBar {
+        display: none;
+    }
+}
