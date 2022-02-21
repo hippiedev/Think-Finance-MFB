@@ -1,6 +1,8 @@
 .FormSection {
     padding: 65px 96px;
     height: fit-content;
+    position: relative;
+    width: 100%;
 }
 
 .FormDetails {
@@ -11,19 +13,23 @@
     font-size: 32px;
     font-weight: 600;
     margin-bottom: 23.47px;
+    transition: 0.5s ease-in-out;
 }
 .FormDetails p {
     font-size: 16px;
     line-height: 24px;
     font-weight: 400;
     letter-spacing: 0.5px;
+    transition: 0.5s ease-in-out;
 }
 .FormGroup {
     display: flex;
     flex-direction: column;
     margin-top: 48.09px;
     height: fit-content;
-    width: 100%;
+    width: 80%;
+    transition: 0.4s ease-in;
+    position: absolute;
 }
 .FormGroup input { 
   margin-bottom: 36px;
@@ -38,11 +44,22 @@
 .InputWrap input:first-child {
     margin-right: 24px;
 }
+.BusinessInfo {
+    transform: translate(-200%, 0%);
+    z-index: -1;
+}
+
+@media(max-width: 1000px) {
+    .FormSection {
+        padding: 30px;
+    }
+}
 
 @media(max-width: 768px) {
     .FormSection {
         padding: 30px;
     }
+    
     .InputWrap input:first-child {
         margin: 0;
         margin-bottom: 36px;

@@ -1,14 +1,13 @@
 import styles from './FormProgress.module.css';
 
-function FormProgress() {
-    let activeToggle = 'active'
+function FormProgress(props) {
   return (
     <div className={styles.FormProgress}>
-      <div className={[styles.ProgressBar, styles[activeToggle]].join(" ")}></div>
-      <div className={styles.ProgressBar}></div>
-      <div className={styles.ProgressBar}></div>
-      <div className={styles.ProgressBar}></div>
-      <div className={styles.ProgressBar}></div>
+      <div style={{background: props.formStep === "client-info" ? '#000': null}} className={styles.ProgressBar}></div>
+      <div style={{background: props.formStep === "personal-info" ? '#000': null}} className={styles.ProgressBar}></div>
+      <div style={{background: props.formStep === "business-info" ? '#000': null}} className={styles.ProgressBar}></div>
+      <div style={{background: props.formStep === "kin-info" ? '#000': null}} className={styles.ProgressBar}></div>
+      <div style={{background: props.formStep === "other-info" ? '#000': null}} className={styles.ProgressBar}></div>
     </div>
   );
 }

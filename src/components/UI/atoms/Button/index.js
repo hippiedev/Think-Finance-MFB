@@ -1,10 +1,10 @@
 import styles from "./Button.module.css";
-import {Link, withRouter} from 'react-router-dom';
+import {withRouter} from 'react-router-dom';
 
 export const Button = withRouter((props) => {
   return (
-    <Link to={props.linkPath ? props.linkPath : '/'}>
     <button
+      onClick={props.clicked}
       style={{
         borderRadius: props.noBorderRadius ? "0px" : null,
         border: props.outlined ? "1px solid #000" : null,
@@ -16,7 +16,6 @@ export const Button = withRouter((props) => {
     >
       {props.children}
     </button>
-    </Link>
   );
 });
 
