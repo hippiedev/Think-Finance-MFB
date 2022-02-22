@@ -26,6 +26,7 @@
 .TextCard2 {
     height: fit-content;
     text-align: right;
+    margin: 20px 0px;
 }
 .TextCard h3 {
     font-size: 45px;
