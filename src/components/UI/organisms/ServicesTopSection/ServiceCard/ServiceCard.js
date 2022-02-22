@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Button } from '../../../atoms/Button';
 import styles from './ServiceCard.module.css';
 
@@ -32,8 +33,8 @@ const ServiceCard = (props) => {
           <div style={{ color: props.popular ? "#4D0000" : "#012C7F" }}>
             10%
           </div>
+          <Link to="/loans/consumer-loans">
           <Button
-          linkPath="/loans/consumer-loans"
             buttonStyles={{
               borderColor: props.popular ? "#620D0D" : "#012C7F",
               color: props.popular ? "#620D0D" : "#012C7F",
@@ -43,6 +44,7 @@ const ServiceCard = (props) => {
           >
             Apply Now
           </Button>
+          </Link>
         </div>
         <div
           style={{

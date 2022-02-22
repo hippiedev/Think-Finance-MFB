@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Button } from '../../atoms/Button'
 import styles from './LoanDescription.module.css'
 
@@ -30,9 +31,11 @@ const LoanDescription = () => {
             aliquet pretium, nibh ut sagittis fermentum.
           </p>
           <div className={styles.ButtonWrap}>
-            <Button linkPath="/loans/apply" buttonStyles={{ padding: "16px 30.5px", fontSize: "16px" }}>
+            <Link to="/loans/apply">
+            <Button buttonStyles={{ padding: "16px 30.5px", fontSize: "16px" }}>
               Apply For Loan
             </Button>
+            </Link>
           </div>
         </div>
         <div className={styles.Features}>
