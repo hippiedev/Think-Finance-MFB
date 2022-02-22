@@ -67,7 +67,7 @@ function FormSection() {
         <h2>{formTitle}</h2>
         <p>{formInfo}</p>
       </div>
-
+      <div className={styles.FormWrap}>
       <div
         style={{
           transform:
@@ -177,6 +177,7 @@ function FormSection() {
           <LoanInput placeholder="Placeholder" />
         </div>
         <Button clicked={() => setFormType("client-info")}>Submit</Button>
+      </div>
       </div>
     </div>
   );

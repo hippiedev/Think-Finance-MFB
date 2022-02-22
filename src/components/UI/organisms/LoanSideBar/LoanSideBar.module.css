@@ -1,6 +1,6 @@
 .LoanSideBar {
     width: 400px;
-    height: 135vh !important;
+    height: 130vh;
     background: url('../../../../assets//images/formimage.jpg');
     background-size: cover;
     z-index: 100;
