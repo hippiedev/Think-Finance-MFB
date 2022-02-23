@@ -7,7 +7,7 @@ import FormProgress from "./FormProgress/FormProgress";
 import styles from "./FormSection.module.css";
 
 function FormSection() {
-  const [formType, setFormType] = useState("client-info");
+  const [formType, setFormType] = useState("personal-info");
 
   const [value, setValue] = useState({
     age: {
@@ -28,43 +28,36 @@ function FormSection() {
 
   const formStepHandler = (step) => {
     if (step === "first") {
-      setFormType("client-info");
-    } else if (step === "second") {
       setFormType("personal-info");
+    } else if (step === "second") {
+      setFormType("residential-info");
     } else if (step === "third") {
       setFormType("business-info");
     } else if (step === "fourth") {
-      setFormType("kin-info");
-    } else if (step === "fifth") {
-      setFormType("other-info");
+      setFormType("documents");
     }
   };
   let formTitle;
   let formInfo;
 
   switch (formType) {
-    case "client-info":
-      formTitle = "Client Information";
+    case "personal-info":
+      formTitle = "Personal Information";
       formInfo =
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pretium nulla facilisi varius lobortis amet tincidunt massa amet molestie.";
       break;
-    case "personal-info":
-      formTitle = "Personal Info";
+    case "residential-info":
+      formTitle = "Residential Information";
       formInfo =
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pretium nulla facilisi varius lobortis amet tincidunt massa amet molestie.";
       break;
     case "business-info":
-      formTitle = "Business Info";
+      formTitle = "Business Information";
       formInfo =
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pretium nulla facilisi varius lobortis amet tincidunt massa amet molestie.";
       break;
-    case "kin-info":
-      formTitle = "Spouse / Next of Kin Information";
-      formInfo =
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pretium nulla facilisi varius lobortis amet tincidunt massa amet molestie.";
-      break;
-    case "other-info":
-      formTitle = "Other Information";
+    case "documents":
+      formTitle = "Documents Upload";
       formInfo =
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pretium nulla facilisi varius lobortis amet tincidunt massa amet molestie.";
       break;
@@ -84,8 +77,8 @@ function FormSection() {
       <div className={styles.FormWrap}>
         <div
           style={{
-            zIndex: formType === "client-info" ? 10 : -1,
-            transform: formType === "client-info" ? "scale(1)" : "scale(0)",
+            zIndex: formType === "personal-info" ? 10 : -1,
+            transform: formType === "personal-info" ? "scale(1)" : "scale(0)",
           }}
           className={[styles.FormGroup, styles.BusinessInfo].join(" ")}
         >
@@ -115,32 +108,32 @@ function FormSection() {
           <SelectInput
             value={value.age.value}
             setValue={setValue}
-            placeholder="Type of House"
+            placeholder="Gender"
             handleChange={handleChange}
           />
           <SelectInput
             value={value.age.value}
             setValue={setValue}
-            placeholder="placeholder"
+            placeholder="Marital Status"
             handleChange={handleChange}
           />
           <SelectInput
             value={value.age.value}
             setValue={setValue}
-            placeholder="placeholder"
+            placeholder="Education Level"
             handleChange={handleChange}
           />
-          <LoanInput placeholder="Placeholder" />
+          <LoanInput placeholder="Occupation" />
           <SelectInput
             value={value.age.value}
             setValue={setValue}
-            placeholder="placeholder"
+            placeholder="How did you know about Think Finance?"
             handleChange={handleChange}
           />
           <Button
             clicked={() => {
               window.scrollTo(0, 0);
-              setFormType("personal-info");
+              setFormType("residential-info");
             }}
           >
             Personal Information
@@ -149,8 +142,8 @@ function FormSection() {
 
         <div
           style={{
-            zIndex: formType === "personal-info" ? 10 : -1,
-            transform: formType === "personal-info" ? "scale(1)" : "scale(0)",
+            zIndex: formType === "residential-info" ? 10 : -1,
+            transform: formType === "residential-info" ? "scale(1)" : "scale(0)",
           }}
           className={[styles.FormGroup, styles.PersonalInfo].join(" ")}
         >
@@ -194,7 +187,7 @@ function FormSection() {
           <Button
             clicked={() => {
               window.scrollTo(0, 0);
-              setFormType("kin-info");
+              setFormType("documents");
             }}
           >
             Spouse/Next of Kin Information
@@ -203,8 +196,8 @@ function FormSection() {
 
         <div
           style={{
-            zIndex: formType === "kin-info" ? 10 : -1,
-            transform: formType === "kin-info" ? "scale(1)" : "scale(0)",
+            zIndex: formType === "documents" ? 10 : -1,
+            transform: formType === "documents" ? "scale(1)" : "scale(0)",
           }}
           className={[styles.FormGroup, styles.BusinessInfo].join(" ")}
         >
@@ -219,7 +212,7 @@ function FormSection() {
           <Button
             clicked={() => {
               window.scrollTo(0, 0);
-              setFormType("client-info");
+              setFormType("personal-info");
             }}
           >
             Other Information

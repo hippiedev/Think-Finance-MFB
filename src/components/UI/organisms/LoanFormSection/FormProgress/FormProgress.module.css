@@ -6,9 +6,12 @@
     justify-content: space-between;
     margin-top: 60px;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
 }
 .FormProgress:focus {
     background: none;
+    outline: none;
 }
 .ProgressBar {
     width: 20%;

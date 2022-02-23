@@ -18,6 +18,7 @@
   padding: 12px 14px;
   outline: none;
   margin-bottom: 36px;
+  font-size: 1rem;
 }
 .LoanSelect {
   border: none;
@@ -30,5 +31,4 @@
 .LoanInput::placeholder, #SelectLabel, .LoanSelect::placeholder {
   color: #6D7592;
   font-size: 16px;
-  text-transform: capitalize;
 }

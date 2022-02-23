@@ -17,6 +17,7 @@ export const SelectDate = (props) => {
       <DatePicker
         label={placeholder}
         value={value}
+        openTo="year"
         onChange={(newValue) => {handleChange(newValue)}}
         renderInput={(params) => <TextField style={{marginBottom: "36px"}} size="small" className={styles.LoanSelect} {...params} />}
       />
