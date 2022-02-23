@@ -7,7 +7,9 @@
     margin-top: 60px;
     cursor: pointer;
 }
-
+.FormProgress:focus {
+    background: none;
+}
 .ProgressBar {
     width: 20%;
     height: 6px;

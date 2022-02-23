@@ -1,10 +1,11 @@
 import styles from './Logo.module.css';
 import {Link} from 'react-router-dom';
+import logo from '../../../../assets/images/logo.png';
 
 const Logo = () => {
   return (
     <Link to="/">
-            <div className={styles.Logo}>TF LOGO</div>
+            <img className={styles.Logo} src={logo} alt="" />
           </Link>
   )
 }
