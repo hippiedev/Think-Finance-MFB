@@ -28,7 +28,7 @@ export const SelectDate = (props) => {
 }
 
 export const SelectInput = (props) => {
-  const {handleChange, value, placeholder} = props
+  const {handleChange, value, placeholder, options, selectType} = props
 
   return (
     <div>
@@ -37,7 +37,8 @@ export const SelectInput = (props) => {
         <Select
           className={styles.LoanSelect}
           labelId="select"
-          id="select"
+          id={selectType}
+          name={selectType}
           value={value}
           label={placeholder}
           onChange={handleChange}
@@ -45,9 +46,9 @@ export const SelectInput = (props) => {
           <MenuItem value="">
             <em>None</em>
           </MenuItem>
-          <MenuItem value={10}>Ten</MenuItem>
-          <MenuItem value={20}>Twenty</MenuItem>
-          <MenuItem value={30}>Thirty</MenuItem>
+          {options.map(option => {
+            return <MenuItem value={option}>{option}</MenuItem>
+          })}
         </Select>
       </FormControl>
     </div>
