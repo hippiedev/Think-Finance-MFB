@@ -15,11 +15,13 @@ export const SelectDate = (props) => {
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
       <DatePicker
+        disableFuture
+        views={props.type === "month-year" ? ['year', 'month'] : ['year', 'month', 'day']}
         label={placeholder}
         value={value}
         openTo="year"
         onChange={(newValue) => {handleChange(newValue)}}
-        renderInput={(params) => <TextField style={{marginBottom: "36px"}} size="small" className={styles.LoanSelect} {...params} />}
+        renderInput={(params) => <TextField {...props} size="small" className={styles.DateInput} {...params} />}
       />
     </LocalizationProvider>
   );

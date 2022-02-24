@@ -87,7 +87,7 @@ function FormSection() {
             <LoanInput type="text" name="midname" placeholder="Middle Name & Last Name" />
           </div>
           <div style={{display: "flex"}}>
-          <div style={{float: "left"}} className={styles.SelectWrap}>
+          <div  className={styles.SelectWrap}>
             <SelectInput
               value={value.age.value}
               setValue={setValue}
@@ -95,7 +95,7 @@ function FormSection() {
               handleChange={handleChange}
             />
           </div>
-          <div style={{float: "right"}} className={styles.SelectWrap}>
+          <div className={styles.SelectWrap}>
             <SelectInput
               value={value.age.value}
               setValue={setValue}
@@ -147,17 +147,48 @@ function FormSection() {
           }}
           className={[styles.FormGroup, styles.PersonalInfo].join(" ")}
         >
-          <LoanInput placeholder="Placeholder" />
+          <LoanInput type="text" name="address" placeholder="Full Residential Address" />
 
-          <div className={styles.InputWrap}>
-            <LoanInput placeholder="Placeholder" />
-            <LoanInput placeholder="Placeholder" />
+          <div style={{display: "flex"}}>
+          <div  className={styles.SelectWrap}>
+            <SelectInput
+              value={value.age.value}
+              setValue={setValue}
+              placeholder="Nationality"
+              handleChange={handleChange}
+            />
           </div>
-          <LoanInput placeholder="Placeholder" />
-          <LoanInput placeholder="Placeholder" />
-          <div className={styles.InputWrap}>
-            <LoanInput placeholder="Placeholder" />
-            <LoanInput placeholder="Placeholder" />
+          <div className={styles.SelectWrap}>
+            <SelectInput
+              value={value.age.value}
+              setValue={setValue}
+              placeholder="State of Origin"
+              handleChange={handleChange}
+            />
+          </div>
+          </div>
+          <LoanInput type="text" name="landmark" placeholder="Landmark" />
+          <SelectInput
+              value={value.age.value}
+              setValue={setValue}
+              placeholder="Type of House"
+              handleChange={handleChange}
+            />
+          <div style={{display: "flex", flexDirection: 'row'}}>
+            <SelectDate
+              style={{marginRight: '3%', width: "50%"}}
+              value={value.date.value}
+              type="month-year"
+              placeholder="Living Since When?"
+              handleChange={handleDateChange}
+            />
+            <LoanInput
+              name="phone"
+              type="tel"
+              pattern="[0-9]{4}-[0-9]{3}-[0-9]{4}"
+              placeholder="Phone Number"
+              required
+            />
           </div>
           <Button
             clicked={() => {

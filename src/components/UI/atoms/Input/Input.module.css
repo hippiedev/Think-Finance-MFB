@@ -18,9 +18,10 @@
   padding: 12px 14px;
   outline: none;
   margin-bottom: 36px;
+  height: 40px;
   font-size: 1rem;
 }
-.LoanSelect {
+.LoanSelect, .DateInput {
   border: none;
   background: rgba(0, 0, 0, 0.1);
   box-shadow: inset 4px 0px 0px rgba(0, 0, 0, 0.5);
@@ -28,7 +29,10 @@
   outline: none;
   flex: 1;
 }
+.DateInput {
+  margin-bottom: 36px !important;
+}
 .LoanInput::placeholder, #SelectLabel, .LoanSelect::placeholder {
   color: #6D7592;
-  font-size: 16px;
+  font-size: 1rem;
 }
