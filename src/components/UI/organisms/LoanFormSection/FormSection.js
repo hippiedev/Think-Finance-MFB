@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useFormik } from "formik";
-import * as Yup from "yup";
+// import * as Yup from "yup";
 
 import { Button } from "../../atoms/Button";
 import { LoanInput, SelectDate, SelectInput } from "../../atoms/Input/Input";
@@ -10,12 +10,27 @@ import styles from "./FormSection.module.css";
 
 function FormSection() {
   const [formType, setFormType] = useState("personal-info");
+  const [date, setDate] = useState({dateOfBirth: null, livingSinceWhen: null, ageOfBusiness: null});
+  const handleDateChange = (value) => {
+        setDate({...date, dateOfBirth: value})
+  }
+  const dateChangeHandler = (value) => {
+        setDate({...date, livingSinceWhen: value})
+  }
+  const changeDateHandler = (value) => {
+        setDate({...date, ageOfBusiness: value})
+        console.log(date)
+  }
 
-  const inputData = {
+  const selectOptions = {
     gender: ['Male', 'Female', 'Other'],
     maritalStatus: ['Married', 'Widowed', 'Divorced', 'Seperated', 'Single'],
     educationLevel: ['Graduate', 'Technical', 'Secondary', 'Primary', 'None'],
-    howDidYouKnowAboutTF: ['Recommendation', 'Advertisement', 'Loan Officer Visit', 'Brochures', 'Other']
+    howDidYouKnowAboutTF: ['Recommendation', 'Advertisement', 'Loan Officer Visit', 'Brochures', 'Other'],
+    typeOfHouse: ['Rented', 'Family', 'Mortgaged', 'Own House', 'Others'],
+    businessType: ['Sole Proprietorship', 'Enterprise', 'Patnership', 'Cooperate'],
+    economicSector: ['Trade/Retail', 'Service', 'Manufacturing', 'Mixed'],
+    typeOfEstablishment: ['Market', 'ShoppingComplex', 'Regular Temporary Market', 'Association', 'Independent Establishment']
   }
 
   const initialValues = {
@@ -23,30 +38,34 @@ function FormSection() {
     othernames: "",
     nationality: "",
     stateOfOrigin: "",
-    dateOfBirth: null,
     gender: "",
     maritalStatus: "",
     educationLevel: "",
     occupation: "",
     howDidYouKnowAboutTF: "",
-
+    address: "",
+    country: "",
+    state: "",
+    landmark: "",
+    typeOfHouse: "",
+    phone: "",
+    businessName: "",
+    businessType: "",
+    economicSector: "",
+    typeOfEstablishment: "",
+    businessAddress: "",
+    businessPhone: "",
   }
 
   const onSubmit = (values) => {
+    const submitValues = {...values, ...date}
+    console.log(submitValues);
     setFormType('personal-info')
   };
-
-  const validationSchema = Yup.object({
-    email: Yup.string()
-      .email("invalid email format")
-      .required("This is a required field"),
-    password: Yup.string().required("No password provided."),
-  });
-
+  
   const formik = useFormik({
     initialValues,
     onSubmit,
-    validationSchema,
   });
 
   const formStepHandler = (step) => {
@@ -139,16 +158,16 @@ function FormSection() {
             />
           </div>
           <SelectDate
-            value={formik.values.dateOfBirth}
+            value={date.dateOfBirth}
             placeholder="Date of Birth"
             name="dateOfBirth"
-            handleChange={formik.handleChange}
+            handleChange={handleDateChange}
           />
           <SelectInput
             value={formik.values.gender}
             placeholder="Gender"
             selectType="gender"
-            options={inputData.gender}
+            options={selectOptions.gender}
             handleChange={formik.handleChange}
           />
           <SelectInput
@@ -156,13 +175,13 @@ function FormSection() {
             placeholder="Marital Status"
             selectType="maritalStatus"
             handleChange={formik.handleChange}
-            options={inputData.maritalStatus}
+            options={selectOptions.maritalStatus}
           />
           <SelectInput
             value={formik.values.educationLevel}
             placeholder="Education Level"
             selectType="educationLevel"
-            options = {inputData.educationLevel}
+            options={selectOptions.educationLevel}
             handleChange={formik.handleChange}
           />
           <LoanInput
@@ -173,7 +192,7 @@ function FormSection() {
           />
           <SelectInput
             value={formik.values.howDidYouKnowAboutTF}
-            options={inputData.howDidYouKnowAboutTF}
+            options={selectOptions.howDidYouKnowAboutTF}
             placeholder="How Did You Know About Think Finance?"
             handleChange={formik.handleChange}
             selectType="howDidYouKnowAboutTF"
@@ -200,43 +219,52 @@ function FormSection() {
             type="text"
             name="address"
             placeholder="Full Residential Address"
+            value={formik.values.address}
+            onChange={formik.handleChange}
           />
 
-          <div style={{ display: "flex" }}>
-            <div className={styles.SelectWrap}>
-              <SelectInput
-              options={inputData.gender}
-                value={formik.values.firstname}
-                placeholder="Nationality"
-                handleChange={formik.handleChange}
-              />
-            </div>
-            <div className={styles.SelectWrap}>
-              <SelectInput
-              options={inputData.gender}
-                value={formik.values.firstname}
-                placeholder="State of Origin"
-                handleChange={formik.handleChange}
-              />
-            </div>
+          <div className={styles.InputWrap}>
+            <LoanInput
+              type="text"
+              name="country"
+              value={formik.values.country}
+              onChange={formik.handleChange}
+              placeholder="Country"
+            />
+            <LoanInput
+              type="text"
+              name="state"
+              value={formik.values.state}
+              onChange={formik.handleChange}
+              placeholder="State"
+            />
           </div>
-          <LoanInput type="text" name="landmark" placeholder="Landmark" />
+          <LoanInput
+            type="text"
+            value={formik.values.landmark}
+            onChange={formik.handleChange}
+            name="landmark"
+            placeholder="Landmark"
+          />
           <SelectInput
-            value={formik.values.firstname}
-            options={inputData.gender}
+            value={formik.values.typeOfHouse}
             placeholder="Type of House"
             handleChange={formik.handleChange}
+            selectType="typeOfHouse"
+            options={selectOptions.typeOfHouse}
           />
           <div>
             <SelectDate
               style={{ marginRight: "3%", width: "48.5%" }}
-              value={formik.values.dateOfBirth}
+              value={date.livingSinceWhen}
               type="month-year"
               placeholder="Living Since When?"
-              handleChange={formik.handleChange}
+              handleChange={dateChangeHandler}
             />
             <LoanInput
               style={{ width: "48.5%" }}
+              value={formik.values.phone}
+              onChange={formik.handleChange}
               name="phone"
               type="tel"
               pattern="[0-9]{4}-[0-9]{3}-[0-9]{4}"
@@ -255,6 +283,7 @@ function FormSection() {
         </div>
 
         <div
+        onSubmit={formik.handleSubmit}
           style={{
             zIndex: formType === "business-info" ? 10 : -1,
             transform: formType === "business-info" ? "scale(1)" : "scale(0)",
@@ -263,63 +292,64 @@ function FormSection() {
         >
           <LoanInput
             type="text"
-            name="business"
+            name="businessName"
+            value={formik.values.businessName}
+            onChange={formik.handleChange}
             placeholder="Name of Business"
           />
           <div style={{ display: "flex" }}>
             <div className={styles.SelectWrap}>
               <SelectInput
-                value={formik.values.firstname}
-                options={inputData.gender}
+                value={formik.values.businessType}
+                options={selectOptions.businessType}
                 placeholder="Business Type"
                 handleChange={formik.handleChange}
+                selectType="businessType"
               />
             </div>
             <div className={styles.SelectWrap}>
               <SelectInput
-                value={formik.values.firstname}
-                options={inputData.gender}
+                value={formik.values.economicSector}
+                options={selectOptions.economicSector}
                 placeholder="Economic Sector"
                 handleChange={formik.handleChange}
+                selectType="economicSector"
               />
             </div>
           </div>
           <SelectInput
-            value={formik.values.firstname}
-            options={inputData.gender}
-            placeholder="Business Type"
-            handleChange={formik.handleChange}
-          />
-          <SelectInput
-            value={formik.values.firstname}
-            options={inputData.gender}
+            value={formik.values.typeOfEstablishment}
+            options={selectOptions.typeOfEstablishment}
             placeholder="Type of Establishment"
             handleChange={formik.handleChange}
+            selectType="typeOfEstablishment"
           />
           <LoanInput
             type="text"
-            name="address"
+            value={formik.values.businessAddress}
+            onChange={formik.handleChange}
+            name="businessAddress"
             placeholder="Business Full Address"
           />
 
           <SelectDate
-            value={formik.values.dateOfBirth}
+            value={date.ageOfBusiness}
             type="month-year"
             placeholder="Age of Business"
-            handleChange={formik.handleChange}
+            handleChange={changeDateHandler}
           />
           <LoanInput
-            name="phone"
+            name="businessPhone"
             type="tel"
+            value={formik.values.businessPhone}
+            onChange={formik.handleChange}
             pattern="[0-9]{4}-[0-9]{3}-[0-9]{4}"
             placeholder="Business Phone Number"
             required
           />
           <Button
-            clicked={() => {
-              window.scrollTo(0, 0);
-              setFormType("documents");
-            }}
+            clicked={formik.handleSubmit}
+            type="submit"
           >
             Documents Upload
           </Button>

@@ -1,16 +1,25 @@
 import styles from "./Input.module.css";
+import { makeStyles } from "@mui/styles";
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
-import * as React from 'react';
 import TextField from '@mui/material/TextField';
 import AdapterDateFns from '@mui/lab/AdapterDateFns';
 import LocalizationProvider from '@mui/lab/LocalizationProvider';
 import DatePicker from '@mui/lab/DatePicker';
 
+const useStyles = makeStyles({
+  root: {
+    outline: 'none',
+    border: 'none',
+    fontFamily: 'IBM Plex Sans'
+  }
+})
+
 export const SelectDate = (props) => {
-  const {handleChange, value, placeholder} = props
+  const {handleChange, value, placeholder} = props;
+  const classes = useStyles();
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -21,7 +30,7 @@ export const SelectDate = (props) => {
         value={value}
         openTo="year"
         onChange={(newValue) => {handleChange(newValue)}}
-        renderInput={(params) => <TextField {...props} size="small" className={styles.DateInput} {...params} />}
+        renderInput={(params) => <TextField style={props.style} size="small" className={[styles.DateInput, classes.root].join(' ')} {...params} />}
       />
     </LocalizationProvider>
   );
@@ -30,12 +39,14 @@ export const SelectDate = (props) => {
 export const SelectInput = (props) => {
   const {handleChange, value, placeholder, options, selectType} = props
 
+  const classes = useStyles()
+
   return (
     <div>
-      <FormControl size="small" style={{width: "100%", marginBottom: "36px", padding: 0}}>
+      <FormControl className={classes.root} size="small" style={{width: "100%", marginBottom: "36px", padding: 0}}>
         <InputLabel id={styles.SelectLabel}>{placeholder}</InputLabel>
         <Select
-          className={styles.LoanSelect}
+          className={[styles.LoanSelect, classes.root].join(' ')}
           labelId="select"
           id={selectType}
           name={selectType}
@@ -47,7 +58,7 @@ export const SelectInput = (props) => {
             <em>None</em>
           </MenuItem>
           {options.map(option => {
-            return <MenuItem value={option}>{option}</MenuItem>
+            return <MenuItem id={styles.SelectLabel} key={Math.random()} value={option}>{option}</MenuItem>
           })}
         </Select>
       </FormControl>

@@ -13,6 +13,7 @@ export const Button = withRouter((props) => {
         ...props.buttonStyles,
       }}
       className={styles.Button}
+      type={props.type}
     >
       {props.children}
     </button>

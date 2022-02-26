@@ -12,7 +12,7 @@
 
 .LoanInput {
   border: none;
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.071);
   box-shadow: inset 4px 0px 0px rgba(0, 0, 0, 0.5);
   border-radius: 4px;
   padding: 12px 14px;
@@ -21,18 +21,26 @@
   height: 40px;
   font-size: 1rem;
 }
-.LoanSelect, .DateInput {
-  border: none;
-  background: rgba(0, 0, 0, 0.1);
+.LoanSelect,
+.DateInput {
+  border: none !important;
+  background: rgba(0, 0, 0, 0.071);
   box-shadow: inset 4px 0px 0px rgba(0, 0, 0, 0.5);
   border-radius: 4px;
-  outline: none;
+  outline: none !important;
   flex: 1;
 }
 .DateInput {
   margin-bottom: 36px !important;
 }
-.LoanInput::placeholder, #SelectLabel, .LoanSelect::placeholder {
-  color: #6D7592;
+.LoanInput::placeholder,
+#SelectLabel,
+.LoanSelect::placeholder,
+.DateInput::placeholder {
+  color: #6d7592;
   font-size: 1rem;
+  font-family: "IBM Plex Sans";
+}
+#SelectLabel {
+  color: #3c4152;
 }
