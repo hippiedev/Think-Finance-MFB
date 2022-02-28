@@ -52,7 +52,7 @@
     flex-direction: row;
     justify-content: space-between;
 }
-.InputWrap input:first-child {
+.InputWrap div:first-child {
     margin-right: 3%;
 }
 
@@ -68,9 +68,8 @@
         padding: 30px;
     }
     
-    .InputWrap input:first-child {
-        margin: 0;
-        margin-bottom: 36px;
+    .InputWrap div:first-child {
+        margin-right: 0;
     }
     .InputWrap {
         flex-direction: column;

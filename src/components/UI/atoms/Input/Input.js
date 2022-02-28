@@ -8,6 +8,7 @@ import TextField from '@mui/material/TextField';
 import AdapterDateFns from '@mui/lab/AdapterDateFns';
 import LocalizationProvider from '@mui/lab/LocalizationProvider';
 import DatePicker from '@mui/lab/DatePicker';
+import { FormHelperText } from "@mui/material";
 
 const useStyles = makeStyles({
   root: {
@@ -43,7 +44,7 @@ export const SelectInput = (props) => {
 
   return (
     <div>
-      <FormControl className={classes.root} size="small" style={{width: "100%", marginBottom: "36px", padding: 0}}>
+      <FormControl error={props.error} className={classes.root} size="small" style={{width: "100%", marginBottom: "36px", padding: 0}}>
         <InputLabel id={styles.SelectLabel}>{placeholder}</InputLabel>
         <Select
           className={[styles.LoanSelect, classes.root].join(' ')}
@@ -61,6 +62,7 @@ export const SelectInput = (props) => {
             return <MenuItem id={styles.SelectLabel} key={Math.random()} value={option}>{option}</MenuItem>
           })}
         </Select>
+        {props.helper ? <em sx={styles.HelperText}>{props.helper}</em> : null}
       </FormControl>
     </div>
   );
@@ -71,5 +73,10 @@ export const Input = (props) => {
 };
 
 export const LoanInput = (props) => {
-  return <input className={styles.LoanInput} {...props} />;
+  return (
+    <div className={styles.InputWrap}>
+      <input className={styles.LoanInput} style={{border: props.error ? "1px solid red" : null}} {...props} />
+      {props.helper? <em className={styles.HelperText}>{props.helper}</em> : null}
+    </div>
+  );
 };

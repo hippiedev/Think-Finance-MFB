@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useFormik } from "formik";
-// import * as Yup from "yup";
+import * as Yup from "yup";
 
 import { Button } from "../../atoms/Button";
 import { LoanInput, SelectDate, SelectInput } from "../../atoms/Input/Input";
@@ -57,6 +57,35 @@ function FormSection() {
     businessPhone: "",
   }
 
+  const validationSchema = Yup.object({
+    firstname: Yup.string().required("This is a required field"),
+    othernames: Yup.string().required("This is a required field"),
+    nationality: Yup.string().required("This is a required field"),
+    stateOfOrigin: Yup.string().required("This is a required field"),
+    dateOfBirth: Yup.string().required("This is a required field"),
+    gender: Yup.string().required("This is a required field"),
+    maritalStatus: Yup.string().required("This is a required field"),
+    educationLevel: Yup.string().required("This is a required field"),
+    occupation: Yup.string().required("This is a required field"),
+    howDidYouKnowAboutTF: Yup.string().required("This is a required field"),
+    address: Yup.string().required("This is a required field"),
+    country: Yup.string().required("This is a required field"),
+    state: Yup.string().required("This is a required field"),
+    landmark: Yup.string().required("This is a required field"),
+    typeOfHouse: Yup.string().required("This is a required field"),
+    livingSinceWhen: Yup.string().required("This is a required field"),
+    phone: Yup.string()
+      .matches(/^([0]{1})[0-9]{10}$/, 'Phone number is not valid')
+      .required("This is a required field"),
+    businessName: Yup.string().required("This is a required field"),
+    businessType: Yup.string().required("This is a required field"),
+    economicSector: Yup.string().required("This is a required field"),
+    typeOfEstablishment: Yup.string().required("This is a required field"),
+    businessAddress: Yup.string().required("This is a required field"),
+    ageOfBusiness: Yup.string().required("This is a required field"),
+    businessPhone: Yup.string().required("This is a required field"),
+  });
+
   const onSubmit = (values) => {
     const submitValues = {...values, ...date}
     console.log(submitValues);
@@ -66,6 +95,7 @@ function FormSection() {
   const formik = useFormik({
     initialValues,
     onSubmit,
+    validationSchema
   });
 
   const formStepHandler = (step) => {
@@ -131,6 +161,9 @@ function FormSection() {
               value={formik.values.firstname}
               onChange={formik.handleChange}
               placeholder="First Name"
+              onBlur={formik.handleBlur}
+              error={formik.touched.firstname && formik.errors.firstname}
+              helper={formik.errors.firstname}
             />
             <LoanInput
               type="text"
@@ -138,6 +171,9 @@ function FormSection() {
               value={formik.values.othernames}
               onChange={formik.handleChange}
               placeholder="Middle Name & Last Name"
+              onBlur={formik.handleBlur}
+              error={formik.touched.othernames && formik.errors.othernames}
+              helper={formik.errors.othernames}
             />
           </div>
           <div className={styles.InputWrap}>
@@ -148,6 +184,11 @@ function FormSection() {
               value={formik.values.nationality}
               onChange={formik.handleChange}
               placeholder="Nationality"
+              onBlur={formik.handleBlur}
+              error={formik.touched.nationality && formik.errors.nationality}
+              helper={
+                formik.errors.nationality || "e.g: 'Nigerian', or 'Ghanian'"
+              }
             />
             <LoanInput
               type="text"
@@ -155,6 +196,11 @@ function FormSection() {
               value={formik.values.stateOfOrigin}
               onChange={formik.handleChange}
               placeholder="State of Origin"
+              onBlur={formik.handleBlur}
+              error={
+                formik.touched.stateOfOrigin && formik.errors.stateOfOrigin
+              }
+              helper={formik.errors.stateOfOrigin}
             />
           </div>
           <SelectDate
@@ -169,6 +215,9 @@ function FormSection() {
             selectType="gender"
             options={selectOptions.gender}
             handleChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            error={formik.touched.gender && formik.errors.gender}
+            helper={formik.errors.gender}
           />
           <SelectInput
             value={formik.values.maritalStatus}
@@ -176,6 +225,9 @@ function FormSection() {
             selectType="maritalStatus"
             handleChange={formik.handleChange}
             options={selectOptions.maritalStatus}
+            onBlur={formik.handleBlur}
+            error={formik.touched.maritalStatus && formik.errors.maritalStatus}
+            helper={formik.errors.maritalStatus}
           />
           <SelectInput
             value={formik.values.educationLevel}
@@ -253,7 +305,7 @@ function FormSection() {
             selectType="typeOfHouse"
             options={selectOptions.typeOfHouse}
           />
-          <div>
+          <div style={{ display: "flex" }}>
             <SelectDate
               style={{ marginRight: "3%", width: "48.5%" }}
               value={date.livingSinceWhen}
@@ -262,13 +314,15 @@ function FormSection() {
               handleChange={dateChangeHandler}
             />
             <LoanInput
-              style={{ width: "48.5%" }}
               value={formik.values.phone}
               onChange={formik.handleChange}
               name="phone"
               type="tel"
               pattern="[0-9]{4}-[0-9]{3}-[0-9]{4}"
               placeholder="Phone Number"
+              onBlur={formik.handleBlur}
+              error={formik.touched.phone && formik.errors.phone}
+              helper={formik.errors.phone || "e.g: 080x-xxx-xxxx"}
               required
             />
           </div>
@@ -283,7 +337,7 @@ function FormSection() {
         </div>
 
         <div
-        onSubmit={formik.handleSubmit}
+          onSubmit={formik.handleSubmit}
           style={{
             zIndex: formType === "business-info" ? 10 : -1,
             transform: formType === "business-info" ? "scale(1)" : "scale(0)",
@@ -347,10 +401,7 @@ function FormSection() {
             placeholder="Business Phone Number"
             required
           />
-          <Button
-            clicked={formik.handleSubmit}
-            type="submit"
-          >
+          <Button clicked={formik.handleSubmit} type="submit">
             Documents Upload
           </Button>
         </div>

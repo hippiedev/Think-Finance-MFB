@@ -63,7 +63,7 @@
 @media(max-width: 768px) {
   .HeroSection {
     height: 800px;
-    top: 95px;
+    top: 100px;
   }
   .Container {
     flex-direction: column;

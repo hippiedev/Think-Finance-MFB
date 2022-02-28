@@ -9,6 +9,9 @@
   outline: none;
   margin-top: 8px;
 }
+.HelperText {
+  color: #3c4152;
+}
 
 .LoanInput {
   border: none;
@@ -17,9 +20,14 @@
   border-radius: 4px;
   padding: 12px 14px;
   outline: none;
-  margin-bottom: 36px;
   height: 40px;
+  width: 100%;
   font-size: 1rem;
+}
+.InputWrap {
+  flex: 1;
+  flex-direction: column;
+  margin-bottom: 36px;
 }
 .LoanSelect,
 .DateInput {
@@ -29,6 +37,7 @@
   border-radius: 4px;
   outline: none !important;
   flex: 1;
+  height: 100%;
 }
 .DateInput {
   margin-bottom: 36px !important;
@@ -44,3 +53,4 @@
 #SelectLabel {
   color: #3c4152;
 }
+

@@ -67,9 +67,6 @@
         width: 100%;
         height: fit-content;
     }
-    .ButtonWrap {
-        display: none;
-    }
     .Features div:last-child {
         margin-top: 64px;
     }
