@@ -43,7 +43,7 @@ export const SelectInput = (props) => {
 
   return (
     <div>
-      <FormControl error={props.error} className={classes.root} size="small" style={{width: "100%", marginBottom: "36px", padding: 0}}>
+      <FormControl error={props.error ? true : false} className={classes.root} size="small" style={{width: "100%", marginBottom: "36px", padding: 0}}>
         <InputLabel id={styles.SelectLabel}>{placeholder}</InputLabel>
         <Select
           className={[styles.LoanSelect, classes.root].join(' ')}
@@ -61,7 +61,7 @@ export const SelectInput = (props) => {
             return <MenuItem id={styles.SelectLabel} key={Math.random()} value={option}>{option}</MenuItem>
           })}
         </Select>
-        {props.helper ? <em sx={styles.HelperText}>{props.helper}</em> : null}
+        {props.helper ? <em className={styles.HelperText}>{props.helper}</em> : null}
       </FormControl>
     </div>
   );
@@ -75,7 +75,7 @@ export const LoanInput = (props) => {
   return (
     <div className={styles.InputWrap}>
       <input className={styles.LoanInput} style={{border: props.error ? "1px solid red" : null}} {...props} />
-      {props.helper? <em className={styles.HelperText}>{props.helper}</em> : null}
+      {props.helper ? <em className={styles.HelperText}>{props.helper}</em> : null}
     </div>
   );
 };
