@@ -24,6 +24,7 @@
     width: fit-content;
     display: flex;
     align-items: center;
+    cursor: pointer;
 }
 .TextButton img {
     margin-left: 16px;

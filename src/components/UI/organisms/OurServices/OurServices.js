@@ -3,6 +3,7 @@ import Card from "../../molecules/Card/Card";
 import styles from "./OurServices.module.css";
 import right from '../../../../assets/icons/right.png';
 import Grid from '@mui/material/Grid';
+import { Link } from "react-router-dom";
 
 const OurServices = () => {
   return (
@@ -25,16 +26,16 @@ const OurServices = () => {
           </div>
         </Grid>
         <Grid item xs={12} sm={6} lg={4}>
-          <Card color="green" />
+          <Card loanType="consumer" color="green" />
         </Grid>
         <Grid item xs={12} sm={6} lg={4}>
-          <Card color="" />
+          <Card loanType="business" color="" />
         </Grid>
         <Grid item xs={12} sm={6} lg={4}>
-          <Card color="" />
+          <Card loanType="education" color="" />
         </Grid>
         <Grid item xs={12} sm={6} lg={4}>
-          <Card color="green" />
+          <Card loanType="asset-lease"  color="green" />
         </Grid>
         <Grid item xs={12} sm={6} lg={4}>
           <div className={styles.TextCard2}>
@@ -42,7 +43,9 @@ const OurServices = () => {
             <p>
               We offer a variety of accounts that are tailored just for you.
             </p>
+            <Link to="/loans">
             <TextButton style={{ float: "right" }}>View All Loans</TextButton>
+            </Link>
           </div>
         </Grid>
       </Grid>
