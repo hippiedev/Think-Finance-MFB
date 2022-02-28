@@ -235,12 +235,20 @@ function FormSection() {
             selectType="educationLevel"
             options={selectOptions.educationLevel}
             handleChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            error={
+              formik.touched.educationLevel && formik.errors.educationLevel
+            }
+            helper={formik.errors.educationLevel}
           />
           <LoanInput
             onChange={formik.handleChange}
             value={formik.values.occupation}
             placeholder="Occupation"
             name="occupation"
+            onBlur={formik.handleBlur}
+            error={formik.touched.occupation && formik.errors.occupation}
+            helper={formik.errors.occupation}
           />
           <SelectInput
             value={formik.values.howDidYouKnowAboutTF}
@@ -248,6 +256,9 @@ function FormSection() {
             placeholder="How Did You Know About Think Finance?"
             handleChange={formik.handleChange}
             selectType="howDidYouKnowAboutTF"
+            onBlur={formik.handleBlur}
+            error={formik.touched.howDidYouKnowAboutTF && formik.errors.howDidYouKnowAboutTF}
+            helper={formik.errors.howDidYouKnowAboutTF}
           />
           <Button
             clicked={() => {
