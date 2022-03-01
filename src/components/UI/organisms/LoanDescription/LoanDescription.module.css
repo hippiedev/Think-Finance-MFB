@@ -10,6 +10,9 @@
 }
 .MainContent p {
     margin-bottom: 52px;
+    font-size: 18px;
+    line-height: 36px;
+    color: #39393A;
 }
 .ButtonWrap {
     width: 188px;

@@ -115,9 +115,6 @@ export const InputSelect = (props) => {
           inputProps={{ "aria-label": "Without label" }}
           className={styles.Select}
         >
-          <MenuItem value="">
-            <em>None</em>
-          </MenuItem>
           {!props.duration? options.map((option) => {
             return (
               <MenuItem

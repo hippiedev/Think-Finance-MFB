@@ -33,6 +33,7 @@
 .InputWrap {
   flex: 1;
   flex-direction: column;
+  margin-bottom: 36px;
 }
 .Wrap {
   flex: 1;

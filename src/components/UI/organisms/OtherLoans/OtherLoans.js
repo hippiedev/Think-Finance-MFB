@@ -5,17 +5,17 @@ import {Grid} from '@mui/material';
 const OtherLoans = () => {
     return (
         <div className={styles.OtherLoans}>
-            <h3>Other Loans</h3>
+            <h3 className={styles.Title}>Other Loans</h3>
             <div className={styles.Wrapper}>
                 <Grid container spacing={3}>
                     <Grid item xs={4}>
-                        <Card />
+                        <Card loanType="consumer"/>
                     </Grid>
                     <Grid item xs={4}>
-                        <Card />
+                        <Card color="green" loanType="business"/>
                     </Grid>
                     <Grid item xs={4}>
-                        <Card />
+                        <Card loanType="education" />
                     </Grid>
                 </Grid>
             </div>
