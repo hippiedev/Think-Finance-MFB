@@ -17,7 +17,13 @@ function Location() {
         <p>House 35,51 Rd, Festac Town, Lagos</p>
         <a href="mailto:info@thinkfinancemfb.com">info@thinkfinancemfb.com</a>
         <div className={styles.ButtonWrap}>
-          <Button outlined>Get Directions</Button>
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://maps.google.com/maps/dir//ThinkFinance+Microfinance+Bank+House+35+51+Rd+Festac+Town+102102+Lagos/@6.46986,3.2805421,16z/data=!4m5!4m4!1m0!1m2!1m1!1s0x103b8901ba33d7ad:0xb1798e0647f6315e"
+          >
+            <Button outlined>Get Directions</Button>
+          </a>
         </div>
       </div>
     </div>

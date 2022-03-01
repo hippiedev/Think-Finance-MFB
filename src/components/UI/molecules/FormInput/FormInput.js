@@ -1,7 +1,7 @@
-import { Input } from "../../atoms/Input/Input";
+import { Input, InputSelect } from "../../atoms/Input/Input";
 import styles from "./FormInput.module.css";
 
-const FormInput = (props) => {
+export const FormInput = (props) => {
   return (
     <>
       <label className={styles.Label}>{props.label}</label>
@@ -9,5 +9,12 @@ const FormInput = (props) => {
     </>
   );
 };
+export const FormSelectInput = (props) => {
+  return (
+    <>
+      <label className={styles.Label}>{props.label}</label>
+      <InputSelect {...props} />
+    </>
+  );
+};
 
-export default FormInput;

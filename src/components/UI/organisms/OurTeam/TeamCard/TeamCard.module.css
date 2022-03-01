@@ -11,21 +11,22 @@
     width: 100%;
 }
 .TeamCard h2 {
-    height: 72px;
     margin: 4px 0;
     font-weight: 600;
-    font-size: 36px;
+    font-size: 26px;
     align-items: center;
     display: flex;
     justify-content: center;
+    padding: 5px 0;    
 }
 .Position {
     margin-bottom: 20px;
-    font-size: 24px;
+    font-size: 20px;
 }
-p:last-of-type {
-    line-height: 36px;
-    font-size: 18px;
+.TeamCard p:last-of-type {
+    line-height: 27px;
+    font-size: 16px;
+    text-align: center;
 }
 
 @media(max-width: 768px) {

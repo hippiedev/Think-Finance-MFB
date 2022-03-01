@@ -14,7 +14,7 @@ function App() {
           <Route exact path="/" component={HomePage} />
           <Route path="/about-us" component={AboutPage} />
           <Route exact path="/loans" component={ServicesPage} />
-          <Route path="/loans/consumer-loans" component={LoanDetails} />
+          <Route path="/loans/consumer-loan" component={LoanDetails} />
           <Route path="/loans/apply" component={LoanFormPage} />
         </Switch>
       </div>

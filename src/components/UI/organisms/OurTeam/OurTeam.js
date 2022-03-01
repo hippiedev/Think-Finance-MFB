@@ -9,22 +9,22 @@ const OurTeam = () => {
             <div className={styles.Wrapper}>
                 <Grid container spacing={2}>
                     <Grid item xs={12} sm={6} lg={4}>
-                        <TeamCard/>
+                        <TeamCard boardMember="chairman"/>
                     </Grid>
                     <Grid item xs={12} sm={6} lg={4}>
-                        <TeamCard/>
+                        <TeamCard boardMember="non-executive"/>
                     </Grid>
                     <Grid item xs={12} sm={6} lg={4}>
-                        <TeamCard/>
+                        <TeamCard boardMember="non-executive-2"/>
                     </Grid>
                     <Grid item xs={12} sm={6} lg={4}>
-                        <TeamCard/>
+                        <TeamCard boardMember="non-executive-3"/>
                     </Grid>
                     <Grid item xs={12} sm={6} lg={4}>
-                        <TeamCard/>
+                        <TeamCard boardMember="non-executive-4"/>
                     </Grid>
                     <Grid item xs={12} sm={6} lg={4}>
-                        <TeamCard/>
+                        <TeamCard boardMember="non-executive-5"/>
                     </Grid>
                 </Grid>
             </div>

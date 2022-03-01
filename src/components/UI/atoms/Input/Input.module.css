@@ -1,4 +1,4 @@
-.Input {
+.Input, .Select {
   width: 100%;
   padding: 14px 16px;
   background: #ffffff;
@@ -8,6 +8,11 @@
   font-size: 15px;
   outline: none;
   margin-top: 8px;
+}
+.Select {
+  padding: 4px 3px;
+  outline: none;
+  font-family: 'IBM Plex Sans';
 }
 .HelperText {
   color: #3c4152;
@@ -28,7 +33,10 @@
 .InputWrap {
   flex: 1;
   flex-direction: column;
-  margin-bottom: 36px;
+}
+.Wrap {
+  flex: 1;
+  flex-direction: column;
 }
 .LoanSelect,
 .DateInput {
@@ -46,7 +54,7 @@
 .LoanInput::placeholder,
 #SelectLabel,
 .LoanSelect::placeholder,
-.DateInput::placeholder {
+.DateInput::placeholder, .Select::placeholder {
   color: #6d7592;
   font-size: 1rem;
   font-family: "IBM Plex Sans";

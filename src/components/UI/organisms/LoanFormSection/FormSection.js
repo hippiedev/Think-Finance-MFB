@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 
@@ -10,6 +10,9 @@ import styles from "./FormSection.module.css";
 
 function FormSection() {
   const [formType, setFormType] = useState("personal-info");
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const [date, setDate] = useState({dateOfBirth: null, livingSinceWhen: null, ageOfBusiness: null});
   const handleDateChange = (value) => {
         setDate({...date, dateOfBirth: value})
@@ -38,6 +41,7 @@ function FormSection() {
     othernames: "",
     nationality: "",
     stateOfOrigin: "",
+    dateOfBirth: "",
     gender: "",
     maritalStatus: "",
     educationLevel: "",
@@ -48,12 +52,14 @@ function FormSection() {
     state: "",
     landmark: "",
     typeOfHouse: "",
+    livingSinceWhen: "",
     phone: "",
     businessName: "",
     businessType: "",
     economicSector: "",
     typeOfEstablishment: "",
     businessAddress: "",
+    ageOfBusiness: "",
     businessPhone: "",
   }
 
