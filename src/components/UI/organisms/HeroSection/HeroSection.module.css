@@ -1,11 +1,12 @@
 .HeroSection {
   height: fit-content;
   width: 100%;
-  background: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url("../../../../assets/images/robert-stump-bwpgwJesFhw-unsplash.jpg");
+  background: linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)), url("../../../../assets/images/simone-hutsch-VIu1Us2qWq4-unsplash.jpg");
   background-size: cover;
+  background-position-y: -500px;
   align-items: center;
   position: relative;
-  display: flex;    
+  display: flex;  
   top: 100px;
   padding: 36.7px 0px;
 }
@@ -62,6 +63,7 @@
 @media(max-width: 768px) {
   .HeroSection {
     height: 800px;
+    background-position-y: 0;
     top: 100px;
   }
   .Container {
@@ -89,5 +91,12 @@
   }
   .ButtonWrap span{
     width: 100%;
+  }
+}
+
+@media(max-width: 500px) {
+  .HeroSection {
+  background-position-x: -100px;
+
   }
 }
