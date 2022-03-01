@@ -3,7 +3,6 @@
   width: 100%;
   background: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url("../../../../assets/images/robert-stump-bwpgwJesFhw-unsplash.jpg");
   background-size: cover;
-  background-position-y: -50px;
   align-items: center;
   position: relative;
   display: flex;    
