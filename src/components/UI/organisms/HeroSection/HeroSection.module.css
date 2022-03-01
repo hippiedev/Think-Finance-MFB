@@ -1,7 +1,7 @@
 .HeroSection {
   height: fit-content;
   width: 100%;
-  background: url("../../../../assets/images/herobackground.jpg");
+  background: linear-gradient(rgba(255,255,255,0.3), rgba(255,255,255,0.3)), url("../../../../assets/images/robert-stump-bwpgwJesFhw-unsplash.jpg");
   background-size: cover;
   background-position-y: -50px;
   align-items: center;
@@ -26,7 +26,7 @@
     
 }
 .Headline ul li {
-    color: #525252;
+    color: #181818;
     font-size: 20px;
     padding-bottom: 5px;
 }
