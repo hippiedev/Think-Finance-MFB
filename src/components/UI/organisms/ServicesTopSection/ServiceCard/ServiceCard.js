@@ -33,7 +33,7 @@ const ServiceCard = (props) => {
           <div style={{ color: props.popular ? "#4D0000" : "#012C7F" }}>
             10%
           </div>
-          <Link to="/loans/apply/">
+          <Link to="/loans/consumer-loan/">
           <Button
             buttonStyles={{
               borderColor: props.popular ? "#620D0D" : "#012C7F",
