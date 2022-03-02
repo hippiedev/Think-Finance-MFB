@@ -11,6 +11,9 @@
     height: fit-content;
     cursor: pointer;
 }
+.Button:disabled {
+    background: #484848;
+}
 
 .TextButton {
     background: none;

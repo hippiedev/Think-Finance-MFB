@@ -11,16 +11,16 @@ function TopSection() {
             <div className={styles.Wrapper}>
             <Grid style={{display: 'flex', alignItems: 'flex-end'}} container spacing={3}>
                 <Grid item xs={12} sm={6} md={3}>
-                <ServiceCard />
+                <ServiceCard loanType="consumer" />
                 </Grid>
                 <Grid item xs={12} sm={6} md={3}>
-                <ServiceCard />
+                <ServiceCard loanType="business" popular />
                 </Grid>
                 <Grid item xs={12} sm={6} md={3}>
-                <ServiceCard popular />
+                <ServiceCard loanType="education" />
                 </Grid>
                 <Grid item xs={12} sm={6} md={3}>
-                <ServiceCard />
+                <ServiceCard loanType="asset-lease" />
                 </Grid>
             </Grid>
             </div>

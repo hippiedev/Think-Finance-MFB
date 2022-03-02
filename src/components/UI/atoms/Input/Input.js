@@ -37,14 +37,17 @@ export const SelectDate = (props) => {
           handleChange(newValue);
         }}
         renderInput={(params) => (
+          <>
           <TextField
             style={props.style}
             size="small"
             className={[styles.DateInput, classes.root].join(" ")}
             {...params}
           />
+          </>
         )}
       />
+      
     </LocalizationProvider>
   );
 };
@@ -174,3 +177,11 @@ export const LoanInput = (props) => {
     </div>
   );
 };
+
+export const FileInput = props => {
+  return (
+    <div className={styles.InputWrap}>
+      <input type="file" {...props} className={styles.FileInput} />
+    </div>
+  )
+}

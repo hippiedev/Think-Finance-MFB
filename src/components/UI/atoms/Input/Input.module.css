@@ -19,7 +19,7 @@
   font-size: 14px;
 }
 
-.LoanInput {
+.LoanInput , .FileInput{
   border: none;
   background: rgba(0, 0, 0, 0.071);
   box-shadow: inset 4px 0px 0px rgba(0, 0, 0, 0.5);
@@ -29,6 +29,9 @@
   height: 40px;
   width: 100%;
   font-size: 1rem;
+}
+.FileInput {
+  height: fit-content;
 }
 .InputWrap {
   flex: 1;

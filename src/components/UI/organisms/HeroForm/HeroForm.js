@@ -52,12 +52,11 @@ const HeroForm = () => {
     duration: "",
   };
   const validationSchema = Yup.object({
-    amount: Yup.number()
-        .required("This is a required field")
-        .positive(),
+    amount: Yup.number().required("This is a required field")
+    .positive().min(10000, 'Amount is below limit'),
     loanType: Yup.string().required("This is a required field"),
     duration: Yup.number().required("This is a required field"),
-  })
+  });
   const onSubmit = (values) => {
     dispatch({
       type: values.loanType,
@@ -68,12 +67,20 @@ const HeroForm = () => {
   const formik = useFormik({
     initialValues,
     onSubmit,
-    validationSchema
+    validationSchema,
   });
 
   console.log(formik.values.duration);
   const [result, dispatch] = useReducer(reducer, 0);
-  const durationInfo = <span>Loan repayment plans are different and depends entirely on the type of loan. <Link style={{color: "blue"}} to="/loans">Find out more about the different loans here</Link></span>
+  const durationInfo = (
+    <span>
+      Loan repayment plans are different and depends entirely on the type of
+      loan.{" "}
+      <Link style={{ color: "blue" }} to="/loans">
+        Find out more about the different loans here
+      </Link>
+    </span>
+  );
 
   return (
     <>
@@ -99,7 +106,11 @@ const HeroForm = () => {
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             error={formik.touched.amount && formik.errors.amount}
-            helper={formik.errors.amount}
+            helper={
+              formik.touched.amount && formik.errors.amount
+                ? formik.errors.amount
+                : null
+            }
           />
         </div>
         <div id={styles.Wrap}>
@@ -111,7 +122,11 @@ const HeroForm = () => {
             placeholder="Select Loan Type"
             selectType="loanType"
             error={formik.touched.loanType && formik.errors.loanType}
-            helper={formik.errors.loanType}
+            helper={
+              formik.touched.loanType && formik.errors.loanType
+                ? formik.errors.loanType
+                : null
+            }
           />
         </div>
         <div id={styles.Wrap}>
@@ -123,7 +138,11 @@ const HeroForm = () => {
             placeholder="Select Duration"
             selectType="duration"
             error={formik.touched.duration && formik.errors.duration}
-            helper={formik.errors.duration || durationInfo}
+            helper={
+              formik.touched.duration && formik.errors.duration
+                ? formik.errors.duration
+                : durationInfo
+            }
             duration
           />
         </div>

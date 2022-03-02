@@ -4,6 +4,7 @@ import {withRouter} from 'react-router-dom';
 export const Button = withRouter((props) => {
   return (
     <button
+    disabled={props.disabled}
       onClick={props.clicked}
       style={{
         borderRadius: props.noBorderRadius ? "0px" : null,

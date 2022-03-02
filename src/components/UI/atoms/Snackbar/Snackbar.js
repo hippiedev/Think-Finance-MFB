@@ -8,19 +8,26 @@ export default function BreadCrumb(props) {
 
   return (
     <Snackbar
-      anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+      anchorOrigin={{
+        vertical: props.vertical || "center",
+        horizontal: "center",
+      }}
       open={props.open}
-      autoHideDuration={6000}
+      autoHideDuration={props.vertical ? 8000 : 6000}
       onClose={props.handleClose}
       message={props.message}
     >
       <div className={styles.BreadCrumb}>
-        <p>
-            {`Total amount to be repaid on chosen amount on ${props.loanType} for ${props.duration} months is:`}
-            
-            <img src={nairaIcon} alt="" />
-            <span> {props.message}</span>
-        </p>
+        
+          {props.loanType ? (
+            <p className={styles.message}>
+              {`Total amount to be repaid on chosen amount on ${props.loanType} for ${props.duration} months is:`}{" "}
+              <img src={nairaIcon} alt="" />
+              <span> {props.message}</span>{" "}
+            </p>
+          ) : (
+            props.message
+          )}
         <IconButton
           size="small"
           aria-label="close"

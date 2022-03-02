@@ -28,11 +28,6 @@ function OurStory() {
                 <h3>165Million</h3>
                 <p>Loans Disbursed</p>
             </div>
-            <div className={styles.Stat}>
-                <p>Over</p>
-                <h3>165Million</h3>
-                <p>Loans Disbursed</p>
-            </div>
         </div>
       </div>
     </div>

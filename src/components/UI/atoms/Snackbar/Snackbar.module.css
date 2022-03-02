@@ -9,14 +9,13 @@
   justify-content: space-between;
   align-items: center;
 }
-.BreadCrumb p {
+.BreadCrumb .message {
     margin-right: 20px;
     display: flex;
     flex-direction: row;
     align-items: center;
 }
 .BreadCrumb p span {
-    
     font-weight: 500;
 }
 .BreadCrumb p img {

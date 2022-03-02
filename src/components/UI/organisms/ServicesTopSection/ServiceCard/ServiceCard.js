@@ -3,12 +3,47 @@ import { Button } from '../../../atoms/Button';
 import styles from './ServiceCard.module.css';
 
 const ServiceCard = (props) => {
-    let popular;
-    props.popular ? popular = 'Popular' : popular = null;
+    let popular = props.popular ? "Popular" : null;
+    let title, description, details, interestRate;
+    let features = [];
+    switch(props.loanType) {
+      case "consumer":
+        title ="Consumer Loan";
+        description = "It is a loan targeted at salary earners and the working class, at a competitive interest rate.";
+        details = "Sometimes, we all need a little extra cash to help us go through hard times. This product affords you the opportunity to meeting variety of needs. Basically, for salary earners who need cash.";
+        interestRate = "4%";
+        features = ['4% flat interest rate per month.', 'Convenient for all strata of salary earners.', 'Staff must have been in the company for a minimum of One year.', 'Monthly repayment must not exceed Thirty-Three percent of Net Pay.', 'Competitive Interest rate.', 'Flexible repayment plan.'];
+        break;
+        
+      case "business":
+        title ="Business Loan";
+        description = "This loan is specifically for business owners, and can be used to finance working capital.";
+        details = "Which is our most requested loan product, is a loan targeted at individuals operating a business. Our Business loan affords you the opportunity to expand, grow as well as sustain your business.";
+        interestRate = "6.5%";
+        features = ['6.5% flat interest rate per month','Evidence of Business Location.', 'Business must have been existing for at least one year.', 'Flexible repayment Plan.', 'Should produce at least a guarantor.', 'Free advisory service.'];
+        break;
+      case "education":
+        title ="Education Loan";
+        description = "No need to worry anymore your child’s Education is assured with our Education Loan.";
+        details = "High quality education is often attributed to schools having state-of-the-art infrastructure and modern amenities. At Think Finance MFB, we provide a collateral-free finance product for Private Crèche, Nursery, Primary and Secondary Schools that are duly approved and registered by the...";
+        interestRate = "10%";
+        features = ['10% interest rate (one-off payment).', 'Minimum of 3 months', 'Flexible repayment Plan.', 'School must be approved and registered by the Ministry of Education and Corporate Affairs Commission'];
+        break;
+      case "asset-lease":
+        title ="Asset-Lease Loan";
+        description = "A convenient loan for beginning your equipment-intensive business.";
+        details = "You don't need to have all the cash at once, this product affords you the opportunity of a secure and swift loan in purchasing the needful while spreading the installment repayment and conveniently utilizing other cash flow for varied logistics: Killing two birds with one stone.";
+        interestRate = "4%";
+        features = ['Asset lease: 4% flat rate per week', 'Fast and easy way to access funds.', 'Flexible repayment Plan.', 'Thirty Percent of Asset cost price is paid before lease.', 'A guarantor.'];
+        break;
+        default:
+          return null
+
+    }
     return (
       <>
         <div
-          style={{ background: props.popular ? "#FC6969" : "#D9E2F2" }}
+          style={{ background: props.popular ? "#FC6969" : "#D9E2F2",...props.cardStyles}}
           className={[styles.ServiceCard, styles[popular]].join(' ')}
         >
           {props.popular ? (
@@ -25,13 +60,12 @@ const ServiceCard = (props) => {
               Popular
             </Button>
           ) : null}
-          <h2>Consumer Loan</h2>
+          <h2>{title}</h2>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ultrices
-            orci dictumst diam etiam et risus. Urna senectus.
+            {description}
           </p>
           <div style={{ color: props.popular ? "#4D0000" : "#012C7F" }}>
-            10%
+            {interestRate}
           </div>
           <Link to="/loans/consumer-loan/">
           <Button
@@ -55,20 +89,13 @@ const ServiceCard = (props) => {
           className={styles.Details}
         >
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sem tellus
-            sagittis tortor lobortis dui erat et cursus etiam. Amet, nulla
-            lacinia mollis malesuada malesuada urna sed. Egestas.
+            {details}
           </p>
           <h4>Key Features:</h4>
           <ul style={{color: props.popular ? '#620D0D' : '#012C7F'}}>
-            <li>min 6 months</li>
-            <li>10% interest for 12 months</li>
-            <li>min 6 months</li>
-            <li>10% interest for 12 months</li>
-            <li>min 6 months</li>
-            <li>10% interest for 12 months</li>
-            <li>min 6 months</li>
-            <li>10% interest for 12 months</li>
+            {features.map((feature) => {
+               return( <li key={Math.random()}>{feature}</li>)
+            })}
           </ul>
         </div>
       </>

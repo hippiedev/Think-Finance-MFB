@@ -3,17 +3,30 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 
 import { Button } from "../../atoms/Button";
-import { LoanInput, SelectDate, SelectInput } from "../../atoms/Input/Input";
+import { FileInput, LoanInput, SelectDate, SelectInput } from "../../atoms/Input/Input";
 import Logo from "../../atoms/Logo/Logo";
 import FormProgress from "./FormProgress/FormProgress";
 import styles from "./FormSection.module.css";
+import BreadCrumb from "../../atoms/Snackbar/Snackbar";
 
 function FormSection() {
   const [formType, setFormType] = useState("personal-info");
+  const [open, setOpen] = useState(false);
+
+  const handleClose = (event, reason) => {
+    if (reason === "clickaway") {
+      return;
+    }
+
+    setOpen(false);
+  };
   useEffect(() => {
     window.scrollTo(0, 0);
+    setOpen(true)
   }, []);
   const [date, setDate] = useState({dateOfBirth: null, livingSinceWhen: null, ageOfBusiness: null});
+
+
   const handleDateChange = (value) => {
         setDate({...date, dateOfBirth: value})
   }
@@ -143,9 +156,16 @@ function FormSection() {
     default:
       return null;
   }
+  const formPrompt = <p>Please, carefull fill this form to apply for a loan. Once done, click <span>'finish'</span> and we will reach out to you.</p>
 
   return (
     <div className={styles.FormSection}>
+      <BreadCrumb
+        open={open}
+        vertical="top"
+        handleClose={handleClose}
+        message={formPrompt}
+      />
       <Logo />
       <FormProgress handleSteps={formStepHandler} formStep={formType} />
 
@@ -170,7 +190,11 @@ function FormSection() {
               placeholder="First Name"
               onBlur={formik.handleBlur}
               error={formik.touched.firstname && formik.errors.firstname}
-              helper={formik.errors.firstname}
+              helper={
+                formik.touched.firstname && formik.errors.firstname
+                  ? formik.errors.firstname
+                  : null
+              }
             />
             <LoanInput
               type="text"
@@ -180,7 +204,11 @@ function FormSection() {
               placeholder="Middle Name & Last Name"
               onBlur={formik.handleBlur}
               error={formik.touched.othernames && formik.errors.othernames}
-              helper={formik.errors.othernames}
+              helper={
+                formik.touched.othernames && formik.errors.othernames
+                  ? formik.errors.othernames
+                  : null
+              }
             />
           </div>
           <div className={styles.InputWrap}>
@@ -194,7 +222,9 @@ function FormSection() {
               onBlur={formik.handleBlur}
               error={formik.touched.nationality && formik.errors.nationality}
               helper={
-                formik.errors.nationality || "e.g: 'Nigerian', or 'Ghanian'"
+                formik.touched.nationality && formik.errors.nationality
+                  ? formik.errors.nationality
+                  : "e.g: 'Nigerian', or 'Ghanian'"
               }
             />
             <LoanInput
@@ -207,14 +237,19 @@ function FormSection() {
               error={
                 formik.touched.stateOfOrigin && formik.errors.stateOfOrigin
               }
-              helper={formik.errors.stateOfOrigin}
+              helper={
+                formik.touched.stateOfOrigin && formik.errors.stateOfOrigin
+                  ? formik.errors.stateOfOrigin
+                  : null
+              }
             />
           </div>
           <SelectDate
             value={date.dateOfBirth}
-            placeholder="Date of Birth"
+            placeholder="Date of Birth (required)"
             name="dateOfBirth"
             handleChange={handleDateChange}
+            helper="required"
           />
           <SelectInput
             value={formik.values.gender}
@@ -224,7 +259,11 @@ function FormSection() {
             handleChange={formik.handleChange}
             onBlur={formik.handleBlur}
             error={formik.touched.gender && formik.errors.gender}
-            helper={formik.errors.gender}
+            helper={
+              formik.touched.gender && formik.errors.gender
+                ? formik.errors.gender
+                : null
+            }
           />
           <SelectInput
             value={formik.values.maritalStatus}
@@ -234,7 +273,11 @@ function FormSection() {
             options={selectOptions.maritalStatus}
             onBlur={formik.handleBlur}
             error={formik.touched.maritalStatus && formik.errors.maritalStatus}
-            helper={formik.errors.maritalStatus}
+            helper={
+              formik.touched.maritalStatus && formik.errors.maritalStatus
+                ? formik.errors.maritalStatus
+                : null
+            }
           />
           <SelectInput
             value={formik.values.educationLevel}
@@ -246,7 +289,11 @@ function FormSection() {
             error={
               formik.touched.educationLevel && formik.errors.educationLevel
             }
-            helper={formik.errors.educationLevel}
+            helper={
+              formik.touched.educationLevel && formik.errors.educationLevel
+                ? formik.errors.educationLevel
+                : null
+            }
           />
           <LoanInput
             onChange={formik.handleChange}
@@ -255,7 +302,11 @@ function FormSection() {
             name="occupation"
             onBlur={formik.handleBlur}
             error={formik.touched.occupation && formik.errors.occupation}
-            helper={formik.errors.occupation}
+            helper={
+              formik.touched.occupation && formik.errors.occupation
+                ? formik.errors.occupation
+                : null
+            }
           />
           <SelectInput
             value={formik.values.howDidYouKnowAboutTF}
@@ -268,7 +319,7 @@ function FormSection() {
               formik.touched.howDidYouKnowAboutTF &&
               formik.errors.howDidYouKnowAboutTF
             }
-            helper={formik.errors.howDidYouKnowAboutTF}
+            helper={formik.touched.howDidYouKnowAboutTF && formik.errors.howDidYouKnowAboutTF ? formik.errors.howDidYouKnowAboutTF : null}
           />
           <Button
             clicked={() => {
@@ -296,7 +347,7 @@ function FormSection() {
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             error={formik.touched.address && formik.errors.address}
-            helper={formik.errors.address}
+            helper={formik.touched.address && formik.errors.address ? formik.errors.address : null}
           />
 
           <div className={styles.InputWrap}>
@@ -308,7 +359,7 @@ function FormSection() {
               placeholder="Country"
               onBlur={formik.handleBlur}
               error={formik.touched.country && formik.errors.country}
-              helper={formik.errors.country}
+              helper={formik.touched.country && formik.errors.country ? formik.errors.country : null}
             />
             <LoanInput
               type="text"
@@ -318,7 +369,7 @@ function FormSection() {
               placeholder="State"
               onBlur={formik.handleBlur}
               error={formik.touched.state && formik.errors.state}
-              helper={formik.errors.state}
+              helper={formik.touched.state && formik.errors.state ? formik.errors.state : null}
             />
           </div>
           <LoanInput
@@ -329,8 +380,8 @@ function FormSection() {
             placeholder="Landmark"
             onBlur={formik.handleBlur}
             error={formik.touched.landmark && formik.errors.landmark}
-            helper={
-              formik.errors.landmark ||
+            helper={ formik.touched.landmark && formik.errors.landmark ?
+              formik.errors.landmark :
               "a building or an object that helps you identify your address"
             }
           />
@@ -342,15 +393,16 @@ function FormSection() {
             options={selectOptions.typeOfHouse}
             onBlur={formik.handleBlur}
             error={formik.touched.typeOfHouse && formik.errors.typeOfHouse}
-            helper={formik.errors.typeOfHouse}
+            helper={formik.touched.typeOfHouse && formik.errors.typeOfHouse ? formik.errors.typeOfHouse : null}
           />
           <div style={{ display: "flex" }}>
             <SelectDate
               style={{ marginRight: "3%", width: "48.5%" }}
               value={date.livingSinceWhen}
               type="month-year"
-              placeholder="Living Since When?"
+              placeholder="Living Since When? (required)"
               handleChange={dateChangeHandler}
+              helper="required"
             />
             <LoanInput
               value={formik.values.phone}
@@ -361,7 +413,7 @@ function FormSection() {
               placeholder="Phone Number"
               onBlur={formik.handleBlur}
               error={formik.touched.phone && formik.errors.phone}
-              helper={formik.errors.phone || "e.g: 080x-xxx-xxxx"}
+              helper={formik.touched.phone && formik.errors.phone ? formik.errors.phone : "e.g: 080x-xxx-xxxx"}
               required
             />
           </div>
@@ -391,7 +443,7 @@ function FormSection() {
             placeholder="Name of Business"
             onBlur={formik.handleBlur}
             error={formik.touched.businessName && formik.errors.businessName}
-            helper={formik.errors.businessName}
+            helper={formik.touched.businessName && formik.errors.businessName ?formik.errors.businessName : null}
           />
           <div style={{ display: "flex" }}>
             <div className={styles.SelectWrap}>
@@ -405,7 +457,7 @@ function FormSection() {
                 error={
                   formik.touched.businessType && formik.errors.businessType
                 }
-                helper={formik.errors.businessType}
+                helper={formik.touched.businessType && formik.errors.businessType ? formik.errors.businessType : null}
               />
             </div>
             <div className={styles.SelectWrap}>
@@ -419,7 +471,7 @@ function FormSection() {
                 error={
                   formik.touched.economicSector && formik.errors.economicSector
                 }
-                helper={formik.errors.economicSector}
+                helper={formik.touched.economicSector && formik.errors.economicSector ? formik.errors.economicSector : null}
               />
             </div>
           </div>
@@ -430,8 +482,11 @@ function FormSection() {
             handleChange={formik.handleChange}
             selectType="typeOfEstablishment"
             onBlur={formik.handleBlur}
-            error={formik.touched.typeOfEstablishment && formik.errors.typeOfEstablishment}
-            helper={formik.errors.typeOfEstablishment}
+            error={
+              formik.touched.typeOfEstablishment &&
+              formik.errors.typeOfEstablishment
+            }
+            helper={formik.touched.typeOfEstablishment && formik.errors.typeOfEstablishment ? formik.errors.typeOfEstablishment : null}
           />
           <LoanInput
             type="text"
@@ -440,15 +495,18 @@ function FormSection() {
             name="businessAddress"
             placeholder="Business Full Address"
             onBlur={formik.handleBlur}
-            error={formik.touched.businessAddress && formik.errors.businessAddress}
-            helper={formik.errors.businessAddress}
+            error={
+              formik.touched.businessAddress && formik.errors.businessAddress
+            }
+            helper={formik.touched.businessAddress && formik.errors.businessAddress ? formik.errors.businessAddress : null}
           />
 
           <SelectDate
             value={date.ageOfBusiness}
             type="month-year"
-            placeholder="Age of Business"
+            placeholder="Age of Business (required)"
             handleChange={changeDateHandler}
+            helper="required"
           />
           <LoanInput
             name="businessPhone"
@@ -459,7 +517,7 @@ function FormSection() {
             placeholder="Business Phone Number"
             onBlur={formik.handleBlur}
             error={formik.touched.businessPhone && formik.errors.businessPhone}
-            helper={formik.errors.businessPhone}
+            helper={formik.touched.businessPhone && formik.errors.businessPhone ? formik.errors.businessPhone : null}
             required
           />
           <Button clicked={formik.handleSubmit} type="submit">
@@ -474,14 +532,9 @@ function FormSection() {
           }}
           className={[styles.FormGroup, styles.BusinessInfo].join(" ")}
         >
-          <LoanInput placeholder="Placeholder" />
-          <LoanInput placeholder="Placeholder" />
-          <LoanInput placeholder="Placeholder" />
-          <LoanInput placeholder="Placeholder" />
-          <div className={styles.InputWrap}>
-            <LoanInput placeholder="Placeholder" />
-            <LoanInput placeholder="Placeholder" />
-          </div>
+          <FileInput placeholder="Placeholder" />
+          <FileInput placeholder="Placeholder" />
+          <FileInput placeholder="Placeholder" />
           <Button
             clicked={() => {
               window.scrollTo(0, 0);
