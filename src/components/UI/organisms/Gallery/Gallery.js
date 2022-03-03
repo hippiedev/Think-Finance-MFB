@@ -1,10 +1,10 @@
 import styles from './Gallery.module.css';
-import img1 from '../../../../assets/images/galleryimage1.jpg';
-import img2 from '../../../../assets/images/galleryimage2.jpg';
-import img3 from '../../../../assets/images/galleryimage3.jpg';
-import img4 from '../../../../assets/images/galleryimage4.jpg';
-import img5 from '../../../../assets/images/galleryimage5.jpg';
-import img6 from '../../../../assets/images/galleryimage6.jpg';
+import img1 from '../../../../assets/images/galleryimage1.webp';
+import img2 from '../../../../assets/images/galleryimage2.webp';
+import img3 from '../../../../assets/images/galleryimage3.webp';
+import img4 from '../../../../assets/images/galleryimage4.webp';
+import img5 from '../../../../assets/images/galleryimage5.webp';
+import img6 from '../../../../assets/images/galleryimage6.webp';
 import Grid from '@mui/material/Grid';
 
 
