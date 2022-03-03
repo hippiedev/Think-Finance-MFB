@@ -70,7 +70,6 @@ const HeroForm = () => {
     validationSchema,
   });
 
-  console.log(formik.values.duration);
   const [result, dispatch] = useReducer(reducer, 0);
   const durationInfo = (
     <span>

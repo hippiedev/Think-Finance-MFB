@@ -12,20 +12,20 @@ const Testimonials = () => {
         <Grid container spacing={3}>
           <Grid item xs={12} sm={6} lg={4}>
             <div className={styles.TestimonialCard}>
-                <h3>Customer Name</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Metus gravida ultrices ut habitasse imperdiet congue. Proin tempor, tellus placerat ornare eu. Non velit, mattis ut dictumst id eleifend in massa. Elit maecenas ultrices dui ullamcorper sit et. Ipsum pellentesque pharetra lorem magna porta in porta eu. Ut amet cursus eu feugiat sit vel.</p>
+                <h3>Ayomide Gbolahan</h3>
+                <p>Thin Finance Loan services helped me launch my business and even gave me advice that saved my business!</p>
             </div>
           </Grid>
           <Grid item xs={12} sm={6} lg={4}>
             <div className={styles.TestimonialCard}>
-                <h3>Customer Name</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Metus gravida ultrices ut habitasse imperdiet congue. Proin tempor, tellus placerat ornare eu. Non velit, mattis ut dictumst id eleifend in massa. Elit maecenas ultrices dui ullamcorper sit et. Ipsum pellentesque pharetra lorem magna porta in porta eu. Ut amet cursus eu feugiat sit vel.</p>
+                <h3>Nathaniel Effiong</h3>
+                <p>Amidst contemplations on dropping out of school due to being no longer able to pay the school fees, ThinkFinance Education loans enabled me pay my school fees for that year. I am now a graduate!</p>
             </div>
           </Grid>
           <Grid item xs={12} sm={6} lg={4}>
             <div className={styles.TestimonialCard}>
-                <h3>Customer Name</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Metus gravida ultrices ut habitasse imperdiet congue. Proin tempor, tellus placerat ornare eu. Non velit, mattis ut dictumst id eleifend in massa. Elit maecenas ultrices dui ullamcorper sit et. Ipsum pellentesque pharetra lorem magna porta in porta eu. Ut amet cursus eu feugiat sit vel.</p>
+                <h3>Chima Chinedu</h3>
+                <p>Amazing customer service with nice and flexible payment plans on loans. Think Finance services has really benefitted my business!</p>
             </div>
           </Grid>
         </Grid>

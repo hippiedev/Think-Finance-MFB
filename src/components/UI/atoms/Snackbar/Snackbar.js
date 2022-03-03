@@ -9,7 +9,7 @@ export default function BreadCrumb(props) {
   return (
     <Snackbar
       anchorOrigin={{
-        vertical: props.vertical || "center",
+        vertical: props.vertical || "bottom",
         horizontal: "center",
       }}
       open={props.open}

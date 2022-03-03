@@ -9,17 +9,18 @@ const MobileBanking = () => {
       <div className={styles.Wrapper}>
         <h2>Go mobile, <span>bank with us anywhere, anytime!</span></h2>
         <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed dictumst
-          proin hendrerit quis vulputate risus pellentesque id. Ac diam eu augue
-          id auctor in praesent id varius. Tincidunt blandit lacus nibh vel.
+          Access our services anywhere at anytime on your mobile phone with our mobile app <span>GoCash</span>
         </p>
-        <div className={styles.ButtonWrap}>
+        <div style={{display: 'none'}} className={styles.ButtonWrap}>
           <span>
             <Button>Primary Button</Button>
           </span>
           <span>
             <Button>Primary Button</Button>
           </span>
+        </div>
+        <div className={styles.ComingSoon}>
+          Coming Soon...
         </div>
       </div>
     </div>

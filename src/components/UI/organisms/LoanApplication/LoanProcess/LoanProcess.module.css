@@ -24,7 +24,9 @@
     flex-direction: row;
     justify-content: center;
     margin: 0 10px;
-    background: #FD3535;
+    background: #fd353500;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
 }
 .arrayItem::before {
     content: attr(data-item);
@@ -47,18 +49,20 @@
     font-weight: 400;
     font-size: 22px;
     margin-bottom: 10px;
+    transition: 0.2s ease-in-out;
 }
 .StepInfo p {
     line-height: 36px;
     letter-spacing: 0.5px;
     font-weight: 400;
     font-size: 18px;
+    transition: 0.2s ease-in-out;
+}
+.StepInfo p span {
+    font-weight: 600;
 }
 @media(max-width: 1000px) {
     .ProgressBar {
         background: #CCDEFF;
-    }
-    .arrayItem {
-        background: #012C7F;
     }
 }

@@ -35,7 +35,6 @@ function FormSection() {
   }
   const changeDateHandler = (value) => {
         setDate({...date, ageOfBusiness: value})
-        console.log(date)
   }
 
   const selectOptions = {

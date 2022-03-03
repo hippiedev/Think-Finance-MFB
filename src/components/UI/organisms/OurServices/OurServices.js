@@ -18,11 +18,13 @@ const OurServices = () => {
               school fees? We can offer you loans up to ₦5,000,000, conveniently
               spread over 3-12 months with a flexible enough payment plan.
             </p>
+            <Link to="/loans">
             <div className={styles.textbuttonwrap}>
               <TextButton>
                 View all loan options <img src={right} alt="" />
               </TextButton>
             </div>
+            </Link>
           </div>
         </Grid>
         <Grid item xs={12} sm={6} lg={4}>

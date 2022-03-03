@@ -25,8 +25,8 @@ function OurStory() {
             </div>
             <div className={styles.Stat}>
                 <p>Over</p>
-                <h3>165Million</h3>
-                <p>Loans Disbursed</p>
+                <h3>1 Billion</h3>
+                <p>Disbursed as Loans</p>
             </div>
         </div>
       </div>

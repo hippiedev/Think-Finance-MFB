@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Button } from "../../atoms/Button";
 import styles from "./OurBlog.module.css";
 
@@ -16,9 +17,11 @@ const OurBlog = () => {
             ullamcorper pharetra. Pharetra nulla vulputate netus odio lobortis
             porttitor scelerisque. Dolor suspendisse massa amet{" "}
           </p>
-          <div className={styles.ButtonWrap}>
-            <Button>Read More</Button>
-          </div>
+          <Link to="/about-us">
+            <div className={styles.ButtonWrap}>
+              <Button>Read More</Button>
+            </div>
+          </Link>
         </div>
       </div>
     </div>

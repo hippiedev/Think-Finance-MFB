@@ -31,7 +31,10 @@
     font-size: 18px;
     color: #525252;
     line-height: 36px;
-    margin-bottom: 54px;
+    margin-bottom: 44px;
+}
+.Wrapper p span {
+    font-weight: 600;
 }
 .ButtonWrap {
     width: 100%;
@@ -42,6 +45,10 @@
 }
 .ButtonWrap span {
     width: 47%;
+}
+.ComingSoon {
+    font-size: 30px;
+    font-weight: 600;
 }
 @media(max-width: 1100px) {
     .MobileBanking {

@@ -1,7 +1,34 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import styles from './LoanProcess.module.css'
 
 function LoanProcess(props) {
     const {numberOfSteps} = props;
+    const [activeStep, setActiveStep] = useState(1);
+    let stepTitle, stepDescription;
+    const handleSetStep = (stepNum) => {
+      if (stepNum === 1) {
+        setActiveStep(stepNum);
+      }
+      else if (stepNum === 2) {
+        setActiveStep(stepNum)
+      }
+      else if (stepNum === 3) {
+        setActiveStep(stepNum)
+      }
+    }
+    if (activeStep ===1 ) {
+      stepTitle = 'Go to the Loan Application Form page'
+        stepDescription = <p>Click on <Link style={{color: '#fd3535'}} to="/loan/apply">Apply for Loan</Link>, you will be directed to our Loan Application Form.</p>
+    }
+    else if (activeStep === 2 ) {
+      stepTitle = 'Fill Loan Application Form'
+        stepDescription = <p>Fill in <span>every</span> input field with the appropriate info and click <span>Submit</span></p>
+    }
+    else if (activeStep === 3 ) {
+      stepTitle = 'Be Patient and wait for feedback'
+        stepDescription = <p>Be Patient and wait for feedback on the next steps to take. Our dedicated team will make sure to reach out to you on the next step.</p>
+    }
     const arrayItems = Array.from(Array(numberOfSteps).keys());
     return (
       <div className={styles.LoanProcess}>
@@ -11,6 +38,8 @@ function LoanProcess(props) {
             const itemNum = item + 1;
             return (
               <span
+                onClick= {() => handleSetStep(itemNum)}
+                style={{background: activeStep === itemNum ?'#fd3535' : null}}
                 key={itemNum}
                 className={styles.arrayItem}
                 data-item={"step " + itemNum}
@@ -19,12 +48,8 @@ function LoanProcess(props) {
           })}
         </div>
         <div className={styles.StepInfo}>
-          <h3>Provide Personal Details</h3>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Semper
-            euismod ultrices quam tempor adipiscing amet lorem phasellus. Ac
-            pretium id dui duis mi nunc sem auctor. Risus rutrum odio tortor.
-          </p>
+          <h3>{stepTitle}</h3>
+          {stepDescription}
         </div>
       </div>
     );
