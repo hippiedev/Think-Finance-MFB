@@ -38,6 +38,9 @@
     position: relative;
     top: -30px;
 }
+.activeStyle {
+    background: #fd3535;
+}
 .StepInfo {
     width: 50%;
     height: fit-content;
@@ -64,5 +67,16 @@
 @media(max-width: 1000px) {
     .ProgressBar {
         background: #CCDEFF;
+    }
+    .activeStyle {
+        background: #012C7F;
+    }
+}
+@media(max-width: 600px) {
+    .ProgressBar {
+        padding: 0px 16px;
+    }
+    .StepInfo {
+        width: 80%;
     }
 }

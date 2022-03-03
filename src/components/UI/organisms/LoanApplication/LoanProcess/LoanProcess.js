@@ -39,9 +39,8 @@ function LoanProcess(props) {
             return (
               <span
                 onClick= {() => handleSetStep(itemNum)}
-                style={{background: activeStep === itemNum ?'#fd3535' : null}}
                 key={itemNum}
-                className={styles.arrayItem}
+                className={[styles.arrayItem, styles[activeStep === itemNum ? 'activeStyle' : null]].join(' ')}
                 data-item={"step " + itemNum}
               ></span>
             );
