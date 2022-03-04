@@ -9,7 +9,7 @@ const MobileBanking = () => {
   return (
     <div className={styles.MobileBanking}>
       <h5>mobile banking</h5>
-      <Carousel autoPlay infiniteLoop interval={10000} showStatus={false}>
+      <Carousel autoPlay infiniteLoop interval={10000} showThumbs={false} showStatus={false}>
           <div className={styles.Wrapper}>
             <h2>
               Go mobile, <span>bank with us anywhere, anytime!</span>
