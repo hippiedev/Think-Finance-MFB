@@ -3,7 +3,12 @@ import { useFormik } from "formik";
 import * as Yup from "yup";
 
 import { Button } from "../../atoms/Button";
-import { FileInput, LoanInput, SelectDate, SelectInput } from "../../atoms/Input/Input";
+import {
+  FileInput,
+  LoanInput,
+  SelectDate,
+  SelectInput,
+} from "../../atoms/Input/Input";
 import Logo from "../../atoms/Logo/Logo";
 import FormProgress from "./FormProgress/FormProgress";
 import styles from "./FormSection.module.css";
@@ -12,6 +17,20 @@ import BreadCrumb from "../../atoms/Snackbar/Snackbar";
 function FormSection() {
   const [formType, setFormType] = useState("personal-info");
   const [open, setOpen] = useState(false);
+  const [file, setFile] = useState({
+    passport: null,
+    currentBill: null,
+    validID: null,
+  });
+  const handlePassPortFileChange = (e, name) => {
+    setFile({ ...file, passport: e.target.value[0] });
+  };
+  const handleBillFileChange = (e, name) => {
+    setFile({ ...file, currentBill: e.target.value[0] });
+  };
+  const handleIDFileChange = (e, name) => {
+    setFile({ ...file, validID: e.target.value[0] });
+  };
 
   const handleClose = (event, reason) => {
     if (reason === "clickaway") {
@@ -22,38 +41,57 @@ function FormSection() {
   };
   useEffect(() => {
     window.scrollTo(0, 0);
-    setOpen(true)
+    setOpen(true);
   }, []);
-  const [date, setDate] = useState({dateOfBirth: null, livingSinceWhen: null, ageOfBusiness: null});
-
+  const [date, setDate] = useState({
+    dateOfBirth: null,
+    livingSinceWhen: null,
+    ageOfBusiness: null,
+  });
 
   const handleDateChange = (value) => {
-        setDate({...date, dateOfBirth: value})
-  }
+    setDate({ ...date, dateOfBirth: value });
+  };
   const dateChangeHandler = (value) => {
-        setDate({...date, livingSinceWhen: value})
-  }
+    setDate({ ...date, livingSinceWhen: value });
+  };
   const changeDateHandler = (value) => {
-        setDate({...date, ageOfBusiness: value})
-  }
+    setDate({ ...date, ageOfBusiness: value });
+  };
 
   const selectOptions = {
-    gender: ['Male', 'Female', 'Other'],
-    maritalStatus: ['Married', 'Widowed', 'Divorced', 'Seperated', 'Single'],
-    educationLevel: ['Graduate', 'Technical', 'Secondary', 'Primary', 'None'],
-    howDidYouKnowAboutTF: ['Recommendation', 'Advertisement', 'Loan Officer Visit', 'Brochures', 'Other'],
-    typeOfHouse: ['Rented', 'Family', 'Mortgaged', 'Own House', 'Others'],
-    businessType: ['Sole Proprietorship', 'Enterprise', 'Patnership', 'Cooperate'],
-    economicSector: ['Trade/Retail', 'Service', 'Manufacturing', 'Mixed'],
-    typeOfEstablishment: ['Market', 'ShoppingComplex', 'Regular Temporary Market', 'Association', 'Independent Establishment']
-  }
+    gender: ["Male", "Female", "Other"],
+    maritalStatus: ["Married", "Widowed", "Divorced", "Seperated", "Single"],
+    educationLevel: ["Graduate", "Technical", "Secondary", "Primary", "None"],
+    howDidYouKnowAboutTF: [
+      "Recommendation",
+      "Advertisement",
+      "Loan Officer Visit",
+      "Brochures",
+      "Other",
+    ],
+    typeOfHouse: ["Rented", "Family", "Mortgaged", "Own House", "Others"],
+    businessType: [
+      "Sole Proprietorship",
+      "Enterprise",
+      "Patnership",
+      "Cooperate",
+    ],
+    economicSector: ["Trade/Retail", "Service", "Manufacturing", "Mixed"],
+    typeOfEstablishment: [
+      "Market",
+      "ShoppingComplex",
+      "Regular Temporary Market",
+      "Association",
+      "Independent Establishment",
+    ],
+  };
 
   const initialValues = {
     firstname: "",
     othernames: "",
     nationality: "",
     stateOfOrigin: "",
-    dateOfBirth: "",
     gender: "",
     maritalStatus: "",
     educationLevel: "",
@@ -64,23 +102,20 @@ function FormSection() {
     state: "",
     landmark: "",
     typeOfHouse: "",
-    livingSinceWhen: "",
     phone: "",
     businessName: "",
     businessType: "",
     economicSector: "",
     typeOfEstablishment: "",
     businessAddress: "",
-    ageOfBusiness: "",
     businessPhone: "",
-  }
+  };
 
   const validationSchema = Yup.object({
     firstname: Yup.string().required("This is a required field"),
     othernames: Yup.string().required("This is a required field"),
     nationality: Yup.string().required("This is a required field"),
     stateOfOrigin: Yup.string().required("This is a required field"),
-    dateOfBirth: Yup.string().required("This is a required field"),
     gender: Yup.string().required("This is a required field"),
     maritalStatus: Yup.string().required("This is a required field"),
     educationLevel: Yup.string().required("This is a required field"),
@@ -91,31 +126,34 @@ function FormSection() {
     state: Yup.string().required("This is a required field"),
     landmark: Yup.string().required("This is a required field"),
     typeOfHouse: Yup.string().required("This is a required field"),
-    livingSinceWhen: Yup.string().required("This is a required field"),
     phone: Yup.string()
-      .matches(/^([0]{1})[0-9]{10}$/, 'Phone number is not valid')
+      .matches(/^([0]{1})[0-9]{10}$/, "Phone number is not valid")
       .required("This is a required field"),
     businessName: Yup.string().required("This is a required field"),
     businessType: Yup.string().required("This is a required field"),
     economicSector: Yup.string().required("This is a required field"),
     typeOfEstablishment: Yup.string().required("This is a required field"),
     businessAddress: Yup.string().required("This is a required field"),
-    ageOfBusiness: Yup.string().required("This is a required field"),
     businessPhone: Yup.string().required("This is a required field"),
   });
 
   const onSubmit = (values) => {
-    const submitValues = {...values, ...date}
+    const formData = new FormData();
+    formData.append("passport", file.passport);
+    formData.append("currentBill", file.currentBill);
+    formData.append("validID", file.validID);
+    const submitValues = { ...values, ...formData, ...date };
     console.log(submitValues);
-    console.log(formik.errors)
-    setFormType('personal-info')
+    console.log(formik.errors);
+    setFormType("personal-info");
   };
-  
   const formik = useFormik({
     initialValues,
     onSubmit,
-    validationSchema
+    validationSchema,
   });
+
+  console.log(formik.errors);
 
   const formStepHandler = (step) => {
     if (step === "first") {
@@ -155,7 +193,12 @@ function FormSection() {
     default:
       return null;
   }
-  const formPrompt = <p>Please, carefull fill this form to apply for a loan. Once done, click <span>'finish'</span> and we will reach out to you.</p>
+  const formPrompt = (
+    <p>
+      Please, carefull fill this form to apply for a loan. Once done, click{" "}
+      <span>'finish'</span> and we will reach out to you.
+    </p>
+  );
 
   return (
     <div className={styles.FormSection}>
@@ -318,7 +361,12 @@ function FormSection() {
               formik.touched.howDidYouKnowAboutTF &&
               formik.errors.howDidYouKnowAboutTF
             }
-            helper={formik.touched.howDidYouKnowAboutTF && formik.errors.howDidYouKnowAboutTF ? formik.errors.howDidYouKnowAboutTF : null}
+            helper={
+              formik.touched.howDidYouKnowAboutTF &&
+              formik.errors.howDidYouKnowAboutTF
+                ? formik.errors.howDidYouKnowAboutTF
+                : null
+            }
           />
           <Button
             clicked={() => {
@@ -346,7 +394,11 @@ function FormSection() {
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             error={formik.touched.address && formik.errors.address}
-            helper={formik.touched.address && formik.errors.address ? formik.errors.address : null}
+            helper={
+              formik.touched.address && formik.errors.address
+                ? formik.errors.address
+                : null
+            }
           />
 
           <div className={styles.InputWrap}>
@@ -358,7 +410,11 @@ function FormSection() {
               placeholder="Country"
               onBlur={formik.handleBlur}
               error={formik.touched.country && formik.errors.country}
-              helper={formik.touched.country && formik.errors.country ? formik.errors.country : null}
+              helper={
+                formik.touched.country && formik.errors.country
+                  ? formik.errors.country
+                  : null
+              }
             />
             <LoanInput
               type="text"
@@ -368,7 +424,11 @@ function FormSection() {
               placeholder="State"
               onBlur={formik.handleBlur}
               error={formik.touched.state && formik.errors.state}
-              helper={formik.touched.state && formik.errors.state ? formik.errors.state : null}
+              helper={
+                formik.touched.state && formik.errors.state
+                  ? formik.errors.state
+                  : null
+              }
             />
           </div>
           <LoanInput
@@ -379,9 +439,10 @@ function FormSection() {
             placeholder="Landmark"
             onBlur={formik.handleBlur}
             error={formik.touched.landmark && formik.errors.landmark}
-            helper={ formik.touched.landmark && formik.errors.landmark ?
-              formik.errors.landmark :
-              "a building or an object that helps you identify your address"
+            helper={
+              formik.touched.landmark && formik.errors.landmark
+                ? formik.errors.landmark
+                : "a building or an object that helps you identify your address"
             }
           />
           <SelectInput
@@ -392,7 +453,11 @@ function FormSection() {
             options={selectOptions.typeOfHouse}
             onBlur={formik.handleBlur}
             error={formik.touched.typeOfHouse && formik.errors.typeOfHouse}
-            helper={formik.touched.typeOfHouse && formik.errors.typeOfHouse ? formik.errors.typeOfHouse : null}
+            helper={
+              formik.touched.typeOfHouse && formik.errors.typeOfHouse
+                ? formik.errors.typeOfHouse
+                : null
+            }
           />
           <div style={{ display: "flex" }}>
             <SelectDate
@@ -412,7 +477,11 @@ function FormSection() {
               placeholder="Phone Number"
               onBlur={formik.handleBlur}
               error={formik.touched.phone && formik.errors.phone}
-              helper={formik.touched.phone && formik.errors.phone ? formik.errors.phone : "e.g: 080x-xxx-xxxx"}
+              helper={
+                formik.touched.phone && formik.errors.phone
+                  ? formik.errors.phone
+                  : "e.g: 080x-xxx-xxxx"
+              }
               required
             />
           </div>
@@ -442,7 +511,11 @@ function FormSection() {
             placeholder="Name of Business"
             onBlur={formik.handleBlur}
             error={formik.touched.businessName && formik.errors.businessName}
-            helper={formik.touched.businessName && formik.errors.businessName ?formik.errors.businessName : null}
+            helper={
+              formik.touched.businessName && formik.errors.businessName
+                ? formik.errors.businessName
+                : null
+            }
           />
           <div style={{ display: "flex" }}>
             <div className={styles.SelectWrap}>
@@ -456,7 +529,11 @@ function FormSection() {
                 error={
                   formik.touched.businessType && formik.errors.businessType
                 }
-                helper={formik.touched.businessType && formik.errors.businessType ? formik.errors.businessType : null}
+                helper={
+                  formik.touched.businessType && formik.errors.businessType
+                    ? formik.errors.businessType
+                    : null
+                }
               />
             </div>
             <div className={styles.SelectWrap}>
@@ -470,7 +547,11 @@ function FormSection() {
                 error={
                   formik.touched.economicSector && formik.errors.economicSector
                 }
-                helper={formik.touched.economicSector && formik.errors.economicSector ? formik.errors.economicSector : null}
+                helper={
+                  formik.touched.economicSector && formik.errors.economicSector
+                    ? formik.errors.economicSector
+                    : null
+                }
               />
             </div>
           </div>
@@ -485,7 +566,12 @@ function FormSection() {
               formik.touched.typeOfEstablishment &&
               formik.errors.typeOfEstablishment
             }
-            helper={formik.touched.typeOfEstablishment && formik.errors.typeOfEstablishment ? formik.errors.typeOfEstablishment : null}
+            helper={
+              formik.touched.typeOfEstablishment &&
+              formik.errors.typeOfEstablishment
+                ? formik.errors.typeOfEstablishment
+                : null
+            }
           />
           <LoanInput
             type="text"
@@ -497,7 +583,11 @@ function FormSection() {
             error={
               formik.touched.businessAddress && formik.errors.businessAddress
             }
-            helper={formik.touched.businessAddress && formik.errors.businessAddress ? formik.errors.businessAddress : null}
+            helper={
+              formik.touched.businessAddress && formik.errors.businessAddress
+                ? formik.errors.businessAddress
+                : null
+            }
           />
 
           <SelectDate
@@ -516,10 +606,20 @@ function FormSection() {
             placeholder="Business Phone Number"
             onBlur={formik.handleBlur}
             error={formik.touched.businessPhone && formik.errors.businessPhone}
-            helper={formik.touched.businessPhone && formik.errors.businessPhone ? formik.errors.businessPhone : null}
+            helper={
+              formik.touched.businessPhone && formik.errors.businessPhone
+                ? formik.errors.businessPhone
+                : null
+            }
             required
           />
-          <Button clicked={formik.handleSubmit} type="submit">
+          <Button
+            clicked={() => {
+              window.scrollTo(0, 0);
+              setFormType("personal-info");
+            }}
+            type="submit"
+          >
             Documents Upload
           </Button>
         </div>
@@ -531,17 +631,22 @@ function FormSection() {
           }}
           className={[styles.FormGroup, styles.BusinessInfo].join(" ")}
         >
-          <FileInput placeholder="Placeholder" />
-          <FileInput placeholder="Placeholder" />
-          <FileInput placeholder="Placeholder" />
-          <Button
-            clicked={() => {
-              window.scrollTo(0, 0);
-              setFormType("personal-info");
-            }}
-          >
-            Finish
-          </Button>
+          <FileInput
+            name="passport"
+            onChange={handlePassPortFileChange}
+            helper="Passport (white background)"
+          />
+          <FileInput
+            name="currentBill"
+            onChange={handleBillFileChange}
+            helper="Current NEPA bill (at least 1 month prior)"
+          />
+          <FileInput
+            name="validID"
+            onChange={handleIDFileChange}
+            helper=" Valid means of Identification (any government approved ID)"
+          />
+          <Button type="submit" clicked={formik.handleSubmit}>Finish</Button>
         </div>
       </div>
     </div>

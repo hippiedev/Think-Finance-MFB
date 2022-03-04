@@ -181,7 +181,10 @@ export const LoanInput = (props) => {
 export const FileInput = props => {
   return (
     <div className={styles.InputWrap}>
-      <input type="file" {...props} className={styles.FileInput} />
+      <input type="file" placeholder={props.placeholder} {...props} className={styles.FileInput} />
+      {props.helper ? (
+        <em className={styles.HelperText}>{props.helper}</em>
+      ) : null}
     </div>
   )
 }

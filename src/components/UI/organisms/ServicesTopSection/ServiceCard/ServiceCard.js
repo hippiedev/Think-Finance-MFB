@@ -86,7 +86,7 @@ const ServiceCard = (props) => {
               ? "linear-gradient(180deg, #FEE6E6 0%, rgba(254, 230, 230, 0) 100%)"
               : "linear-gradient(180deg, #F0F5FF 0%, rgba(240, 245, 255, 0) 100%)",
           }}
-          className={styles.Details}
+          className={[styles.Details, styles[popular]].join(' ')}
         >
           <p>
             {details}

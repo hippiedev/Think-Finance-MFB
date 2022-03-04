@@ -4,11 +4,17 @@
     background: #D9E2F2;
     padding: 32px 24px;
     text-align: center;
+    top: 79px;
 }
 .Details {
     height: fit-content;
     position: relative;
     padding: 32px 24px;
+    top: 79px;
+}
+.Popular {
+    position: relative;
+    top: 0px;
 }
 
 .ServiceCard h2 {
@@ -54,6 +60,7 @@
     .ServiceCard {
         height: 390px;
         text-align: center;
+        top: 0;
     }
     .Popular h2 {
         font-size: 20px;

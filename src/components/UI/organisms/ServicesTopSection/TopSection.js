@@ -9,7 +9,7 @@ function TopSection() {
             </div>
             <h1>Get simple structured loans with flexible payments</h1>
             <div className={styles.Wrapper}>
-            <Grid style={{display: 'flex', alignItems: 'flex-end'}} container spacing={3}>
+            <Grid style={{display: 'flex', alignItems: 'flex-start'}} container spacing={3}>
                 <Grid item xs={12} sm={6} md={3}>
                 <ServiceCard loanType="consumer" />
                 </Grid>

@@ -21,7 +21,7 @@ export default function BreadCrumb(props) {
         
           {props.loanType ? (
             <p className={styles.message}>
-              {`Total amount to be repaid on chosen amount on ${props.loanType} for ${props.duration} months is:`}{" "}
+              {`Total amount to be repaid on chosen amount on ${props.loanType} across ${props.duration} months is:`}{" "}
               <img src={nairaIcon} alt="" />
               <span> {props.message}</span>{" "}
             </p>

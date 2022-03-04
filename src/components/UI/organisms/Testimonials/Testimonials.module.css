@@ -56,4 +56,7 @@
         padding: 84px 17px;
         text-align: center;
     }
+    .TestimonialCard {
+        height: fit-content;
+    }
 }
