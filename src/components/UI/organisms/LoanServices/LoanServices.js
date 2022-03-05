@@ -13,19 +13,16 @@ const LoanServices = () => {
             </div>
           </Grid>
           <Grid item xs={12} sm={6} lg={4}>
-              <ServiceCard popular />
+              <ServiceCard accountType="target-savings" popular />
           </Grid>
           <Grid item xs={12} sm={6} lg={4}>
-              <ServiceCard />
+              <ServiceCard accountType="daily-savings" />
           </Grid>
           <Grid item xs={12} sm={6} lg={4}>
-              <ServiceCard />
+              <ServiceCard accountType="current-savings" />
           </Grid>
           <Grid item xs={12} sm={6} lg={4}>
-              <ServiceCard popular />
-          </Grid>
-          <Grid item xs={12} sm={6} lg={4}>
-              <ServiceCard />
+              <ServiceCard accountType="investment" popular />
           </Grid>
         </Grid>
       </div>

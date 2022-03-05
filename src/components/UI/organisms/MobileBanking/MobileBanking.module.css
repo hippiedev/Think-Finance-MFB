@@ -64,6 +64,7 @@
     }
     .Wrapper {
         margin: 0 auto;
+        text-align: center !important;
     }
 }
 @media(max-width: 768px) {
@@ -73,8 +74,7 @@
     }
     .Wrapper {
         margin: 0 auto;
-        width: 70%;
-        text-align: center !important;
+        width: 70%; 
     }
 }
 @media(max-width: 500px) {
