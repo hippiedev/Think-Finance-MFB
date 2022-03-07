@@ -1,9 +1,9 @@
 import styles from './TopSection.module.css'
 
-const TopSection = () => {
+const TopSection = (props) => {
     return (
         <div className={styles.TopSection}>
-            <h1>Consumer Loan</h1>
+            <h1>{props.title}</h1>
         </div>
     )
 }

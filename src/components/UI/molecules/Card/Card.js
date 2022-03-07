@@ -1,6 +1,7 @@
 import styles from "./Card.module.css";
 import line from "../../../../assets/icons/Line.png";
 import { TextButton } from "../../atoms/Button";
+import { Link } from "react-router-dom";
 
 const Card = (props) => {
   let title, description;
@@ -43,7 +44,9 @@ const Card = (props) => {
         <h3>{title}</h3>
         <img src={line} alt="" />
         <p>{description}</p>
+        <Link to={`/loans/${title.toLowerCase().split(' ').join('-')}`}>
         <TextButton>Apply For Loan</TextButton>
+        </Link>
       </div>
     </div>
   );

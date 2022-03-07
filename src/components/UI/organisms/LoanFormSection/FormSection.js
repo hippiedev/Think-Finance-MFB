@@ -22,14 +22,17 @@ function FormSection() {
     currentBill: null,
     validID: null,
   });
-  const handlePassPortFileChange = (e, name) => {
-    setFile({ ...file, passport: e.target.value[0] });
+  const handlePassPortFileChange = (e) => {
+    setFile({ ...file, passport: e.target.files[0] });
+    console.log(file)
   };
-  const handleBillFileChange = (e, name) => {
-    setFile({ ...file, currentBill: e.target.value[0] });
+  const handleBillFileChange = (e) => {
+    setFile({ ...file, currentBill: e.target.files[0] });
+    console.log(file)
   };
-  const handleIDFileChange = (e, name) => {
-    setFile({ ...file, validID: e.target.value[0] });
+  const handleIDFileChange = (e) => {
+    setFile({ ...file, validID: e.target.files[0] });
+    console.log(file)
   };
 
   const handleClose = (event, reason) => {
@@ -162,7 +165,7 @@ function FormSection() {
       setFormType("residential-info");
     } else if (step === "third") {
       setFormType("business-info");
-    } else if (step === "fourth") {
+    } else if (step === "fourth") { 
       setFormType("documents");
     }
   };
@@ -201,7 +204,7 @@ function FormSection() {
   );
 
   return (
-    <div className={styles.FormSection}>
+    <form onSubmit={formik.handleSubmit} className={styles.FormSection}>
       <BreadCrumb
         open={open}
         vertical="top"
@@ -632,24 +635,30 @@ function FormSection() {
           className={[styles.FormGroup, styles.BusinessInfo].join(" ")}
         >
           <FileInput
+            fileValue={file.passport}
             name="passport"
+            id="passport"
             onChange={handlePassPortFileChange}
             helper="Passport (white background)"
           />
           <FileInput
+            fileValue={file.currentBill}
             name="currentBill"
+            id="currentBill"
             onChange={handleBillFileChange}
             helper="Current NEPA bill (at least 1 month prior)"
           />
           <FileInput
+            fileValue={file.validID}
             name="validID"
+            id="validID"
             onChange={handleIDFileChange}
             helper=" Valid means of Identification (any government approved ID)"
           />
-          <Button type="submit" clicked={formik.handleSubmit}>Finish</Button>
+          <Button type="submit">Finish</Button>
         </div>
       </div>
-    </div>
+    </form>
   );
 }
 

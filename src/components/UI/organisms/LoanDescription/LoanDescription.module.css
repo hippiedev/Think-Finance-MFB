@@ -20,11 +20,13 @@
 .Features {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     padding: 86px 26px;
     background: #ECF0F9;
     width: 360px;
-    height: 892px;
+    height: fit-content;
+}
+.Features div:first-child {
+    margin-bottom: 48px;
 }
 .Features div h3 {
     font-size: 24px;
