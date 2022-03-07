@@ -14,6 +14,8 @@ const MobileBanking = () => {
         showThumbs={false}
         showStatus={false}
         swipeable={false}
+        swipeScrollTolerance={3}
+        preventMovementUntilSwipeScrollTolerance={true}
       >
         <div className={styles.Wrapper}>
           <h2>
@@ -35,7 +37,7 @@ const MobileBanking = () => {
         </div>
         <div className={styles.Wrapper}>
           <h2>
-            We are set to launch our new product - <span>✨FinCorp✨</span>
+            We are set to launch our new product - <span>FinCorp ⚡</span>
           </h2>
           <p>
             This is an App specifically created for Youth Corps Members, which
