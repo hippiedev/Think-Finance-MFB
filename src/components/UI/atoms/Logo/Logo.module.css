@@ -1,0 +1,3 @@
+.Logo {
+    aspect-ratio: attr(width) / attr(height);
+}

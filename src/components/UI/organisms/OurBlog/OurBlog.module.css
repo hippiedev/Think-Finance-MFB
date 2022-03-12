@@ -19,7 +19,7 @@
     height: 430px;
     width: 60%;
     background-repeat: no-repeat;
-    background: url('../../../../assets/images/ourblogimage.jpg');
+    background: url('../../../../assets/images/ourblogimage.webp');
     background-size: cover;
     margin-right: 24px;
 }

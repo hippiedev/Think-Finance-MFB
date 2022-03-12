@@ -1,7 +1,7 @@
 .LoanSideBar {
     width: 400px;
     height: 191%;
-    background: url('../../../../assets//images/formimage.jpg');
+    background: url('../../../../assets//images/formimage.webp');
     background-size: cover;
     z-index: 100;
 }
