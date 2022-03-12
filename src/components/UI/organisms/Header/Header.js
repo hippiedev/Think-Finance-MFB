@@ -14,7 +14,7 @@ const Header = () => {
 
     return (
       <>
-        <div className={styles.Header}>
+        <header className={styles.Header}>
           <Logo />
           <NavLinks />
           <img
@@ -23,7 +23,7 @@ const Header = () => {
             alt=""
             onClick={handleMenu}
           />
-        </div>
+        </header>
         <MobileMenu handleMenu={handleMenu} menuState={menu} />
       </>
     );
