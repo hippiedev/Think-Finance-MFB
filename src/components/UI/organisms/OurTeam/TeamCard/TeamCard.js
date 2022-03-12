@@ -55,7 +55,7 @@ const TeamCard = (props) => {
       }
     return (
         <div className={styles.TeamCard}>
-            <img src={image} alt="team member" />
+            <img src={image} alt={name} />
             <h2>{name}</h2>
             <p className={styles.Position}>{position}</p>
             <p>{description}</p>
