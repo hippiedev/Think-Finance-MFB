@@ -7,6 +7,7 @@ import AboutPage from "./pages/About";
 import HomePage from "./pages/Home";
 import LoanFormPage from "./pages/LoanForm";
 import ServicesPage from "./pages/Services";
+import NotFoundPage from "./pages/NotFound";
 import "./App.css";
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
     <BrowserRouter>
       <div className="App">
         <Switch>
+          
           <Route exact path="/" component={HomePage} />
           <Route path="/about-us" component={AboutPage} />
           <Route exact path="/loans" component={ServicesPage} />
@@ -28,6 +30,7 @@ function App() {
             component={AssetLeaseLoanDetails}
           />
           <Route path="/loans/apply" component={LoanFormPage} />
+          <Route path="*" component={NotFoundPage} />
         </Switch>
       </div>
     </BrowserRouter>
