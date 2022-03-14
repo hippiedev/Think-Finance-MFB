@@ -11,11 +11,10 @@ const OurBlog = () => {
         <div className={styles.Content}>
           <h3>Helping SMEs and MSMEs take the next step</h3>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nec tellus
-            nibh nec fringilla vitae magnis. Risus ipsum sed vestibulum ut
-            fermentum magna risus aliquet urna. Nisi, neque ultrices vulputate
-            ullamcorper pharetra. Pharetra nulla vulputate netus odio lobortis
-            porttitor scelerisque. Dolor suspendisse massa amet{" "}
+            We offer our services to SME’s and MSME’s providing access to
+            convenient retail banking, group lending, granting of loans,
+            advances, electronic banking, business advisory, finance leases and
+            technical support services to the unbanked and under banked.
           </p>
           <Link to="/about-us">
             <div className={styles.ButtonWrap}>
