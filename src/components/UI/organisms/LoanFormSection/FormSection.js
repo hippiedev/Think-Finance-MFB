@@ -372,6 +372,7 @@ function FormSection() {
             }
           />
           <Button
+          type="button"
             clicked={() => {
               window.scrollTo(0, 0);
               setFormType("residential-info");
@@ -485,10 +486,10 @@ function FormSection() {
                   ? formik.errors.phone
                   : "e.g: 080x-xxx-xxxx"
               }
-              required
             />
           </div>
           <Button
+          type="button"
             clicked={() => {
               window.scrollTo(0, 0);
               setFormType("business-info");
@@ -499,7 +500,6 @@ function FormSection() {
         </div>
 
         <div
-          onSubmit={formik.handleSubmit}
           style={{
             zIndex: formType === "business-info" ? 10 : -1,
             transform: formType === "business-info" ? "scale(1)" : "scale(0)",
@@ -614,14 +614,13 @@ function FormSection() {
                 ? formik.errors.businessPhone
                 : null
             }
-            required
           />
           <Button
+          type="button"
             clicked={() => {
               window.scrollTo(0, 0);
-              setFormType("personal-info");
+              setFormType("documents");
             }}
-            type="submit"
           >
             Documents Upload
           </Button>
@@ -655,7 +654,7 @@ function FormSection() {
             onChange={handleIDFileChange}
             helper=" Valid means of Identification (any government approved ID)"
           />
-          <Button type="submit">Finish</Button>
+          <Button type="submit" onClick={formik.handleSubmit}>Finish</Button>
         </div>
       </div>
     </form>
