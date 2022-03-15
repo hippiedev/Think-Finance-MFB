@@ -1,4 +1,9 @@
 import styles from "./Footer.module.css";
+import icon1 from "../../../../assets/icons/icons8-twitter.svg";
+import icon2 from "../../../../assets/icons/icons8-linkedin.svg";
+import icon3 from "../../../../assets/icons/icons8-instagram.svg";
+import icon4 from "../../../../assets/icons/icons8-facebook.svg";
+import auditImage from '../../../../assets/images/audit.jpeg';
 
 function Footer() {
   return (
@@ -14,28 +19,52 @@ function Footer() {
             <br />
             (+234) 812 5189 602
           </li>
-          <li> info@thinkfinancemfb.com</li>
+          <li>info@thinkfinancemfb.com</li>
+          <ul className={styles.SocialLinks}>
+            <a target="_blank" rel="noreferrer" href="https://twitter.com/ThinkFinanceMFB">
+              <li>
+                Twitter <img src={icon1} alt="" />
+              </li>
+            </a>
+            <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/company/tf-microfinance-bank">
+              <li>
+                LinkedIn <img src={icon2} alt="" />
+              </li>
+            </a>
+            <a target="_blank" rel="noreferrer" href="https://www.instagram.com/tfmicrofinancebank/">
+              <li>
+                Instagram <img src={icon3} alt="" />
+              </li>
+            </a>
+            <a target="_blank" rel="noreferrer" href="https://www.facebook.com/thinkfinancemicrofinancebank">
+              <li>
+                Facebook <img src={icon4} alt="" />
+              </li>
+            </a>
+          </ul>
         </ul>
-        <ul>
-            <li>Company</li>
-            <li>About Us</li>
-            <li>Careers</li>
-            <li>Board</li>
+
+        <ul className={styles.listWrap}>
+          <li>Company</li>
+          <li>About Us</li>
+          <li>Careers</li>
+          <li>Board</li>
         </ul>
-        <ul>
-            <li>Services</li>
-            <li>Loans</li>
-            <li>Accounts</li>
-            <li>Esusu</li>
-            <li>GOcash</li>
-            <li>FinCorp</li>
+        <ul className={styles.listWrap}>
+          <li>Services</li>
+          <li>Loans</li>
+          <li>Accounts</li>
+          <li>Esusu</li>
+          <li>GOcash</li>
+          <li>FinCorp</li>
         </ul>
-        <ul>
-            <li>Questions</li>
-            <li>FAQ</li>
-            <li>Contact Us</li>
+        <ul className={styles.listWrap}>
+          <li>Questions</li>
+          <li>FAQ</li>
+          <li>Contact Us</li>
         </ul>
       </div>
+      <img className={styles.auditImage} src={auditImage} alt="npdr audit" />
       <div className={styles.FooterBottom}>
         <ul>
           <li>Terms of Use</li>

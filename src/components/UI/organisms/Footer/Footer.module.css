@@ -12,6 +12,23 @@
     flex-direction: row;
     justify-content: space-between;
 }
+.auditImage {
+    height: 70px;
+    width: 210px;
+    display: block;
+    margin: 0 auto;
+    margin-top: 30px;
+}
+.SocialLinks li {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.SocialLinks li img {
+    height: 20px;
+    width: 20px;
+    margin-left: 10px;
+}
 .MainList {
     width: 30%;
     margin-right: 150px;
@@ -22,7 +39,7 @@
 .Wrapper ul li {
     padding-bottom: 16px;
 }
-.Wrapper ul li:first-child {
+.Wrapper ul.listWrap li:first-child {
     font-weight: 600;
     font-size: 16px;
     margin-bottom: 16px;

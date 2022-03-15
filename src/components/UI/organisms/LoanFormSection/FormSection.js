@@ -22,16 +22,17 @@ function FormSection() {
     currentBill: null,
     validID: null,
   });
-  const handlePassPortFileChange = (e) => {
-    setFile({ ...file, passport: e.target.files[0] });
-    console.log(file)
-  };
+
   const handleBillFileChange = (e) => {
     setFile({ ...file, currentBill: e.target.files[0] });
     console.log(file)
   };
   const handleIDFileChange = (e) => {
     setFile({ ...file, validID: e.target.files[0] });
+    console.log(file)
+  };
+  const handlePassPortFileChange = (e) => {
+    setFile({...file, passport: e.target.files[0] });
     console.log(file)
   };
 
@@ -145,7 +146,7 @@ function FormSection() {
     formData.append("passport", file.passport);
     formData.append("currentBill", file.currentBill);
     formData.append("validID", file.validID);
-    const submitValues = { ...values, ...formData, ...date };
+    const submitValues = { ...values, ...file, ...date };
     console.log(submitValues);
     console.log(formik.errors);
     setFormType("personal-info");
@@ -637,24 +638,24 @@ function FormSection() {
             fileValue={file.passport}
             name="passport"
             id="passport"
-            onChange={handlePassPortFileChange}
+            onChange={(e) => handlePassPortFileChange(e)}
             helper="Passport (white background)"
           />
           <FileInput
             fileValue={file.currentBill}
             name="currentBill"
             id="currentBill"
-            onChange={handleBillFileChange}
+            onChange={(e) => handleBillFileChange(e)}
             helper="Current NEPA bill (at least 1 month prior)"
           />
           <FileInput
             fileValue={file.validID}
             name="validID"
             id="validID"
-            onChange={handleIDFileChange}
+            onChange={(e) => handleIDFileChange(e)}
             helper=" Valid means of Identification (any government approved ID)"
           />
-          <Button type="submit" onClick={formik.handleSubmit}>Finish</Button>
+          <Button type="submit" clicked={formik.handleSubmit}>Finish</Button>
         </div>
       </div>
     </form>

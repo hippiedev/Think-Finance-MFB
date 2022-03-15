@@ -11,7 +11,7 @@ const Testimonials = () => {
       <div className={styles.TestimonialWrap}>
         <Grid container spacing={3}>
           <Grid item xs={12} sm={6} lg={4}>
-            <div className={styles.TestimonialCard}>
+            <div style={{overflowY: 'scroll'}} className={styles.TestimonialCard}>
               <h3>Alfred Emenike</h3>
               <p>
                 I've worked with TF Microfinance Bank for over 7 years now, and
