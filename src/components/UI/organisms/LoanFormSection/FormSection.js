@@ -13,6 +13,7 @@ import Logo from "../../atoms/Logo/Logo";
 import FormProgress from "./FormProgress/FormProgress";
 import styles from "./FormSection.module.css";
 import BreadCrumb from "../../atoms/Snackbar/Snackbar";
+import { Redirect } from "react-router-dom";
 
 function FormSection() {
   const [formType, setFormType] = useState("personal-info");
@@ -147,9 +148,17 @@ function FormSection() {
     formData.append("currentBill", file.currentBill);
     formData.append("validID", file.validID);
     const submitValues = { ...values, ...file, ...date };
-    console.log(submitValues);
-    console.log(formik.errors);
-    setFormType("personal-info");
+    fetch("/", {
+      body: new FormData(submitValues),
+      method: "POST",
+    })
+      .then(() => {
+        <Redirect to="/" />
+        console.log("success")
+      })
+      .catch((error) => {
+        console.log(error)
+      });
   };
   const formik = useFormik({
     initialValues,
@@ -205,7 +214,7 @@ function FormSection() {
   );
 
   return (
-    <form onSubmit={formik.handleSubmit} className={styles.FormSection}>
+    <form enctype="multipart/form-data" data-netlify="true" onSubmit={formik.handleSubmit} className={styles.FormSection}>
       <BreadCrumb
         open={open}
         vertical="top"
