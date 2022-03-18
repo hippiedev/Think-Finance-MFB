@@ -13,11 +13,12 @@ import Logo from "../../atoms/Logo/Logo";
 import FormProgress from "./FormProgress/FormProgress";
 import styles from "./FormSection.module.css";
 import BreadCrumb from "../../atoms/Snackbar/Snackbar";
-import { Redirect } from "react-router-dom";
+import axios from "axios";
 
 function FormSection() {
   const [formType, setFormType] = useState("personal-info");
   const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [file, setFile] = useState({
     passport: null,
     currentBill: null,
@@ -25,16 +26,26 @@ function FormSection() {
   });
 
   const handleBillFileChange = (e) => {
+    // const fileReader = new FileReader();
+    // fileReader.readAsText(e.target.files[0], "UTF-8");
+    // fileReader.onload = e => {
+    //console.log("e.target.result", e.target.result);
     setFile({ ...file, currentBill: e.target.files[0] });
-    console.log(file)
   };
   const handleIDFileChange = (e) => {
+    // const fileReader = new FileReader();
+    //   fileReader.readAsText(e.target.files[0], "UTF-8");
+    //fileReader.onload = e => {
+    // console.log("e.target.result", e.target.result);
     setFile({ ...file, validID: e.target.files[0] });
-    console.log(file)
   };
   const handlePassPortFileChange = (e) => {
-    setFile({...file, passport: e.target.files[0] });
-    console.log(file)
+    // const fileReader = new FileReader();
+    // fileReader.readAsText(e.target.files[0], "UTF-8");
+    // fileReader.onload = e => {
+    // console.log("e.target.result", e.target.result);
+    setFile({ ...file, passport: e.target.files[0] });
+    // console.log(file)
   };
 
   const handleClose = (event, reason) => {
@@ -95,6 +106,7 @@ function FormSection() {
   const initialValues = {
     firstname: "",
     othernames: "",
+    email: "",
     nationality: "",
     stateOfOrigin: "",
     gender: "",
@@ -118,6 +130,9 @@ function FormSection() {
 
   const validationSchema = Yup.object({
     firstname: Yup.string().required("This is a required field"),
+    email: Yup.string()
+      .email("invalid email format")
+      .required("This is a required field"),
     othernames: Yup.string().required("This is a required field"),
     nationality: Yup.string().required("This is a required field"),
     stateOfOrigin: Yup.string().required("This is a required field"),
@@ -143,21 +158,42 @@ function FormSection() {
   });
 
   const onSubmit = (values) => {
+    setLoading(true)
+    const submitValues = { ...values, ...date, ...file };
+    const objArr = [];
     const formData = new FormData();
     formData.append("passport", file.passport);
     formData.append("currentBill", file.currentBill);
     formData.append("validID", file.validID);
-    const submitValues = { ...values, ...file, ...date };
-    fetch("/", {
-      body: new FormData(submitValues),
+
+    objArr.push(submitValues);
+    formData.append("objArr", JSON.stringify(objArr));
+    console.log(submitValues);
+
+    var myHeaders = new Headers();
+    myHeaders.append("Content-Type", "application/json");
+    myHeaders.append("Accept", "application/json");
+    myHeaders.append("Access-Control-Allow-Origin", "*");
+    console.log(formData);
+
+    var requestOptions = {
       method: "POST",
-    })
-      .then(() => {
-        <Redirect to="/" />
-        console.log("success")
+      body: formData,
+      headers: myHeaders,
+    };
+
+    fetch("https://thinkmfb.herokuapp.com/api/loan/apply", requestOptions)
+      .then((response) => {
+        response.json();
+        setLoading(false);
+      })
+      .then((result) => {
+        console.log(result);
+        setLoading(false);
       })
       .catch((error) => {
-        console.log(error)
+        console.error(error);
+        setLoading(false);
       });
   };
   const formik = useFormik({
@@ -166,7 +202,6 @@ function FormSection() {
     validationSchema,
   });
 
-  console.log(formik.errors);
 
   const formStepHandler = (step) => {
     if (step === "first") {
@@ -175,7 +210,7 @@ function FormSection() {
       setFormType("residential-info");
     } else if (step === "third") {
       setFormType("business-info");
-    } else if (step === "fourth") { 
+    } else if (step === "fourth") {
       setFormType("documents");
     }
   };
@@ -214,7 +249,12 @@ function FormSection() {
   );
 
   return (
-    <form enctype="multipart/form-data" data-netlify="true" onSubmit={formik.handleSubmit} className={styles.FormSection}>
+    <form
+      encType="multipart/form-data"
+      data-netlify="true"
+      onSubmit={formik.handleSubmit}
+      className={styles.FormSection}
+    >
       <BreadCrumb
         open={open}
         vertical="top"
@@ -299,6 +339,20 @@ function FormSection() {
               }
             />
           </div>
+          <LoanInput
+            type="email"
+            name="email"
+            value={formik.values.email}
+            onChange={formik.handleChange}
+            placeholder="Email"
+            onBlur={formik.handleBlur}
+            error={formik.touched.email && formik.errors.email}
+            helper={
+              formik.touched.email && formik.errors.email
+                ? formik.errors.email
+                : null
+            }
+          />
           <SelectDate
             value={date.dateOfBirth}
             placeholder="Date of Birth (required)"
@@ -382,7 +436,7 @@ function FormSection() {
             }
           />
           <Button
-          type="button"
+            type="button"
             clicked={() => {
               window.scrollTo(0, 0);
               setFormType("residential-info");
@@ -499,7 +553,7 @@ function FormSection() {
             />
           </div>
           <Button
-          type="button"
+            type="button"
             clicked={() => {
               window.scrollTo(0, 0);
               setFormType("business-info");
@@ -626,7 +680,7 @@ function FormSection() {
             }
           />
           <Button
-          type="button"
+            type="button"
             clicked={() => {
               window.scrollTo(0, 0);
               setFormType("documents");
@@ -664,7 +718,9 @@ function FormSection() {
             onChange={(e) => handleIDFileChange(e)}
             helper=" Valid means of Identification (any government approved ID)"
           />
-          <Button type="submit" clicked={formik.handleSubmit}>Finish</Button>
+          <Button type="submit" clicked={formik.handleSubmit}>
+            {loading ? 'Processing...' : 'Finish' }
+          </Button>
         </div>
       </div>
     </form>
