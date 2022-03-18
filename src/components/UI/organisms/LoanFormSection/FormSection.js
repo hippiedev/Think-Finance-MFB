@@ -20,31 +20,25 @@ function FormSection() {
   const [loading, setLoading] = useState(false);
   const [file, setFile] = useState({
     passport: null,
-    currentBill: null,
     validID: null,
+    currentBill: null,
   });
 
+  const handlePassPortFileChange = (e) => {
+    e.preventDefault()
+    setFile({ ...file, passport: e.target.files[0] });
+    console.log(e);
+  };
+
   const handleBillFileChange = (e) => {
-    // const fileReader = new FileReader();
-    // fileReader.readAsText(e.target.files[0], "UTF-8");
-    // fileReader.onload = e => {
-    //console.log("e.target.result", e.target.result);
+    e.preventDefault()
     setFile({ ...file, currentBill: e.target.files[0] });
+    console.log(e);
   };
   const handleIDFileChange = (e) => {
-    // const fileReader = new FileReader();
-    //   fileReader.readAsText(e.target.files[0], "UTF-8");
-    //fileReader.onload = e => {
-    // console.log("e.target.result", e.target.result);
+    e.preventDefault()
     setFile({ ...file, validID: e.target.files[0] });
-  };
-  const handlePassPortFileChange = (e) => {
-    // const fileReader = new FileReader();
-    // fileReader.readAsText(e.target.files[0], "UTF-8");
-    // fileReader.onload = e => {
-    // console.log("e.target.result", e.target.result);
-    setFile({ ...file, passport: e.target.files[0] });
-    // console.log(file)
+    console.log(file);
   };
 
   const handleClose = (event, reason) => {
@@ -157,20 +151,40 @@ function FormSection() {
   });
 
   const onSubmit = (values) => {
-    setLoading(true)
-    const submitValues = { ...values, ...date, ...file };
-    const objArr = [];
+    setLoading(true);
+    console.log(file);
     const formData = new FormData();
     formData.append("passport", file.passport);
-    formData.append("currentBill", file.currentBill);
     formData.append("validID", file.validID);
-
-    objArr.push(submitValues);
-    formData.append("objArr", JSON.stringify(objArr));
-    console.log(submitValues);
+    formData.append("currentBill", file.currentBill);
+    formData.append("email", values.email);
+    formData.append("firstname", values.firstname);
+    formData.append("othernames", values.othernames);
+    formData.append("nationality", values.nationality);
+    formData.append("stateOfOrigin", values.stateOfOrigin);
+    formData.append("gender", values.gender);
+    formData.append("maritalStatus", values.maritalStatus);
+    formData.append("educationLevel", values.educationLevel);
+    formData.append("occupation", values.occupation);
+    formData.append("howDidYouKnowAboutTF", values.howDidYouKnowAboutTF);
+    formData.append("address", values.address);
+    formData.append("country", values.country);
+    formData.append("state", values.state);
+    formData.append("landmark", values.landmark);
+    formData.append("typeOfHouse", values.typeOfHouse);
+    formData.append("phone", values.phone);
+    formData.append("businessName", values.businessName);
+    formData.append("businessType", values.businessType);
+    formData.append("economicSector", values.economicSector);
+    formData.append("typeOfEstablishment", values.typeOfEstablishment);
+    formData.append("businessAddress", values.businessAddress);
+    formData.append("businessPhone", values.othernames);
+    formData.append("dateOfBirth", date.dateOfBirth);
+    formData.append("livingSinceWhen", date.livingSinceWhen);
+    formData.append("ageOfBusiness", date.ageOfBusiness);
 
     var myHeaders = new Headers();
-    // myHeaders.append("Content-Type", "application/json");
+    //myHeaders.append("Content-Type", "multipart/form-data");
     // myHeaders.append("Accept", "application/json");
     myHeaders.append("Access-Control-Allow-Origin", "*");
     console.log(formData);
@@ -200,7 +214,6 @@ function FormSection() {
     onSubmit,
     validationSchema,
   });
-
 
   const formStepHandler = (step) => {
     if (step === "first") {
@@ -704,21 +717,21 @@ function FormSection() {
             helper="Passport (white background)"
           />
           <FileInput
-            fileValue={file.currentBill}
-            name="currentBill"
-            id="currentBill"
-            onChange={(e) => handleBillFileChange(e)}
-            helper="Current NEPA bill (at least 1 month prior)"
-          />
-          <FileInput
             fileValue={file.validID}
             name="validID"
             id="validID"
             onChange={(e) => handleIDFileChange(e)}
             helper=" Valid means of Identification (any government approved ID)"
           />
+          <FileInput
+            fileValue={file.currentBill}
+            name="currentBill"
+            id="currentBill"
+            onChange={(e) => handleBillFileChange(e)}
+            helper="Current NEPA bill (at least 1 month prior)"
+          />
           <Button type="submit" clicked={formik.handleSubmit}>
-            {loading ? 'Processing...' : 'Finish' }
+            {loading ? "Processing..." : "Finish"}
           </Button>
         </div>
       </div>
