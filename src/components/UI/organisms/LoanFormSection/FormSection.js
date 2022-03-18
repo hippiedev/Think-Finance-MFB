@@ -13,7 +13,6 @@ import Logo from "../../atoms/Logo/Logo";
 import FormProgress from "./FormProgress/FormProgress";
 import styles from "./FormSection.module.css";
 import BreadCrumb from "../../atoms/Snackbar/Snackbar";
-import axios from "axios";
 
 function FormSection() {
   const [formType, setFormType] = useState("personal-info");
@@ -171,8 +170,8 @@ function FormSection() {
     console.log(submitValues);
 
     var myHeaders = new Headers();
-    myHeaders.append("Content-Type", "application/json");
-    myHeaders.append("Accept", "application/json");
+    // myHeaders.append("Content-Type", "application/json");
+    // myHeaders.append("Accept", "application/json");
     myHeaders.append("Access-Control-Allow-Origin", "*");
     console.log(formData);
 
