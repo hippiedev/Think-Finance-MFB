@@ -194,7 +194,7 @@ function FormSection() {
     formData.append("economicSector", values.economicSector);
     formData.append("typeOfEstablishment", values.typeOfEstablishment);
     formData.append("businessAddress", values.businessAddress);
-    formData.append("businessPhone", values.othernames);
+    formData.append("businessPhone", values.businessPhone);
     formData.append("dateOfBirth", date.dateOfBirth);
     formData.append("livingSinceWhen", date.livingSinceWhen);
     formData.append("ageOfBusiness", date.ageOfBusiness);
@@ -350,7 +350,7 @@ function FormSection() {
               helper={
                 formik.touched.nationality && formik.errors.nationality
                   ? formik.errors.nationality
-                  : "e.g: 'Nigerian', or 'Ghanian'"
+                  : "e.g: 'Nigerian', or 'Ghanaian'"
               }
             />
             <LoanInput
