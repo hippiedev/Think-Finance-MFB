@@ -14,6 +14,7 @@ export const Button = withRouter((props) => {
       }}
       className={styles.Button}
       type={props.type}
+      disabled={props.disabled}
     >
       {props.children}
     </button>
@@ -22,7 +23,7 @@ export const Button = withRouter((props) => {
 
 export const TextButton = (props) => {
   return (
-    <button {...props} className={styles.TextButton}>
+    <button onClick={props.clicked} style={{...props.style}} className={styles.TextButton}>
       {props.children}
     </button>
   );

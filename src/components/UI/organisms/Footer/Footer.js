@@ -4,6 +4,7 @@ import icon2 from "../../../../assets/icons/icons8-linkedin.svg";
 import icon3 from "../../../../assets/icons/icons8-instagram.svg";
 import icon4 from "../../../../assets/icons/icons8-facebook.svg";
 import auditImage from '../../../../assets/images/audit.jpeg';
+import { Link } from "react-router-dom";
 
 function Footer() {
   return (
@@ -21,22 +22,38 @@ function Footer() {
           </li>
           <li>info@thinkfinancemfb.com</li>
           <ul className={styles.SocialLinks}>
-            <a target="_blank" rel="noreferrer" href="https://twitter.com/ThinkFinanceMFB">
+            <a
+              target="_blank"
+              rel="noreferrer"
+              href="https://twitter.com/ThinkFinanceMFB"
+            >
               <li>
                 Twitter <img src={icon1} alt="" />
               </li>
             </a>
-            <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/company/tf-microfinance-bank">
+            <a
+              target="_blank"
+              rel="noreferrer"
+              href="https://www.linkedin.com/company/tf-microfinance-bank"
+            >
               <li>
                 LinkedIn <img src={icon2} alt="" />
               </li>
             </a>
-            <a target="_blank" rel="noreferrer" href="https://www.instagram.com/tfmicrofinancebank/">
+            <a
+              target="_blank"
+              rel="noreferrer"
+              href="https://www.instagram.com/tfmicrofinancebank/"
+            >
               <li>
                 Instagram <img src={icon3} alt="" />
               </li>
             </a>
-            <a target="_blank" rel="noreferrer" href="https://www.facebook.com/thinkfinancemicrofinancebank">
+            <a
+              target="_blank"
+              rel="noreferrer"
+              href="https://www.facebook.com/thinkfinancemicrofinancebank"
+            >
               <li>
                 Facebook <img src={icon4} alt="" />
               </li>
@@ -67,8 +84,13 @@ function Footer() {
       <img className={styles.auditImage} src={auditImage} alt="npdr audit" />
       <div className={styles.FooterBottom}>
         <ul>
-          <li>Terms of Use</li>
-          <li>Privacy Policy</li>
+          <li>
+            {" "}
+            <Link to="/terms-of-use">Terms of Use</Link>
+          </li>
+          <li>
+            <Link to="/privacy-policy">Privacy Policy</Link>
+          </li>
           <li>Sitemap</li>
         </ul>
       </div>

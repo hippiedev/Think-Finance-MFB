@@ -1,3 +1,8 @@
 .App {
     height: 100%;
 }
+.ModalContent {
+    padding: 10px 40px;
+    text-align: center;
+    line-height: 26px;
+}

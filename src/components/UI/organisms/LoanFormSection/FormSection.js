@@ -18,27 +18,43 @@ function FormSection() {
   const [formType, setFormType] = useState("personal-info");
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [file, setFile] = useState({
-    passport: null,
-    validID: null,
-    currentBill: null,
-  });
-
-  const handlePassPortFileChange = (e) => {
-    e.preventDefault()
-    setFile({ ...file, passport: e.target.files[0] });
-    console.log(e);
-  };
-
+  const [fileError, setFileError] = useState(false);
+  const [passport, setPassport] = useState(null);
+  const [currentBill, setCurrentBill] = useState(null);
+  const [validID, setValidID] = useState(null);
+  const [success, setSuccess] = useState(false);
+  let formPrompt = (
+    <p>
+      Please, carefull fill this form to apply for a loan. Once done, click{" "}
+      <span>'finish'</span> and we will reach out to you. Please do not refresh this page.
+    </p>
+  );
   const handleBillFileChange = (e) => {
-    e.preventDefault()
-    setFile({ ...file, currentBill: e.target.files[0] });
-    console.log(e);
+    setCurrentBill(e.target.files[0]);
+    console.log(currentBill, passport, validID);
+    if (e.target.files[0].size > 1048576 * 2) {
+      setFileError(true);
+    } else {
+      setFileError(false);
+    }
   };
   const handleIDFileChange = (e) => {
-    e.preventDefault()
-    setFile({ ...file, validID: e.target.files[0] });
-    console.log(file);
+    setValidID(e.target.files[0]);
+    console.log(validID);
+    if (e.target.files[0].size > 1048576 * 2) {
+      setFileError(true);
+    } else {
+      setFileError(false);
+    }
+  };
+  const handlePassPortFileChange = (e) => {
+    setPassport(e.target.files[0]);
+    console.log(passport);
+    if (e.target.files[0].size > 1048576 * 2) {
+      setFileError(true);
+    } else {
+      setFileError(false);
+    }
   };
 
   const handleClose = (event, reason) => {
@@ -152,11 +168,11 @@ function FormSection() {
 
   const onSubmit = (values) => {
     setLoading(true);
-    console.log(file);
+    console.log(passport, currentBill, validID);
     const formData = new FormData();
-    formData.append("passport", file.passport);
-    formData.append("validID", file.validID);
-    formData.append("currentBill", file.currentBill);
+    formData.append("passport", passport);
+    formData.append("validID", validID);
+    formData.append("currentBill", currentBill);
     formData.append("email", values.email);
     formData.append("firstname", values.firstname);
     formData.append("othernames", values.othernames);
@@ -196,13 +212,11 @@ function FormSection() {
     };
 
     fetch("https://thinkmfb.herokuapp.com/api/loan/apply", requestOptions)
-      .then((response) => {
-        response.json();
-        setLoading(false);
-      })
       .then((result) => {
         console.log(result);
         setLoading(false);
+        setOpen(true);
+        setSuccess(true)
       })
       .catch((error) => {
         console.error(error);
@@ -233,32 +247,27 @@ function FormSection() {
     case "personal-info":
       formTitle = "Personal Information";
       formInfo =
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pretium nulla facilisi varius lobortis amet tincidunt massa amet molestie.";
+        "We'd love to know more about you. Please enter the necessary information at where appropriate.";
       break;
     case "residential-info":
       formTitle = "Residential Information";
       formInfo =
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pretium nulla facilisi varius lobortis amet tincidunt massa amet molestie.";
+        "It is necessary that we have access to your residential information. Please enter the necessary information at where appropriate";
       break;
     case "business-info":
       formTitle = "Business Information";
       formInfo =
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pretium nulla facilisi varius lobortis amet tincidunt massa amet molestie.";
+        "We'd love to understand the nature of your business. Please enter the necessary information at where appropriate";
       break;
     case "documents":
       formTitle = "Documents Upload";
       formInfo =
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pretium nulla facilisi varius lobortis amet tincidunt massa amet molestie.";
+        "The final step! Please upload the appropriate document as specified. Please, file size should not exceed 2MB.";
       break;
     default:
       return null;
   }
-  const formPrompt = (
-    <p>
-      Please, carefull fill this form to apply for a loan. Once done, click{" "}
-      <span>'finish'</span> and we will reach out to you.
-    </p>
-  );
+
 
   return (
     <form
@@ -268,10 +277,20 @@ function FormSection() {
       className={styles.FormSection}
     >
       <BreadCrumb
+        success={success}
         open={open}
         vertical="top"
         handleClose={handleClose}
-        message={formPrompt}
+        message={
+          success ? (
+            <p style={{fontWeight: '500'}}>
+              You have successfully submitted an application for a loan! Our
+              team will get across to you in no time.
+            </p>
+          ) : (
+            formPrompt
+          )
+        }
       />
       <Logo />
       <FormProgress handleSteps={formStepHandler} formStep={formType} />
@@ -710,27 +729,43 @@ function FormSection() {
           className={[styles.FormGroup, styles.BusinessInfo].join(" ")}
         >
           <FileInput
-            fileValue={file.passport}
             name="passport"
             id="passport"
             onChange={(e) => handlePassPortFileChange(e)}
-            helper="Passport (white background)"
+            helper={
+              fileError
+                ? "file size cannot exceed 2MB"
+                : "Passport (white background)"
+            }
+            error={fileError}
           />
           <FileInput
-            fileValue={file.validID}
             name="validID"
             id="validID"
             onChange={(e) => handleIDFileChange(e)}
-            helper=" Valid means of Identification (any government approved ID)"
+            helper={
+              fileError
+                ? "file size cannot exceed 2MB"
+                : " Valid means of Identification (any government approved ID - could be International Passport, driving license, national identity card, or permanent voter card)"
+            }
+            error={fileError}
           />
           <FileInput
-            fileValue={file.currentBill}
             name="currentBill"
             id="currentBill"
             onChange={(e) => handleBillFileChange(e)}
-            helper="Current NEPA bill (at least 1 month prior)"
+            helper={
+              fileError
+                ? "file size cannot exceed 2MB"
+                : "Current NEPA bill (at least 1 month prior)"
+            }
+            error={fileError}
           />
-          <Button type="submit" clicked={formik.handleSubmit}>
+          <Button
+            disabled={fileError || loading || success}
+            type="submit"
+            clicked={formik.handleSubmit}
+          >
             {loading ? "Processing..." : "Finish"}
           </Button>
         </div>
