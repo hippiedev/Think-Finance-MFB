@@ -3,7 +3,7 @@
     height: 191%;
     background: url('../../../../assets//images/formimage.webp');
     background-size: cover;
-    z-index: 100;
+    z-index: 90;
 }
 
 @media(max-width: 768px) {

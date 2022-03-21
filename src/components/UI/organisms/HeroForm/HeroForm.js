@@ -53,7 +53,7 @@ const HeroForm = () => {
   };
   const validationSchema = Yup.object({
     amount: Yup.number().required("This is a required field")
-    .positive().min(10000, 'Amount is below limit'),
+    .positive().min(20000, 'Input a higher amount'),
     loanType: Yup.string().required("This is a required field"),
     duration: Yup.number().required("This is a required field"),
   });
