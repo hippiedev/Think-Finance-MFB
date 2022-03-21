@@ -9,6 +9,9 @@ const OurTeam = () => {
             <div className={styles.Wrapper}>
                 <Grid container spacing={2}>
                     <Grid item xs={12} sm={6} lg={4}>
+                        <TeamCard boardMember="manager"/>
+                    </Grid>
+                    <Grid item xs={12} sm={6} lg={4}>
                         <TeamCard boardMember="chairman"/>
                     </Grid>
                     <Grid item xs={12} sm={6} lg={4}>

@@ -4,10 +4,18 @@ import bamidele from '../../../../../assets/images/bambam.jpeg';
 import Efeurhobo from '../../../../../assets/images/Efeurhobo-1.webp';
 import alab from '../../../../../assets/images/martin-alabson.jpg';
 import kes from '../../../../../assets/images/kes.jpg';
+import efe from '../../../../../assets/images/eferhubo.jpg';
 
 const TeamCard = (props) => {
     let name, position, description, image;
     switch (props.boardMember) {
+        case "manager":
+          name = "Otaloghene Austin Efeurhubo";
+          position = "Managing Director"
+          description =
+            "He is an Entrepreneur with a niche for product development for the underbanked and unbanked.";
+            image = efe
+          break;
         case "chairman":
           name = "Bamidele Obafemi Olufela";
           position = "Chairman"
