@@ -23,6 +23,7 @@ function FormSection() {
   const [currentBill, setCurrentBill] = useState(null);
   const [validID, setValidID] = useState(null);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState(null)
   let formPrompt = (
     <p>
       Please, carefull fill this form to apply for a loan. Once done, click{" "}
@@ -198,7 +199,7 @@ function FormSection() {
     formData.append("dateOfBirth", date.dateOfBirth);
     formData.append("livingSinceWhen", date.livingSinceWhen);
     formData.append("ageOfBusiness", date.ageOfBusiness);
-
+    console.log(values)
     var myHeaders = new Headers();
     //myHeaders.append("Content-Type", "multipart/form-data");
     // myHeaders.append("Accept", "application/json");
@@ -217,10 +218,15 @@ function FormSection() {
         setLoading(false);
         setOpen(true);
         setSuccess(true)
+        if(!result.ok) {
+          setError(result.statusText)
+          setSuccess(false)
+        }
       })
       .catch((error) => {
         console.error(error);
         setLoading(false);
+        setError(error)
       });
   };
   const formik = useFormik({
@@ -283,7 +289,7 @@ function FormSection() {
         handleClose={handleClose}
         message={
           success ? (
-            <p style={{fontWeight: '500'}}>
+            <p style={{ fontWeight: "500" }}>
               You have successfully submitted an application for a loan! Our
               team will get across to you in no time.
             </p>
@@ -762,12 +768,19 @@ function FormSection() {
             error={fileError}
           />
           <Button
-            disabled={fileError || loading || success}
+            disabled={fileError || loading}
             type="submit"
             clicked={formik.handleSubmit}
           >
             {loading ? "Processing..." : "Finish"}
           </Button>
+          {error ? (
+            <p
+              style={{ color: "red", paddingTop: "20px", textAlign: "center" }}
+            >
+              {error}
+            </p>
+          ) : null}
         </div>
       </div>
     </form>

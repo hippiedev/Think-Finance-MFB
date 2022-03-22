@@ -63,22 +63,35 @@ function Footer() {
 
         <ul className={styles.listWrap}>
           <li>Company</li>
-          <li>About Us</li>
+          <li>
+            <Link to="/about-us">About Us</Link>
+          </li>
           <li>Careers</li>
           <li>Board</li>
         </ul>
         <ul className={styles.listWrap}>
           <li>Services</li>
-          <li>Loans</li>
-          <li>Accounts</li>
+          <li>
+            <Link to="/loans">Loans</Link>
+          </li>
+          <li>
+            <Link to="/loans">Accounts</Link>
+          </li>
           <li>Esusu</li>
           <li>GOcash</li>
           <li>FinCorp</li>
         </ul>
         <ul className={styles.listWrap}>
-          <li>Questions</li>
-          <li>FAQ</li>
-          <li>Contact Us</li>
+          <li>
+            <Link to="/about-us">Questions</Link>
+          </li>
+
+          <li>
+            <Link to="/about-us">FAQ</Link>
+          </li>
+          <li>
+            <Link to="/about-us">Contact Us</Link>
+          </li>
         </ul>
       </div>
       <img className={styles.auditImage} src={auditImage} alt="npdr audit" />

@@ -39,6 +39,7 @@
 }
 .Wrapper ul li {
     padding-bottom: 16px;
+    cursor: pointer;
 }
 .Wrapper ul.listWrap li:first-child {
     font-weight: 600;
@@ -60,6 +61,7 @@
 }
 .FooterBottom ul li {
     padding: 0px 8px;
+    cursor: pointer;
 }
 .FooterBottom ul li:nth-child(2) {
     margin-right: 22px;
