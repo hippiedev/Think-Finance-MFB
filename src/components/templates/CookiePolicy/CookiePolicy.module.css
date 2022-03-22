@@ -1,0 +1,25 @@
+.CookiePolicy {
+    position: relative;
+    top: 100px;
+    padding: 40px 156px;
+}
+.CookiePolicy h1 {
+    text-align: center;
+}
+.CookiePolicy h2 {
+    padding: 25px 0px;
+}
+.CookiePolicy p {
+    line-height: 30px;
+    font-size: 18px;
+}
+@media(max-width: 1000px) {
+    .CookiePolicy {
+        padding: 40px 96px;
+    }
+}
+@media(max-width: 768px) {
+    .CookiePolicy {
+        padding: 40px 16px;
+    }
+}

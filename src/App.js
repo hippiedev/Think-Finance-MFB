@@ -15,6 +15,7 @@ import { Link } from "react-router-dom";
 import { TextButton } from "./components/UI/atoms/Button";
 import PrivacyPolicyPage from "./pages/PrivacyPolicy";
 import TermsOfUsePage from "./pages/TermsOfUse";
+import CookiePolicyPage from "./pages/CookiePolicy";
 
 function App() {
   const [showModal, setShowModal] = useState(false);
@@ -53,6 +54,7 @@ function App() {
             <Route path="/loans/apply" component={LoanFormPage} />
             <Route path="/privacy-policy" component={PrivacyPolicyPage} />
             <Route path="/terms-of-use" component={TermsOfUsePage} />
+            <Route path="/cookie-policy" component={CookiePolicyPage} />
             <Route path="*" component={NotFoundPage} />
           </Switch>
         </div>
@@ -62,10 +64,14 @@ function App() {
             To continue using this platform, you agree to all of our{" "}
             <Link style={{ color: "#A8DADC" }} to="/terms-of-use">
               terms of use
-            </Link>{" "}
-            and{" "}
+            </Link>
+            ,{" "}
             <Link to="/privacy-policy" style={{ color: "#A8DADC" }}>
               privacy policy
+            </Link>
+            , and our{" "}
+            <Link to="/cookie-policy" style={{ color: "#A8DADC" }}>
+              cookie policy
             </Link>
             <TextButton
               clicked={removeModalHandler}
