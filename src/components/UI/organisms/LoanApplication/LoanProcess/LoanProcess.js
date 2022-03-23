@@ -19,11 +19,11 @@ function LoanProcess(props) {
     }
     if (activeStep ===1 ) {
       stepTitle = 'Go to the Loan Application Form page'
-        stepDescription = <p>Click on <Link style={{color: '#fd3535'}} to="/loan/apply">Apply for Loan</Link>, you will be directed to our Loan Application Form.</p>
+        stepDescription = <p>Click on <Link style={{color: '#fd3535'}} to="/loans/apply">Apply for Loan</Link>, you will be directed to our Loan Application Form.</p>
     }
     else if (activeStep === 2 ) {
       stepTitle = 'Fill Loan Application Form'
-        stepDescription = <p>Fill in <span>every</span> input field with the appropriate info and click <span>Submit</span></p>
+        stepDescription = <p>Fill in <span>every</span> input field with the appropriate info and click <span>Finish</span></p>
     }
     else if (activeStep === 3 ) {
       stepTitle = 'Be Patient and wait for feedback'

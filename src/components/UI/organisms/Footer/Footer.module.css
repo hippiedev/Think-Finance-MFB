@@ -63,9 +63,7 @@
     padding: 0px 8px;
     cursor: pointer;
 }
-.FooterBottom ul li:nth-child(2) {
-    margin-right: 22px;
-}
+
 .FooterBottom ul li:first-child {
     list-style: none;
     position: relative;

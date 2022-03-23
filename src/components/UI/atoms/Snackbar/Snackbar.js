@@ -3,6 +3,8 @@ import Snackbar from "@mui/material/Snackbar";
 import IconButton from "@mui/material/IconButton";
 import CloseIcon from "@mui/icons-material/Close";
 import nairaIcon from "../../../../assets/icons/naira.png";
+import { Link } from "react-router-dom";
+import { TextButton } from "../Button";
 
 export default function BreadCrumb(props) {
   return (
@@ -26,7 +28,14 @@ export default function BreadCrumb(props) {
       >
         {props.loanType ? (
           <p className={styles.message}>
-            {`Total amount to be repaid on chosen amount on ${props.loanType} across ${props.duration} months will be:`}{" "}
+            <span>
+              {`Total amount to be repaid on chosen amount on ${props.loanType} across ${props.duration} months will be:`}{" "}
+              <br />
+              <br />
+              <Link style={{ paddingTop: "20px" }} to="/loans/apply">
+                <TextButton>Apply now</TextButton>
+              </Link>
+            </span>
             <img src={nairaIcon} alt="" />
             <span> {props.message}</span>{" "}
           </p>

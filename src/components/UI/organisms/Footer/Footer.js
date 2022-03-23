@@ -5,13 +5,14 @@ import icon3 from "../../../../assets/icons/icons8-instagram.svg";
 import icon4 from "../../../../assets/icons/icons8-facebook.svg";
 import auditImage from '../../../../assets/images/audit.jpeg';
 import { Link } from "react-router-dom";
+import Logo from "../../atoms/Logo/Logo";
 
 function Footer() {
   return (
     <div className={styles.Footer}>
       <div className={styles.Wrapper}>
         <ul className={styles.MainList}>
-          <li>TF LOGO</li>
+          <li><Logo /></li>
           <li>
             51 Road, House 35, Beside Slot shop. Festac Town, Lagos Nigeria.
           </li>
@@ -104,7 +105,6 @@ function Footer() {
           <li>
             <Link to="/privacy-policy">Privacy Policy</Link>
           </li>
-          <li>Sitemap</li>
         </ul>
       </div>
     </div>
