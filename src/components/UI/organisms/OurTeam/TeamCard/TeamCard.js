@@ -5,6 +5,7 @@ import Efeurhobo from '../../../../../assets/images/Efeurhobo-1.webp';
 import alab from '../../../../../assets/images/martin-alabson.jpg';
 import kes from '../../../../../assets/images/kes.jpg';
 import efe from '../../../../../assets/images/eferhubo.jpg';
+import temibod from '../../../../../assets/images/temibod.jpg';
 
 const TeamCard = (props) => {
     let name, position, description, image;
@@ -49,7 +50,7 @@ const TeamCard = (props) => {
           position = "Non-Executive Director";
           description =
             "She is a very sound banker with over eleven years of experience in the banking industry. She started her banking profession in 2003 with Omega Bank Plc before moving to Ecobank Nigeria Plc.";
-            image = noimage;
+            image = temibod;
           break;
         case "non-executive-5":
           name = "Babatunde Paul";
