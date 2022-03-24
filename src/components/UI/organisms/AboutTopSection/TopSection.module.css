@@ -55,6 +55,7 @@
     }
     .TopSection h1 {
         font-size: 42px;
+        line-height: 50px;
     }
     .TopSection p {
         font-size: 18px;
