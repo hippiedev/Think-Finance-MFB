@@ -1,11 +1,11 @@
 import styles from './TeamCard.module.css';
-import noimage from '../../../../../assets/images/noimage.webp';
 import bamidele from '../../../../../assets/images/bambam.jpeg';
 import Efeurhobo from '../../../../../assets/images/Efeurhobo-1.webp';
 import alab from '../../../../../assets/images/martin-alabson.jpg';
 import kes from '../../../../../assets/images/kes.jpg';
 import efe from '../../../../../assets/images/eferhubo.jpg';
 import temibod from '../../../../../assets/images/temibod.jpg';
+import tunde from '../../../../../assets/images/tunde.jpg';
 
 const TeamCard = (props) => {
     let name, position, description, image;
@@ -57,7 +57,7 @@ const TeamCard = (props) => {
           position = "Non-Executive Director";
           description =
             "An experienced Accountant with a very strong background in finance and years of experience in Banking and Taxation. He started is professional career with Oceanic Bank before moving to Federal Inland Revenue Service (FIRS).";
-            image  = noimage
+            image  = tunde
           break;
         default:
           return null;
