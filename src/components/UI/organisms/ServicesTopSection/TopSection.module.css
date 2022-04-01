@@ -20,8 +20,7 @@
 .top {
     height: 838px;
     width: 100%;
-    background: linear-gradient(#012b7fad, #012b7fbd), url('../../../../assets/images/background2.jpeg');
-    background-size: cover;
+    background: #012C7F;
     position: absolute;
     top: 0;
     z-index: 1;
