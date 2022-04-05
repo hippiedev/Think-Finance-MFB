@@ -4,6 +4,8 @@ import icon2 from "../../../../assets/icons/icons8-linkedin.svg";
 import icon3 from "../../../../assets/icons/icons8-instagram.svg";
 import icon4 from "../../../../assets/icons/icons8-facebook.svg";
 import auditImage from '../../../../assets/images/audit.jpeg';
+import cbn from '../../../../assets/images/CBN Logo.png';
+import ndic from '../../../../assets/images/NDIC Logo.png';
 import { Link } from "react-router-dom";
 import Logo from "../../atoms/Logo/Logo";
 
@@ -12,7 +14,9 @@ function Footer() {
     <div className={styles.Footer}>
       <div className={styles.Wrapper}>
         <ul className={styles.MainList}>
-          <li><Logo /></li>
+          <li>
+            <Logo />
+          </li>
           <li>
             51 Road, House 35, Beside Slot shop. Festac Town, Lagos Nigeria.
           </li>
@@ -95,7 +99,11 @@ function Footer() {
           </li>
         </ul>
       </div>
-      <img className={styles.auditImage} src={auditImage} alt="npdr audit" />
+      <div className={styles.LogoWrap}>
+        <img className={styles.auditImage} src={auditImage} alt="npdr audit" />
+        <img className={styles.auditImage} src={cbn} alt="cbn" />
+        <img className={styles.auditImage} src={ndic} alt="ndic" />
+      </div>
       <div className={styles.FooterBottom}>
         <ul>
           <li>
