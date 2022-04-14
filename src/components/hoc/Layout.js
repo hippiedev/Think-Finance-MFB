@@ -1,9 +1,9 @@
 import Header from "../UI/organisms/Header/Header";
 import Footer from "../UI/organisms/Footer/Footer";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 
 const Layout = ({ children }) => {
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo(0,0);
   }, [])
   return (

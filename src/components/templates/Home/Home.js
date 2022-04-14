@@ -1,6 +1,6 @@
 import React from 'react';
 import Layout from '../../hoc/Layout';
-import CallToAct from '../../UI/molecules/CallToAct/CallToAct';
+// import CallToAct from '../../UI/molecules/CallToAct/CallToAct';
 import HeroSection from '../../UI/organisms/HeroSection/HeroSection';
 import MobileBanking from '../../UI/organisms/MobileBanking/MobileBanking';
 import OurBlog from '../../UI/organisms/OurBlog/OurBlog';
@@ -14,7 +14,6 @@ function Home() {
         <Layout>
         <div className={styles.Home}>
             <HeroSection/>
-            <CallToAct />
             <OurMission />
             <OurServices />
             <OurBlog />
