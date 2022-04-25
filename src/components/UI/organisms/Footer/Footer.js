@@ -72,7 +72,7 @@ function Footer() {
             <Link to="/about-us">About Us</Link>
           </li>
           <li>Careers</li>
-          <li>Board</li>
+          <li><a href="/about-us#board">Board</a></li>
         </ul>
         <ul className={styles.listWrap}>
           <li>Services</li>
@@ -80,7 +80,7 @@ function Footer() {
             <Link to="/loans">Loans</Link>
           </li>
           <li>
-            <Link to="/loans">Accounts</Link>
+            <a href="/loans#accounts">Accounts</a>
           </li>
           <li>Esusu</li>
           <li>GOcash</li>
@@ -92,10 +92,10 @@ function Footer() {
           </li>
 
           <li>
-            <Link to="/about-us">FAQ</Link>
+            <a href="/loans#faq">FAQ</a>
           </li>
           <li>
-            <Link to="/about-us">Contact Us</Link>
+            <a href="/about-us#contact">Contact Us</a>
           </li>
         </ul>
       </div>

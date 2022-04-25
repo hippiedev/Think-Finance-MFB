@@ -58,11 +58,15 @@ const HeroForm = () => {
     duration: Yup.number().required("This is a required field"),
   });
   const onSubmit = (values) => {
+    const {amount, duration, loanType} = values
     dispatch({
-      type: values.loanType,
-      payload: { amount: values.amount, duration: values.duration },
+      type: loanType,
+      payload: { amount: amount, duration: duration },
     });
     setOpen(true);
+    localStorage.setItem('loanAmount', amount)
+    localStorage.setItem('loanType', loanType)
+    localStorage.setItem('loanTenure', duration)
   };
   const formik = useFormik({
     initialValues,

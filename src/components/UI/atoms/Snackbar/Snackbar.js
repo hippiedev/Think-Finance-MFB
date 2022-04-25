@@ -33,7 +33,7 @@ export default function BreadCrumb(props) {
               <br />
               <br />
               <Link style={{ paddingTop: "20px" }} to="/loans/apply">
-                <TextButton>Apply now</TextButton>
+                <TextButton>Apply for this loan</TextButton>
               </Link>
             </span>
             <img src={nairaIcon} alt="" />

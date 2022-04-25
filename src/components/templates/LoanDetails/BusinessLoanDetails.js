@@ -9,9 +9,9 @@ const BusinessLoanDetails = () => {
     Specifically, for business owners and can be used to finance working capital and equipment purchase.
   </p>
     const requirements = <>
-    <li>Business must have been existing for at least a year</li>
-    <li>Evidence of business location</li>
-    <li>At least a guarantor must be produced</li>
+    <li>Business must have been existing for at least a year.</li>
+    <li>Evidence of business location.</li>
+    <li>At least a guarantor must be produced.</li>
     </>
     
     const features = <>
@@ -24,7 +24,7 @@ const BusinessLoanDetails = () => {
         <Layout>
         <div className={styles.LoanDetails}>
             <TopSection title="Business Loan" />
-            <LoanDescription features={features} requirements={requirements} description={description} />
+            <LoanDescription loanType="business" features={features} requirements={requirements} description={description} />
             <OtherLoans otherLoans={otherLoans} />
         </div>
         </Layout>

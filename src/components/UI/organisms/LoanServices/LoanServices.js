@@ -4,7 +4,7 @@ import ServiceCard from './ServiceCard/ServiceCard';
 
 const LoanServices = () => {
     return (
-      <div className={styles.LoanServices}>
+      <div id="accounts" className={styles.LoanServices}>
         <Grid container spacing={3}>
           <Grid item xs={12} sm={6} lg={4}>
             <div className={styles.Text}>

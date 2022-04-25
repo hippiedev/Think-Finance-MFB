@@ -9,8 +9,8 @@ const EducationLoanDetails = () => {
     We ensure school owners get student’s fee at the onset of school resumption date while parent have the opportunity to spread the fee payable monthly at a very low interest rate.
   </p>
     const requirements = <>
-    <li>Must have a mutual agreement between the parent and the school principal</li>
-    <li>At least a guarantor must be produced</li>
+    <li>Must have a mutual agreement between the parent and the school principal.</li>
+    <li>At least a guarantor must be produced.</li>
     </>
     
     const features = <>
@@ -22,7 +22,7 @@ const EducationLoanDetails = () => {
         <Layout>
         <div className={styles.LoanDetails}>
             <TopSection title="Education Loan" />
-            <LoanDescription features={features} requirements={requirements} description={description} />
+            <LoanDescription loanType="education" features={features} requirements={requirements} description={description} />
             <OtherLoans otherLoans={otherLoans} />
         </div>
         </Layout>
