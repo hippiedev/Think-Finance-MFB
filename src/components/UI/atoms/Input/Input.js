@@ -85,9 +85,10 @@ export const SelectInput = (props) => {
                 key={Math.random()}
                 value={option}
               >
-                {option}
+                {props.selectType === "loanTenure" ? option + " months" : option}
               </MenuItem>
             );
+              
           })}
         </Select>
         {props.helper ? (
@@ -182,6 +183,7 @@ export const FileInput = props => {
   return (
     <div className={styles.InputWrap}>
       <input
+        required
         name={props.name}
         id={props.id}
         type="file"

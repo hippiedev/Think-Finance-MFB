@@ -45,7 +45,7 @@ const Card = (props) => {
         <img src={line} alt="" />
         <p>{description}</p>
         <Link to={`/loans/${title.toLowerCase().split(' ').join('-')}`}>
-        <TextButton>Apply For Loan</TextButton>
+        <TextButton>Apply For This Loan</TextButton>
         </Link>
       </div>
     </div>

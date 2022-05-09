@@ -13,6 +13,8 @@ import Logo from "../../atoms/Logo/Logo";
 import FormProgress from "./FormProgress/FormProgress";
 import styles from "./FormSection.module.css";
 import BreadCrumb from "../../atoms/Snackbar/Snackbar";
+import nairaIcon from "../../../../assets/icons/newNaira.png";
+import { Link } from "react-router-dom";
 
 function FormSection() {
   const [formType, setFormType] = useState("personal-info");
@@ -23,11 +25,12 @@ function FormSection() {
   const [currentBill, setCurrentBill] = useState(null);
   const [validID, setValidID] = useState(null);
   const [success, setSuccess] = useState(false);
-  const [error, setError] = useState(null)
+  const [error, setError] = useState(null);
   let formPrompt = (
     <p>
       Please, carefull fill this form to apply for a loan. Once done, click{" "}
-      <span>'finish'</span> and we will reach out to you. Please do not refresh this page.
+      <span>'finish'</span> and we will reach out to you. Please do not refresh
+      this page.
     </p>
   );
   const handleBillFileChange = (e) => {
@@ -86,7 +89,7 @@ function FormSection() {
   };
 
   const selectOptions = {
-    gender: ["Male", "Female", "Other"],
+    gender: ["Male", "Female", "Non-binary"],
     maritalStatus: ["Married", "Widowed", "Divorced", "Seperated", "Single"],
     educationLevel: ["Graduate", "Technical", "Secondary", "Primary", "None"],
     howDidYouKnowAboutTF: [
@@ -111,6 +114,8 @@ function FormSection() {
       "Association",
       "Independent Establishment",
     ],
+    loanType: ["Consumer Loan", "Business Loan", "Education Loan", "Asset Lease Loan"],
+    duration: [3, 6, 9, 12, 15, 18, 21, 24, "Longer than 24"],
   };
 
   const initialValues = {
@@ -136,6 +141,11 @@ function FormSection() {
     typeOfEstablishment: "",
     businessAddress: "",
     businessPhone: "",
+    religion: "",
+    loanAmount: localStorage.getItem("loanAmount"),
+    loanType: localStorage.getItem("loanType"),
+    loanTenure: localStorage.getItem("loanTenure"),
+    bvn: "",
   };
 
   const validationSchema = Yup.object({
@@ -150,6 +160,7 @@ function FormSection() {
     maritalStatus: Yup.string().required("This is a required field"),
     educationLevel: Yup.string().required("This is a required field"),
     occupation: Yup.string().required("This is a required field"),
+    religion: Yup.string().required("This is a required field"),
     howDidYouKnowAboutTF: Yup.string().required("This is a required field"),
     address: Yup.string().required("This is a required field"),
     country: Yup.string().required("This is a required field"),
@@ -165,11 +176,15 @@ function FormSection() {
     typeOfEstablishment: Yup.string().required("This is a required field"),
     businessAddress: Yup.string().required("This is a required field"),
     businessPhone: Yup.string().required("This is a required field"),
+    loanAmount: Yup.number().required("This is a required field"),
+    loanTenure: Yup.number().required("This is a required field"),
+    loanType: Yup.string().required("This is a required field"),
+    bvn: Yup.number().required("Please enter a valid number"),
   });
 
   const onSubmit = (values) => {
-    setLoading(true);
-    console.log(passport, currentBill, validID);
+    setLoading(true)
+    // console.log({...values, loanTenure: `${values.loanTenure} Months`, loanAmount: `#${(values.loanAmount).toLocaleString()}`})
     const formData = new FormData();
     formData.append("passport", passport);
     formData.append("validID", validID);
@@ -183,6 +198,7 @@ function FormSection() {
     formData.append("maritalStatus", values.maritalStatus);
     formData.append("educationLevel", values.educationLevel);
     formData.append("occupation", values.occupation);
+    formData.append("religion", values.religion);
     formData.append("howDidYouKnowAboutTF", values.howDidYouKnowAboutTF);
     formData.append("address", values.address);
     formData.append("country", values.country);
@@ -196,15 +212,23 @@ function FormSection() {
     formData.append("typeOfEstablishment", values.typeOfEstablishment);
     formData.append("businessAddress", values.businessAddress);
     formData.append("businessPhone", values.businessPhone);
+    formData.append("loanAmount", `#${parseInt(values.loanAmount).toLocaleString()}`);
+    formData.append("loanTenure", `${values.loanTenure} Months`);
+    formData.append("loanType", values.loanType);
+    formData.append("bvn", values.bvn);
+    // for (const key in values) {
+    //   formData.append(`${key}`, values[key]);
+    // }
+    // for (const key in date) {
+    //   formData.append(`${key}`, date[key]);
+    // }
     formData.append("dateOfBirth", date.dateOfBirth);
     formData.append("livingSinceWhen", date.livingSinceWhen);
     formData.append("ageOfBusiness", date.ageOfBusiness);
-    console.log(values)
     var myHeaders = new Headers();
-    //myHeaders.append("Content-Type", "multipart/form-data");
+    // myHeaders.append("Content-Type", "multipart/form-data");
     // myHeaders.append("Accept", "application/json");
     myHeaders.append("Access-Control-Allow-Origin", "*");
-    console.log(formData);
 
     var requestOptions = {
       method: "POST",
@@ -212,21 +236,21 @@ function FormSection() {
       headers: myHeaders,
     };
 
-    fetch("https://thinkmfb.herokuapp.com/api/loan/apply", requestOptions)
+    fetch("https://thinkfinancemfb.herokuapp.com/api/loan/apply", requestOptions)
       .then((result) => {
         console.log(result);
         setLoading(false);
         setOpen(true);
-        setSuccess(true)
-        if(!result.ok) {
-          setError(result.statusText)
-          setSuccess(false)
+        setSuccess(true);
+        if (!result.ok) {
+          setError(result.statusText);
+          setSuccess(false);
         }
       })
       .catch((error) => {
         console.error(error);
         setLoading(false);
-        setError(error)
+        setError(error);
       });
   };
   const formik = useFormik({
@@ -244,6 +268,8 @@ function FormSection() {
       setFormType("business-info");
     } else if (step === "fourth") {
       setFormType("documents");
+    } else if (step === "fifth") {
+      setFormType("loan-info");
     }
   };
   let formTitle;
@@ -268,12 +294,16 @@ function FormSection() {
     case "documents":
       formTitle = "Documents Upload";
       formInfo =
-        "The final step! Please upload the appropriate document as specified. Please, file size should not exceed 2MB.";
+        "Please upload the appropriate document as specified. Please, file size should not exceed 2MB.";
+      break;
+    case "loan-info":
+      formTitle = "Loan Information";
+      formInfo =
+        "The final step! Please enter the necessary information where appropriate.";
       break;
     default:
       return null;
   }
-
 
   return (
     <form
@@ -397,6 +427,8 @@ function FormSection() {
             handleChange={handleDateChange}
             helper="required"
           />
+          <div style={{display: "flex"}}>
+          <div className={styles.SelectWrap}>  
           <SelectInput
             value={formik.values.gender}
             placeholder="Gender"
@@ -411,6 +443,8 @@ function FormSection() {
                 : null
             }
           />
+          </div>
+          <div className={styles.SelectWrap}>  
           <SelectInput
             value={formik.values.maritalStatus}
             placeholder="Marital Status"
@@ -425,6 +459,8 @@ function FormSection() {
                 : null
             }
           />
+          </div>
+          </div>
           <SelectInput
             value={formik.values.educationLevel}
             placeholder="Education Level"
@@ -451,6 +487,19 @@ function FormSection() {
             helper={
               formik.touched.occupation && formik.errors.occupation
                 ? formik.errors.occupation
+                : null
+            }
+          />
+          <LoanInput
+            onChange={formik.handleChange}
+            value={formik.values.religion}
+            placeholder="Religion"
+            name="religion"
+            onBlur={formik.handleBlur}
+            error={formik.touched.religion && formik.errors.religion}
+            helper={
+              formik.touched.religion && formik.errors.religion
+                ? formik.errors.religion
                 : null
             }
           />
@@ -767,9 +816,105 @@ function FormSection() {
             }
             error={fileError}
           />
+          <Button clicked={() => setFormType("loan-info")}>
+            Loan Information
+          </Button>
+        </div>
+        <div
+          style={{
+            zIndex: formType === "loan-info" ? 10 : -1,
+            transform: formType === "loan-info" ? "scale(1)" : "scale(0)",
+          }}
+          className={[styles.FormGroup, styles.BusinessInfo].join(" ")}
+        >
+          <LoanInput
+            name="loanAmount"
+            type="number"
+            value={formik.values.loanAmount}
+            onChange={formik.handleChange}
+            placeholder="Enter Loan Amount"
+            onBlur={formik.handleBlur}
+            error={formik.touched.loanAmount && formik.errors.loanAmount}
+            helper={
+              formik.touched.loanAmount && formik.errors.loanAmount ? (
+                formik.errors.loanAmount
+              ) : (
+                <span style={{ display: "flex", alignItems: "center" }}>
+                  Your loan amount will be
+                  <img
+                    style={{
+                      height: "13px",
+                      width: "13px",
+                      marginLeft: "10px",
+                    }}
+                    src={nairaIcon}
+                    alt=""
+                  />{" "}
+                  {Math.ceil(formik.values.loanAmount).toLocaleString()}
+                </span>
+              )
+            }
+          />
+          <div style={{ display: "flex" }}>
+            <div className={styles.SelectWrap}>
+              <SelectInput
+                value={formik.values.loanTenure}
+                options={selectOptions.duration}
+                placeholder="Loan tenure"
+                handleChange={formik.handleChange}
+                selectType="loanTenure"
+                onBlur={formik.handleBlur}
+                error={formik.touched.loanTenure && formik.errors.loanTenure}
+                helper={
+                  formik.touched.loanTenure && formik.errors.loanTenure
+                    ? formik.errors.loanTenure
+                    : "For how long should the loan cover?"
+                }
+              />
+            </div>
+            <div className={styles.SelectWrap}>
+              <SelectInput
+                value={formik.values.loanType}
+                options={selectOptions.loanType}
+                placeholder="Loan type"
+                handleChange={formik.handleChange}
+                selectType="loanType"
+                onBlur={formik.handleBlur}
+                error={formik.touched.loanType && formik.errors.loanType}
+                helper={
+                  formik.touched.loanType && formik.errors.loanType
+                    ? formik.errors.loanType
+                    : null
+                }
+              />
+            </div>
+          </div>
+          <LoanInput
+            name="bvn"
+            type="number"
+            value={formik.values.bvn}
+            onChange={formik.handleChange}
+            placeholder="Enter BVN"
+            onBlur={formik.handleBlur}
+            error={formik.touched.bvn && formik.errors.bvn}
+            helper={
+              formik.touched.bvn && formik.errors.bvn ? (
+                formik.errors.bvn
+              ) : (
+                <>
+                  Your BVN is only an identifier that we use to identify and
+                  verify you. Check out our{" "}
+                  <Link style={{ color: "blue" }} to="/privacy-policy">
+                    privacy policy
+                  </Link>
+                  .
+                </>
+              )
+            }
+          />
           <Button
-            disabled={fileError || loading}
             type="submit"
+            disabled={fileError || loading}
             clicked={formik.handleSubmit}
           >
             {loading ? "Processing..." : "Finish"}
@@ -778,13 +923,13 @@ function FormSection() {
             <p
               style={{ color: "red", paddingTop: "20px", textAlign: "center" }}
             >
-              {error}
+              {typeof error === "object" ? "There was an error" : error}
             </p>
           ) : null}
         </div>
       </div>
     </form>
-  );
+  ); 
 }
 
 export default FormSection;

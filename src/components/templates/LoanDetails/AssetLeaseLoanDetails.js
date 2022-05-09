@@ -9,7 +9,7 @@ const AssetLeaseLoanDetails = () => {
     Become an asset owner with a competitive interest rate with on any of Home Appliances, Business Bus etc.
   </p>
     const requirements = <>
-    <li>30% deposit on any product with flexible payment plans (up to 6months)</li>
+    <li>30% deposit on any product with flexible payment plans (up to 6months).</li>
     <li>A guarantor.</li>
     </>
     
@@ -23,10 +23,10 @@ const AssetLeaseLoanDetails = () => {
         <Layout>
         <div className={styles.LoanDetails}>
             <TopSection title="Asset-Lease Loan" />
-            <LoanDescription features={features} requirements={requirements} description={description} />
+            <LoanDescription loanType="assetLease" features={features} requirements={requirements} description={description} /> 
             <OtherLoans otherLoans={otherLoans} />
         </div>
-        </Layout>
+        </Layout> 
     )
 }
 

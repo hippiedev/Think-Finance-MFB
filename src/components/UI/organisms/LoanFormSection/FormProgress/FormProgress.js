@@ -29,6 +29,11 @@ function FormProgress(props) {
         style={{ background: props.formStep === "documents" ? "#000" : null }}
         className={styles.ProgressBar}
       ></div>
+      <div
+        onClick={() => props.handleSteps("fifth")}
+        style={{ background: props.formStep === "loan-info" ? "#000" : null }}
+        className={styles.ProgressBar}
+      ></div>
     </div>
   );
 }

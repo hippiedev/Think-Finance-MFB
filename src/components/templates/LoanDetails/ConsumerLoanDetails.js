@@ -9,9 +9,9 @@ const ConsumerLoanDetails = () => {
     You need access to loan to pay house rent, children school fees and fix broken down car or buy a household gadget.
   </p>
     const requirements = <>
-    <li>Must be a salary earner</li>
-    <li>Currently working with the company for at least a year</li>
-    <li>Monthly repayment must not exceed 33% of net income</li>
+    <li>Must be a salary earner.</li>
+    <li>Currently working with a company for at least a year.</li>
+    <li>Monthly repayment must not exceed 33% of net income.</li>
     </>
     
     const features = <>
@@ -27,7 +27,7 @@ const ConsumerLoanDetails = () => {
         <Layout>
         <div className={styles.LoanDetails}>
             <TopSection title="Consumer Loan" />
-            <LoanDescription features={features} requirements={requirements} description={description} />
+            <LoanDescription loanType="consumer" features={features} requirements={requirements} description={description} />
             <OtherLoans otherLoans={otherLoans} />
         </div>
         </Layout>

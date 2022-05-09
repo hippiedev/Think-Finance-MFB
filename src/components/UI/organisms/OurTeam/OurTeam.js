@@ -4,7 +4,7 @@ import TeamCard from './TeamCard/TeamCard';
 
 const OurTeam = () => {
     return (
-        <div className={styles.OurTeam}>
+        <div id="board" className={styles.OurTeam}>
             <h3>Our Board of Directors</h3>
             <div className={styles.Wrapper}>
                 <Grid container spacing={2}>

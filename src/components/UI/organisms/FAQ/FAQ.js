@@ -3,7 +3,7 @@ import styles from './FAQ.module.css';
 
 const FAQ = () => {
     return (
-      <div className={styles.FrAQ}>
+      <div id="faq" className={styles.FrAQ}>
         <h1>Frequently Asked Questions</h1>
         <Grid container spacing={2}>
           <Grid item xs={12} sm={6}>
