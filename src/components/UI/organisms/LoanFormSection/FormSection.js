@@ -114,7 +114,12 @@ function FormSection() {
       "Association",
       "Independent Establishment",
     ],
-    loanType: ["Consumer Loan", "Business Loan", "Education Loan", "Asset Lease Loan"],
+    loanType: [
+      "Consumer Loan",
+      "Business Loan",
+      "Education Loan",
+      "Asset Lease Loan",
+    ],
     duration: [3, 6, 9, 12, 15, 18, 21, 24, "Longer than 24"],
   };
 
@@ -184,14 +189,16 @@ function FormSection() {
 
   const onSubmit = (values) => {
     if (!date.ageOfBusiness || !date.dateOfBirth || !date.livingSinceWhen) {
-      setError("Please enter your 'date of birth'/ 'age of business' /' living since when'")
-      return
+      setError(
+        "Please enter your 'date of birth'/ 'age of business' /' living since when'"
+      );
+      return;
     }
-    if (!passport|| !validID || !currentBill) {
-      setError("Please upload your passport/valid id/current bill")
-      return
+    if (!passport || !validID || !currentBill) {
+      setError("Please upload your passport/valid id/current bill");
+      return;
     }
-    setLoading(true)
+    setLoading(true);
     // console.log({...values, loanTenure: `${values.loanTenure} Months`, loanAmount: `#${(values.loanAmount).toLocaleString()}`})
     const formData = new FormData();
     formData.append("passport", passport);
@@ -220,7 +227,10 @@ function FormSection() {
     formData.append("typeOfEstablishment", values.typeOfEstablishment);
     formData.append("businessAddress", values.businessAddress);
     formData.append("businessPhone", values.businessPhone);
-    formData.append("loanAmount", `#${parseInt(values.loanAmount).toLocaleString()}`);
+    formData.append(
+      "loanAmount",
+      `#${parseInt(values.loanAmount).toLocaleString()}`
+    );
     formData.append("loanTenure", `${values.loanTenure} Months`);
     formData.append("loanType", values.loanType);
     formData.append("bvn", values.bvn);
@@ -244,12 +254,16 @@ function FormSection() {
       headers: myHeaders,
     };
 
-    fetch("https://thinkfinancemfb.herokuapp.com/api/loan/apply", requestOptions)
+    fetch(
+      "https://thinkfinancemfb.herokuapp.com/api/loan/apply",
+      requestOptions
+    )
       .then((result) => {
         console.log(result);
         setLoading(false);
         setOpen(true);
         setSuccess(true);
+        setError("");
         if (!result.ok) {
           setError(result.statusText);
           setSuccess(false);
@@ -435,39 +449,41 @@ function FormSection() {
             handleChange={handleDateChange}
             helper="required"
           />
-          <div style={{display: "flex"}}>
-          <div className={styles.SelectWrap}>  
-          <SelectInput
-            value={formik.values.gender}
-            placeholder="Gender"
-            selectType="gender"
-            options={selectOptions.gender}
-            handleChange={formik.handleChange}
-            onBlur={formik.handleBlur}
-            error={formik.touched.gender && formik.errors.gender}
-            helper={
-              formik.touched.gender && formik.errors.gender
-                ? formik.errors.gender
-                : null
-            }
-          />
-          </div>
-          <div className={styles.SelectWrap}>  
-          <SelectInput
-            value={formik.values.maritalStatus}
-            placeholder="Marital Status"
-            selectType="maritalStatus"
-            handleChange={formik.handleChange}
-            options={selectOptions.maritalStatus}
-            onBlur={formik.handleBlur}
-            error={formik.touched.maritalStatus && formik.errors.maritalStatus}
-            helper={
-              formik.touched.maritalStatus && formik.errors.maritalStatus
-                ? formik.errors.maritalStatus
-                : null
-            }
-          />
-          </div>
+          <div style={{ display: "flex" }}>
+            <div className={styles.SelectWrap}>
+              <SelectInput
+                value={formik.values.gender}
+                placeholder="Gender"
+                selectType="gender"
+                options={selectOptions.gender}
+                handleChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                error={formik.touched.gender && formik.errors.gender}
+                helper={
+                  formik.touched.gender && formik.errors.gender
+                    ? formik.errors.gender
+                    : null
+                }
+              />
+            </div>
+            <div className={styles.SelectWrap}>
+              <SelectInput
+                value={formik.values.maritalStatus}
+                placeholder="Marital Status"
+                selectType="maritalStatus"
+                handleChange={formik.handleChange}
+                options={selectOptions.maritalStatus}
+                onBlur={formik.handleBlur}
+                error={
+                  formik.touched.maritalStatus && formik.errors.maritalStatus
+                }
+                helper={
+                  formik.touched.maritalStatus && formik.errors.maritalStatus
+                    ? formik.errors.maritalStatus
+                    : null
+                }
+              />
+            </div>
           </div>
           <SelectInput
             value={formik.values.educationLevel}
@@ -937,7 +953,7 @@ function FormSection() {
         </div>
       </div>
     </form>
-  ); 
+  );
 }
 
 export default FormSection;
