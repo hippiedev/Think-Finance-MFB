@@ -183,6 +183,14 @@ function FormSection() {
   });
 
   const onSubmit = (values) => {
+    if (!date.ageOfBusiness || !date.dateOfBirth || !date.livingSinceWhen) {
+      setError("Please enter your 'date of birth'/ 'age of business' /' living since when'")
+      return
+    }
+    if (!passport|| !validID || !currentBill) {
+      setError("Please upload your passport/valid id/current bill")
+      return
+    }
     setLoading(true)
     // console.log({...values, loanTenure: `${values.loanTenure} Months`, loanAmount: `#${(values.loanAmount).toLocaleString()}`})
     const formData = new FormData();
