@@ -37,7 +37,7 @@ const ServiceCard = (props) => {
         description = "A convenient loan for beginning your equipment-intensive business.";
         details = "You don't need to have all the cash at once, this product affords you the opportunity of a secure and swift loan in purchasing the needful while spreading the installment repayment and conveniently utilizing other cash flow for varied logistics: Killing two birds with one stone.";
         interestRate = "4%";
-        features = ['4% flat rate per week', 'Fast and easy way to access funds.', 'Flexible repayment Plan.', 'Thirty Percent of Asset cost price is paid before lease.', 'A guarantor.'];
+        features = ['4% flat rate per month', 'Fast and easy way to access funds.', 'Flexible repayment Plan.', 'Thirty Percent of Asset cost price is paid before lease.', 'A guarantor.'];
         link = "/loans/asset-lease-loan/"
         break;
         default:

@@ -183,7 +183,8 @@ function FormSection() {
   });
 
   const onSubmit = (values) => {
-    console.log({...values, loanTenure: `${values.loanTenure} Months`, loanAmount: `#${(values.loanAmount).toLocaleString()}`})
+    setLoading(true)
+    // console.log({...values, loanTenure: `${values.loanTenure} Months`, loanAmount: `#${(values.loanAmount).toLocaleString()}`})
     const formData = new FormData();
     formData.append("passport", passport);
     formData.append("validID", validID);
@@ -211,18 +212,23 @@ function FormSection() {
     formData.append("typeOfEstablishment", values.typeOfEstablishment);
     formData.append("businessAddress", values.businessAddress);
     formData.append("businessPhone", values.businessPhone);
+    formData.append("loanAmount", `#${parseInt(values.loanAmount).toLocaleString()}`);
+    formData.append("loanTenure", `${values.loanTenure} Months`);
+    formData.append("loanType", values.loanType);
+    formData.append("bvn", values.bvn);
+    // for (const key in values) {
+    //   formData.append(`${key}`, values[key]);
+    // }
+    // for (const key in date) {
+    //   formData.append(`${key}`, date[key]);
+    // }
     formData.append("dateOfBirth", date.dateOfBirth);
     formData.append("livingSinceWhen", date.livingSinceWhen);
     formData.append("ageOfBusiness", date.ageOfBusiness);
-    formData.append("loanAmount", date.loanAmount);
-    formData.append("loanTenure", date.loanTenure);
-    formData.append("loanType", date.loanType);
-    formData.append("bvn", date.bvn);
     var myHeaders = new Headers();
-    //myHeaders.append("Content-Type", "multipart/form-data");
+    // myHeaders.append("Content-Type", "multipart/form-data");
     // myHeaders.append("Accept", "application/json");
     myHeaders.append("Access-Control-Allow-Origin", "*");
-    console.log(formData);
 
     var requestOptions = {
       method: "POST",
@@ -230,22 +236,22 @@ function FormSection() {
       headers: myHeaders,
     };
 
-    // fetch("https://thinkmfb.herokuapp.com/api/loan/apply", requestOptions)
-    //   .then((result) => {
-    //     console.log(result);
-    //     setLoading(false);
-    //     setOpen(true);
-    //     setSuccess(true);
-    //     if (!result.ok) {
-    //       setError(result.statusText);
-    //       setSuccess(false);
-    //     }
-    //   })
-    //   .catch((error) => {
-    //     console.error(error);
-    //     setLoading(false);
-    //     setError(error);
-    //   });
+    fetch("https://thinkfinancemfb.herokuapp.com/api/loan/apply", requestOptions)
+      .then((result) => {
+        console.log(result);
+        setLoading(false);
+        setOpen(true);
+        setSuccess(true);
+        if (!result.ok) {
+          setError(result.statusText);
+          setSuccess(false);
+        }
+      })
+      .catch((error) => {
+        console.error(error);
+        setLoading(false);
+        setError(error);
+      });
   };
   const formik = useFormik({
     initialValues,
@@ -907,9 +913,9 @@ function FormSection() {
             }
           />
           <Button
+            type="submit"
             disabled={fileError || loading}
             clicked={formik.handleSubmit}
-            type="submit"
           >
             {loading ? "Processing..." : "Finish"}
           </Button>
@@ -917,7 +923,7 @@ function FormSection() {
             <p
               style={{ color: "red", paddingTop: "20px", textAlign: "center" }}
             >
-              {error}
+              {typeof error === "object" ? "There was an error" : error}
             </p>
           ) : null}
         </div>
