@@ -35,7 +35,6 @@ function FormSection() {
   );
   const handleBillFileChange = (e) => {
     setCurrentBill(e.target.files[0]);
-    console.log(currentBill, passport, validID);
     if (e.target.files[0].size > 1048576 * 2) {
       setFileError(true);
     } else {
@@ -44,7 +43,6 @@ function FormSection() {
   };
   const handleIDFileChange = (e) => {
     setValidID(e.target.files[0]);
-    console.log(validID);
     if (e.target.files[0].size > 1048576 * 2) {
       setFileError(true);
     } else {
@@ -53,7 +51,6 @@ function FormSection() {
   };
   const handlePassPortFileChange = (e) => {
     setPassport(e.target.files[0]);
-    console.log(passport);
     if (e.target.files[0].size > 1048576 * 2) {
       setFileError(true);
     } else {
@@ -196,6 +193,12 @@ function FormSection() {
     }
     if (!passport || !validID || !currentBill) {
       setError("Please upload your passport/valid id/current bill");
+      setFormType("documents")
+      return;
+    }
+    if (fileError) {
+      setFileError(true);
+      setFormType("documents")
       return;
     }
     setLoading(true);
@@ -259,11 +262,10 @@ function FormSection() {
       requestOptions
     )
       .then((result) => {
-        console.log(result);
         setLoading(false);
         setOpen(true);
         setSuccess(true);
-        setError("");
+        setError(null);
         if (!result.ok) {
           setError(result.statusText);
           setSuccess(false);
@@ -273,6 +275,7 @@ function FormSection() {
         console.error(error);
         setLoading(false);
         setError(error);
+        setSuccess(false)
       });
   };
   const formik = useFormik({
@@ -280,6 +283,13 @@ function FormSection() {
     onSubmit,
     validationSchema,
   });
+  useEffect(() => {
+    for (const error in formik.errors) {
+      if (formik.errors[error] && formik.isSubmitting) {
+        setError("seems like you missed something");
+      }
+    }
+  }, [formik.errors, formik.isSubmitting])
 
   const formStepHandler = (step) => {
     if (step === "first") {
@@ -813,7 +823,7 @@ function FormSection() {
             onChange={(e) => handlePassPortFileChange(e)}
             helper={
               fileError
-                ? "file size cannot exceed 2MB"
+                ? "Please upload a valid document. Remember, file size cannot exceed 2MB"
                 : "Passport (white background)"
             }
             error={fileError}
@@ -824,7 +834,7 @@ function FormSection() {
             onChange={(e) => handleIDFileChange(e)}
             helper={
               fileError
-                ? "file size cannot exceed 2MB"
+                ? "Please upload a valid document. Remember, file size cannot exceed 2MB"
                 : " Valid means of Identification (any government approved ID - could be International Passport, driving license, national identity card, or permanent voter card)"
             }
             error={fileError}
@@ -835,7 +845,7 @@ function FormSection() {
             onChange={(e) => handleBillFileChange(e)}
             helper={
               fileError
-                ? "file size cannot exceed 2MB"
+                ? "Please upload a valid document. Remember, file size cannot exceed 2MB"
                 : "Current NEPA bill (at least 1 month prior)"
             }
             error={fileError}
@@ -938,7 +948,7 @@ function FormSection() {
           />
           <Button
             type="submit"
-            disabled={fileError || loading}
+            disabled={fileError || loading || success}
             clicked={formik.handleSubmit}
           >
             {loading ? "Processing..." : "Finish"}
@@ -948,6 +958,13 @@ function FormSection() {
               style={{ color: "red", paddingTop: "20px", textAlign: "center" }}
             >
               {typeof error === "object" ? "There was an error" : error}
+            </p>
+          ) : null}
+          {success ? (
+            <p
+              style={{ color: "green", paddingTop: "20px", textAlign: "center" }}
+            >
+              Successfully submitted
             </p>
           ) : null}
         </div>
