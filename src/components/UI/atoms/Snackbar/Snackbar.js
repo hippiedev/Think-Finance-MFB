@@ -7,7 +7,8 @@ import { Link } from "react-router-dom";
 import { TextButton } from "../Button";
 
 export default function BreadCrumb(props) {
-  const linkText = (props.loanType.toLowerCase()).split(' ')
+  const {loanType = ''} = props
+  const linkText = (loanType.toLowerCase()).split(' ')
   return (
     <Snackbar
       anchorOrigin={{
