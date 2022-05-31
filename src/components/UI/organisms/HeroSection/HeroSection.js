@@ -17,7 +17,7 @@ const HeroSection = () => {
               <li>Flexible Repayment</li>
             </ul>
             <div className={styles.ButtonWrap}>
-              <Link to="/loans/apply">
+              <Link to="/loans/">
                 {" "}
                 <span>
                   <Button noBorderRadius>Apply for a Loan</Button>

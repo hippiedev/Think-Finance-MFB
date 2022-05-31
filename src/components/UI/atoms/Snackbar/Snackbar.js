@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import { TextButton } from "../Button";
 
 export default function BreadCrumb(props) {
+  const linkText = (props.loanType.toLowerCase()).split(' ')
   return (
     <Snackbar
       anchorOrigin={{
@@ -32,7 +33,7 @@ export default function BreadCrumb(props) {
               {`Total amount to be repaid on chosen amount on ${props.loanType} across ${props.duration} months will be:`}{" "}
               <br />
               <br />
-              <Link style={{ paddingTop: "20px" }} to="/loans/apply">
+              <Link style={{ paddingTop: "20px" }} to={`/loans/${linkText.join('-')}`}>
                 <TextButton>Apply for this loan</TextButton>
               </Link>
             </span>

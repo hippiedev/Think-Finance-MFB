@@ -32,7 +32,7 @@ function reducer(state, action) {
   }
 }
 
-const HeroForm = () => {
+const HeroForm = (props) => {
   const [open, setOpen] = useState(false);
 
   const handleClose = (event, reason) => {
@@ -84,6 +84,11 @@ const HeroForm = () => {
       </Link>
     </span>
   );
+  const serviceStyles = {
+    height: props.activePage === 'services' ? '640px' : 'fit-content',
+    marginTop: props.activePage === 'services' ? '0px' : 0,
+    marginBottom: props.activePage === 'services' ? '50px' : 0
+  }
 
   return (
     <>
@@ -94,7 +99,7 @@ const HeroForm = () => {
         duration={formik.values.duration}
         message={Math.ceil(result).toLocaleString()}
       />
-      <div className={styles.HeroForm}>
+      <div style={serviceStyles} className={styles.HeroForm}>
         <div className={styles.FormHeader}>
           <h1>How much do you want</h1>
           <p>Enter your preferred loan specifications below</p>

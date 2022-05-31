@@ -5,7 +5,7 @@
     width: 100%;
     background: #fff;
 }
-.TopSection h1 {
+.MainText{
     width: 492px;
     height: fit-content;
     color: #CCDFFF;
@@ -13,8 +13,12 @@
     line-height: 57.6px;
     z-index: 5;
     position: relative;
-    margin-left: 156px;
-    margin-top: 100px;
+    margin-top: 200px;
+}
+.TopWrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
 }
 
 .top {
@@ -27,7 +31,7 @@
 }
 
 .Wrapper {
-    margin-top: 162px;
+    margin-top: 0px;
     height: fit-content;
     width: fit-content;
     position: relative;
@@ -55,12 +59,20 @@
     }
 }
 @media(max-width: 1000px) {
+    .TopWrapper {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
     .top {
         display: none;
     }
     .TopSection {
         height: fit-content;
         background: #012C7F;
+    }
+    .Wrapper {
+        top: 0px;
     }
     .TopSection h1 {
         
