@@ -85,8 +85,8 @@ const HeroForm = (props) => {
     </span>
   );
   const serviceStyles = {
-    height: props.activePage === 'services' ? '640px' : 'fit-content',
-    marginTop: props.activePage === 'services' ? '0px' : 0,
+    height: props.activePage === 'services' ? '670px' : 'fit-content',
+    marginTop: props.activePage === 'services' ? '40px' : 0,
     marginBottom: props.activePage === 'services' ? '50px' : 0
   }
 
