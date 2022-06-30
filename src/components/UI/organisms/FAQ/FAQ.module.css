@@ -6,6 +6,10 @@
     padding: 96px 156px;
     background: #fff;
 }
+.Container {
+    height: 1312px;
+    overflow-y: auto;
+}
 .FrAQ h1 {
     font-size: 30px;
     font-weight: 500;
@@ -15,6 +19,9 @@
 .Question {
     background: #EFF2F5;
     padding: 50px 32px;
+    height: 303px;
+    width: 100%;
+    overflow-y: auto;
 }
 .Question h3 {
     text-align: center;
@@ -40,7 +47,7 @@
 }
 @media(max-width: 500px) {
     .FrAQ {
-        padding: 65px 25px;
+        padding: 65px 16px;
     }
     .FrAQ h1 {
         font-size: 28px;

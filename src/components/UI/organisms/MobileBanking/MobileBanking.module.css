@@ -2,7 +2,11 @@
     position: relative;
     top: 100px;
     padding: 96px 156px;
+    height: fit-content;
     background: #fff;
+}
+#googlePlayBadge {
+    height: fit-content;
 }
 .MobileBanking h5 {
     color: #758C9D;

@@ -33,7 +33,19 @@ const MobileBanking = () => {
               <Button>Primary Button</Button>
             </span>
           </div>
-          <div className={styles.ComingSoon}>Coming Soon...</div>
+          <a
+              id={styles.googlePlayBadge}
+              href="https://play.google.com/store/apps/details?id=com.appzone.android.bankonemobile.thinkfinancemfb&hl=en&gl=US&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1"
+            >
+          <div className={styles.ComingSoon}>
+            
+              <img
+                alt="Get it on Google Play"
+                src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+              />
+          </div>
+          
+          </a>
         </div>
         <div className={styles.Wrapper}>
           <h2>
