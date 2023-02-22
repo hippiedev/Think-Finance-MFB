@@ -13,7 +13,7 @@ const NavLinks = () => {
         <li>Loans</li>
       </a>
       <a href="https://ibank.mybankone.com/thinkfinance">
-        <li>Internet Banking</li>
+        <li>Internet Banking/Open an account</li>
       </a>
     </ul>
   );
