@@ -27,11 +27,11 @@ const LoanDescription = (props) => {
         <div className={styles.MainContent}>
           {props.description}
           <div className={styles.ButtonWrap}>
-            <Link to="/loans/apply">
+            <a href="https://tfmicrofinance.evolvecredit.io/auth/register">
             <Button clicked={setGlobalLoanType} buttonStyles={{ padding: "16px 30.5px", fontSize: "16px" }}>
               Apply For Loan
             </Button>
-            </Link>
+            </a>
           </div>
         </div>
         <div className={styles.Features}>
