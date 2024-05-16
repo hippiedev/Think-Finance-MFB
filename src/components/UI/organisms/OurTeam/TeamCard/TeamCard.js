@@ -3,10 +3,8 @@ import bamidele from '../../../../../assets/images/bambam.jpeg';
 import Efeurhobo from '../../../../../assets/images/Efeurhobo-1.webp';
 import alab from '../../../../../assets/images/martin-alabson.jpg';
 import kes from '../../../../../assets/images/kes.jpg';
-import efe from '../../../../../assets/images/eferhubo.jpg';
 import temibod from '../../../../../assets/images/temibod.jpg';
 import tunde from '../../../../../assets/images/tunde.jpg';
-import noimage from "../../../../../assets/images/noimage.webp";
 
 const TeamCard = (props) => {
     let name, position, description, image;
