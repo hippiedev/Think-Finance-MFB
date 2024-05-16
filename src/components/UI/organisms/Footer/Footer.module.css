@@ -16,7 +16,7 @@
 .auditImage {
     height: 70px;
     width: 210px;
-    object-fit: cover;
+    object-fit: contain;
 }
 .LogoWrap {
     width: 100%;
