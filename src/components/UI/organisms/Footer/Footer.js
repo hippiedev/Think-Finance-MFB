@@ -3,7 +3,7 @@ import icon1 from "../../../../assets/icons/icons8-twitter.svg";
 import icon2 from "../../../../assets/icons/icons8-linkedin.svg";
 import icon3 from "../../../../assets/icons/icons8-instagram.svg";
 import icon4 from "../../../../assets/icons/icons8-facebook.svg";
-import auditImage from '../../../../assets/images/audit.jpeg';
+import auditImage from '../../../../assets/images/audit.webp';
 import cbn from '../../../../assets/images/CBN Logo.png';
 import ndic from '../../../../assets/images/NDIC Logo.png';
 import { Link } from "react-router-dom";

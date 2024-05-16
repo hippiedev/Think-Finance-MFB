@@ -6,16 +6,17 @@ import kes from '../../../../../assets/images/kes.jpg';
 import efe from '../../../../../assets/images/eferhubo.jpg';
 import temibod from '../../../../../assets/images/temibod.jpg';
 import tunde from '../../../../../assets/images/tunde.jpg';
+import noimage from "../../../../../assets/images/noimage.webp";
 
 const TeamCard = (props) => {
     let name, position, description, image;
     switch (props.boardMember) {
         case "manager":
-          name = "Otaloghene Austin Efeurhubo";
-          position = "Managing Director"
+          name = "Adeagbo Babatunde Paul";
+          position = "Director"
           description =
-            "He is an Entrepreneur with a niche for product development for the underbanked and unbanked.";
-            image = efe
+            "An experienced Chartered Accountant with over 14 years’ experience. An Associate member of the Institute of Chartered Accountants of Nigeria (ICAN) and the Chartered Institute of Taxation of Nigeria (CITN). Currently serve as Deputy Manager at Federal Inland Revenue Service of Nigeria (FIRS).";
+            image = tunde
           break;
         case "chairman":
           name = "Bamidele Obafemi Olufela";
@@ -26,35 +27,35 @@ const TeamCard = (props) => {
           break;
         case "non-executive":
           name = "Godfrey Efeurhobo";
-          position = "Non-Executive Director"
+          position = "Director"
           description =
-            "Currently the Chief Commercial Officer in Airtel Nigeria, after moving from Smile Communications Nigeria Limited as their Managing Director.";
+            "An experienced executive level professional with over 22 years’ experience in transformational leadership, stakeholder management, strategy, negotiation, business planning. Membership of the Institute of Chartered Secretaries and Administrators of Nigeria (ICSAN), the Institute of Chartered Mediators and Conciliators (ICMC) and the Nigerian Bar Association (NBA).Currently serves as Group Chief Commercial Officer at Africell Group.";
             image = Efeurhobo;
           break;
         case "non-executive-2":
           name = "Adegbuyi Taiwo Kesington";
-          position = "Non-Executive Director"
+          position = "Director"
           description =
-            "Kesington is an experienced Business Manager with over seventeen years’ experience in the Banking and Finance Industry.";
+            "A Business manager with over 20 years’ experience in Relationship management in the banking industry. Currently serves as Head, Client Relationship management at Halogen Security's.";
             image = kes;
           break;
         case "non-executive-3":
           name = "Alabson Martin";
-          position = "Non-Exectuive Director"
+          position = "Director"
           description =
-            "He is a Management and Accounting professional. He started his professional career at United Bank for Africa (UBA) in 2004, and rose to the position of Branch Operation Manager.";
+            "A finance professional with 14 years extensive in Audit, Corporate Accounting and Tax Management. An Associate member of the Institute of Chartered Accountants of Nigeria (ICAN), the Chartered Institute of Taxation of Nigeria (CITN), the Association of Chartered Certified Accountant (ACCA) and the Institute  of Internal Auditors (IIA). Currently serves as General Manager, Finance at Platform Petroleum.";
             image = alab;
           break;
         case "non-executive-4":
           name = "Temitope Iyabo Ajayi";
-          position = "Non-Executive Director";
+          position = "Director";
           description =
-            "She is a very sound banker with over eleven years of experience in the banking industry. She started her banking profession in 2003 with Omega Bank Plc before moving to Ecobank Nigeria Plc.";
+            "A professional banker with over 18 years’ experience in corporate banking & customer service management. Currently serve as Assistant Manager at Ecobank.";
             image = temibod;
           break;
         case "non-executive-5":
           name = "Babatunde Paul";
-          position = "Non-Executive Director";
+          position = "Director";
           description =
             "An experienced Accountant with a very strong background in finance and years of experience in Banking and Taxation. He started is professional career with Oceanic Bank before moving to Federal Inland Revenue Service (FIRS).";
             image  = tunde

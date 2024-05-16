@@ -11,9 +11,9 @@ const OurTeam = () => {
                     <Grid item xs={12} sm={6} lg={4}>
                         <TeamCard boardMember="manager"/>
                     </Grid>
-                    <Grid item xs={12} sm={6} lg={4}>
+                    {/* <Grid item xs={12} sm={6} lg={4}>
                         <TeamCard boardMember="chairman"/>
-                    </Grid>
+                    </Grid> */}
                     <Grid item xs={12} sm={6} lg={4}>
                         <TeamCard boardMember="non-executive"/>
                     </Grid>
@@ -26,9 +26,9 @@ const OurTeam = () => {
                     <Grid item xs={12} sm={6} lg={4}>
                         <TeamCard boardMember="non-executive-4"/>
                     </Grid>
-                    <Grid item xs={12} sm={6} lg={4}>
+                    {/* <Grid item xs={12} sm={6} lg={4}>
                         <TeamCard boardMember="non-executive-5"/>
-                    </Grid>
+                    </Grid> */}
                 </Grid>
             </div>
         </div>
