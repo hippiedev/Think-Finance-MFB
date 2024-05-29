@@ -75,6 +75,10 @@
     position: relative;
     left: -22px;
 }
+.FooterBottom ul li:nth-child(2) {
+    position: relative;
+    left: -22px;
+}
 
 @media(max-width: 1100px) {
     .FooterBottom {
