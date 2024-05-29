@@ -16,17 +16,18 @@ import { TextButton } from "./components/UI/atoms/Button";
 import PrivacyPolicyPage from "./pages/PrivacyPolicy";
 import TermsOfUsePage from "./pages/TermsOfUse";
 import CookiePolicyPage from "./pages/CookiePolicy";
+import LoanPolicyPage from "./pages/LoanPolicy";
 
 function App() {
   const [showModal, setShowModal] = useState(false);
   const removeModalHandler = () => {
     setShowModal(false);
-    localStorage.setItem("hasModalShown", true)
-  }
-  let hasModalShown = localStorage.getItem("hasModalShown")
+    localStorage.setItem("hasModalShown", true);
+  };
+  let hasModalShown = localStorage.getItem("hasModalShown");
   useEffect(() => {
-    setShowModal(!hasModalShown)
-  }, [hasModalShown])
+    setShowModal(!hasModalShown);
+  }, [hasModalShown]);
   return (
     <BrowserRouter>
       <>
@@ -54,6 +55,7 @@ function App() {
             <Route path="/loans/apply" component={LoanFormPage} />
             <Route path="/privacy-policy" component={PrivacyPolicyPage} />
             <Route path="/terms-of-use" component={TermsOfUsePage} />
+            <Route path="/loan-policy" component={LoanPolicyPage} />
             <Route path="/cookie-policy" component={CookiePolicyPage} />
             <Route path="*" component={NotFoundPage} />
           </Switch>

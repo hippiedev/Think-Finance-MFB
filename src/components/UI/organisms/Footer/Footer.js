@@ -113,6 +113,9 @@ function Footer() {
           <li>
             <Link to="/privacy-policy">Privacy Policy</Link>
           </li>
+          <li>
+            <Link to="/loan-policy">Loan Policy</Link>
+          </li>
         </ul>
       </div>
     </div>
