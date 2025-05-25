@@ -9,10 +9,10 @@ const NavLinks = () => {
       <NavLink to="/about-us">
         <li>About Us</li>
       </NavLink>
-      <a href="https://tfmicrofinance.evolvecredit.io/auth/register">
+      <a href="https://thinkfinancemfb.qoreonline.com/login">
         <li>Loans</li>
       </a>
-      <a href="https://ibank.mybankone.com/thinkfinance">
+      <a href="https://thinkfinancemfb.qoreonline.com/login">
         <li>Internet Banking/Open an account</li>
       </a>
     </ul>
