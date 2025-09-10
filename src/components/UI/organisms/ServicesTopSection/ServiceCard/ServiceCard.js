@@ -27,7 +27,7 @@ const ServiceCard = (props) => {
       case "education":
         title ="Education Loan";
         description = "No need to worry anymore your child’s Education is assured with our Education Loan.";
-        details = "High quality education is often attributed to schools having state-of-the-art infrastructure and modern amenities. At Think Finance MFB, we provide a collateral-free finance product for Private Crèche, Nursery, Primary and Secondary Schools that are duly approved and registered by the...";
+        details = "High quality education is often attributed to schools having state-of-the-art infrastructure and modern amenities. At TF Microfinance Bank, we provide a collateral-free finance product for Private Crèche, Nursery, Primary and Secondary Schools that are duly approved and registered by the...";
         interestRate = "10%";
         features = ['10% interest rate (one-off payment).', 'Minimum of 3 months', 'Flexible repayment Plan.', 'School must be approved and registered by the Ministry of Education and Corporate Affairs Commission'];
         link = "/loans/education-loan/"
