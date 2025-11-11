@@ -3,9 +3,9 @@ import icon1 from "../../../../assets/icons/icons8-twitter.svg";
 import icon2 from "../../../../assets/icons/icons8-linkedin.svg";
 import icon3 from "../../../../assets/icons/icons8-instagram.svg";
 import icon4 from "../../../../assets/icons/icons8-facebook.svg";
-import auditImage from '../../../../assets/images/audit.webp';
-import cbn from '../../../../assets/images/CBN Logo.png';
-import ndic from '../../../../assets/images/NDIC Logo.png';
+import auditImage from "../../../../assets/images/audit.webp";
+import cbn from "../../../../assets/images/CBN Logo.png";
+import ndic from "../../../../assets/images/NDIC Logo.png";
 import { Link } from "react-router-dom";
 import Logo from "../../atoms/Logo/Logo";
 
@@ -18,7 +18,8 @@ function Footer() {
             <Logo />
           </li>
           <li>
-            51 Road, House 35, Beside Slot shop. Festac Town, Lagos Nigeria.
+            Good morning boss TF Microfinance Bank new address Gacoun Plaza, 23
+            Road Opposite K Close, Festac Town, Lagos.
           </li>
           <li>
             (+234) 818 5453 116
@@ -72,7 +73,9 @@ function Footer() {
             <Link to="/about-us">About Us</Link>
           </li>
           <li>Careers</li>
-          <li><a href="/about-us#board">Board</a></li>
+          <li>
+            <a href="/about-us#board">Board</a>
+          </li>
         </ul>
         <ul className={styles.listWrap}>
           <li>Services</li>
