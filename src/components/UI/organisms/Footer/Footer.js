@@ -18,7 +18,7 @@ function Footer() {
             <Logo />
           </li>
           <li>
-            Good morning boss TF Microfinance Bank new address Gacoun Plaza, 23
+            TF Microfinance Bank new address Gacoun Plaza, 23
             Road Opposite K Close, Festac Town, Lagos.
           </li>
           <li>
